@@ -1,3 +1,4 @@
+import Cursor from "@/components/ui/Cursor";
 import Navbar from "@/components/ui/Navbar";
 import PageLoader from "@/components/ui/PageLoader";
 import ScrollToTop from "@/components/ui/ScrollToTop"; // Import the new button
@@ -50,6 +51,7 @@ export default function RootLayout({
 
         {/* SYSTEM CONTENT */}
         {children}
+        <Cursor />
       </body>
     </html>
   );

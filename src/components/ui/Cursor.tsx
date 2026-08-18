@@ -4,55 +4,75 @@ import { useEffect, useState } from "react";
 
 export default function Cursor() {
   const [hoverType, setHoverType] = useState<string | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  const [coords, setCoords] = useState({ x: 0, y: 0 });
+  const [isTouchDevice, setIsTouchDevice] = useState(false);
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
+  const mouseX = useMotionValue(-100);
+  const mouseY = useMotionValue(-100);
 
-  const springConfig = { stiffness: 500, damping: 35, mass: 0.5 };
+  const springConfig = { stiffness: 800, damping: 40, mass: 0.2 };
   const x = useSpring(mouseX, springConfig);
   const y = useSpring(mouseY, springConfig);
 
   useEffect(() => {
+    // SSR Safe check for touch devices
+    const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+    setIsTouchDevice(isTouch);
+    if (isTouch) return;
+
     const moveMouse = (e: MouseEvent) => {
+      if (!isVisible) setIsVisible(true);
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
+      setCoords({ x: e.clientX, y: e.clientY });
 
       const target = e.target as HTMLElement;
+      const isInspectable = !!target.closest(
+        "img, [data-project], .audit-card",
+      );
+      const isAction = !!target.closest("button, a, input, select");
+      const isText = !!target.closest("h1, h2, h3, p, span");
 
-      // FEATURE 5: Detect Project images or specific containers
-      const isInspectable = !!target.closest("img, [data-project]");
-
-      if (target.closest("button, a")) {
-        setHoverType("action");
-      } else if (isInspectable) {
-        setHoverType("inspect");
-      } else if (target.closest("h1, h2, h3, p")) {
-        setHoverType("text");
-      } else {
-        setHoverType(null);
-      }
+      if (isAction) setHoverType("action");
+      else if (isInspectable) setHoverType("inspect");
+      else if (isText) setHoverType("text");
+      else setHoverType(null);
     };
 
+    const handleMouseLeave = () => setIsVisible(false);
+    const handleMouseEnter = () => setIsVisible(true);
+
     window.addEventListener("mousemove", moveMouse);
-    return () => window.removeEventListener("mousemove", moveMouse);
-  }, [mouseX, mouseY]);
+    document.addEventListener("mouseleave", handleMouseLeave);
+    document.addEventListener("mouseenter", handleMouseEnter);
+
+    return () => {
+      window.removeEventListener("mousemove", moveMouse);
+      document.removeEventListener("mouseleave", handleMouseLeave);
+      document.removeEventListener("mouseenter", handleMouseEnter);
+    };
+  }, [mouseX, mouseY, isVisible]);
+
+  if (isTouchDevice) return null;
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-[999999]">
-      {/* THE VIEW_FINDER FRAME */}
+    <div
+      className={`fixed inset-0 pointer-events-none z-[99999] transition-opacity duration-300 ${isVisible ? "opacity-100" : "opacity-0"}`}
+    >
       <motion.div
         className="absolute flex items-center justify-center"
         style={{ x, y, translateX: "-50%", translateY: "-50%" }}
         animate={{
-          width: hoverType ? (hoverType === "inspect" ? 120 : 80) : 15,
-          height: hoverType ? (hoverType === "inspect" ? 120 : 80) : 15,
-          rotate: hoverType ? 90 : 0,
+          width: hoverType ? (hoverType === "inspect" ? 140 : 100) : 30,
+          height: hoverType ? (hoverType === "inspect" ? 140 : 100) : 30,
+          rotate: hoverType ? 0 : 45,
         }}
       >
         {[0, 90, 180, 270].map((rotation) => (
           <motion.div
             key={rotation}
-            className="absolute w-3 h-3 border-[#8CC63F]"
+            className="absolute w-4 h-4 border-[#8CC63F]"
             style={{
               rotate: rotation,
               top: 0,
@@ -60,58 +80,52 @@ export default function Cursor() {
               borderLeftWidth: 2,
               borderTopWidth: 2,
             }}
-            animate={{
-              opacity: hoverType ? 1 : 0,
-              scale: hoverType ? 1 : 0.5,
-            }}
+            animate={{ opacity: isVisible ? 1 : 0, scale: hoverType ? 1 : 0.8 }}
           />
         ))}
 
-        {/* DATA LABEL (Updated for Inspection) */}
-        <motion.span
-          className="absolute -right-16 top-0 font-mono text-[8px] text-[#8CC63F] font-black tracking-widest whitespace-nowrap bg-black px-1"
-          animate={{
-            opacity: hoverType ? 1 : 0,
-            x: hoverType ? 0 : -10,
-          }}
+        <motion.div
+          className="absolute -top-12 left-0 flex flex-col items-start gap-1 font-mono text-[9px] font-black tracking-widest text-[#8CC63F]"
+          animate={{ opacity: hoverType ? 1 : 0, y: hoverType ? 0 : 10 }}
         >
-          {hoverType === "action"
-            ? "EXECUTE_CMD"
-            : hoverType === "inspect"
-              ? "DEBUG_VIEW_MODE"
-              : "SCANNING_NODE"}
-        </motion.span>
+          <span className="bg-black/80 px-1 border-l-2 border-[#8CC63F]">
+            {hoverType === "action"
+              ? "CMD_READY"
+              : hoverType === "inspect"
+                ? "SCAN_AUDIT_DATA"
+                : "SYS_IDLE"}
+          </span>
+          <span className="text-[7px] text-zinc-500 opacity-50">
+            OCTESY_SOC_v2.01
+          </span>
+        </motion.div>
+
+        <motion.div
+          className="absolute -bottom-10 right-0 font-mono text-[7px] text-[#8CC63F] opacity-50 flex gap-2"
+          animate={{ opacity: hoverType ? 0.8 : 0 }}
+        >
+          <span>X:{coords.x.toString().padStart(4, "0")}</span>
+          <span>Y:{coords.y.toString().padStart(4, "0")}</span>
+        </motion.div>
       </motion.div>
 
-      {/* THE INNER CORE PULSE */}
       <motion.div
-        className="absolute w-1.5 h-1.5 bg-[#8CC63F] rounded-full"
+        className="absolute flex items-center justify-center"
         style={{ x: mouseX, y: mouseY, translateX: "-50%", translateY: "-50%" }}
-        animate={{ scale: hoverType ? [1, 1.5, 1] : 1 }}
-        transition={{ repeat: Infinity, duration: 1.5 }}
-      />
-
-      {/* CROSSHAIR LINES */}
-      <motion.div
-        className="absolute h-[1px] bg-[#8CC63F]/20"
-        style={{
-          left: 0,
-          right: 0,
-          y: mouseY,
-          width: "100%",
-          opacity: hoverType ? 0.3 : 0,
-        }}
-      />
-      <motion.div
-        className="absolute w-[1px] bg-[#8CC63F]/20"
-        style={{
-          top: 0,
-          bottom: 0,
-          x: mouseX,
-          height: "100%",
-          opacity: hoverType ? 0.3 : 0,
-        }}
-      />
+      >
+        <motion.div
+          className="w-1.5 h-1.5 bg-[#8CC63F] rounded-full shadow-[0_0_10px_#8CC63F]"
+          animate={{
+            scale: hoverType ? [1, 1.8, 1] : 1,
+            boxShadow: hoverType ? "0 0 15px #8CC63F" : "0 0 5px #8CC63F",
+          }}
+          transition={{ repeat: Infinity, duration: 1.5 }}
+        />
+        <motion.div
+          className="absolute w-6 h-6 border border-[#8CC63F]/30 rounded-full"
+          animate={{ scale: hoverType ? 1.5 : 0, opacity: hoverType ? 1 : 0 }}
+        />
+      </motion.div>
     </div>
   );
 }
