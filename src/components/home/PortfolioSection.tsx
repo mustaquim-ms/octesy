@@ -103,6 +103,28 @@ const PROJECTS = [
       "BI Reporting",
     ],
   },
+  {
+  id: "root-pulse",
+  title: "Root Pulse | EDR & NAC",
+  category: "Cybersecurity & IT Infrastructure",
+  image: "/root-pulse.png",
+  link: "https://octesy.vercel.app",
+  color: "#ffb423",
+  tech: ["Python / Socket.IO", "React / TypeScript", "Tailwind CSS", "Windows Win32 / WMI"],
+  techIcons: [Code2, Database, ShieldCheck, Zap],
+  description:
+    "An enterprise-grade, real-time Endpoint Detection & Response (EDR) and Network Access Control (NAC) suite featuring live adapter telemetry, Wi-Fi credential auditing, an interactive air-space radar scanner, Nmap network mapping, and automated SOAR host containment playbooks.",
+  features: [
+    "Real-Time Subnet & Adapter Telemetry",
+    "Stored Wi-Fi Credential & Key Audit",
+    "Air-Space Nearby SSID Radar Scanner",
+    "Nmap Vulnerability Port Mapping",
+    "Global IP Threat Intel (IPQuery API)",
+    "SQLite Persistent Audit Log Trail",
+    "Interactive Host Diagnostic Shell",
+    "SOAR Windows Firewall Host Isolation",
+  ],
+},
 ];
 
 export default function PortfolioSection() {
