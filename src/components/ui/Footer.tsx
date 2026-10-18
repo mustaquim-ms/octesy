@@ -203,7 +203,19 @@ export default function Footer() {
                     href="#team"
                     className="hover:text-[#8CC63F] transition-all flex items-center gap-2 group/link"
                   >
-                    Timeline{" "}
+                    Octesy Team{" "}
+                    <ArrowUpRight
+                      size={14}
+                      className="opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all"
+                    />
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#audit"
+                    className="hover:text-[#8CC63F] transition-all flex items-center gap-2 group/link"
+                  >
+                    Audit{" "}
                     <ArrowUpRight
                       size={14}
                       className="opacity-0 -translate-x-2 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all"
