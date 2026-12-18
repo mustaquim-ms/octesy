@@ -148,35 +148,6 @@ flowchart LR
     E --> F["BDT/USD Pricing & 360° Audit Console"]
 ```
 
----
-
-## 🛠️ Running Locally in VS Code
-
-1. Verify your brand & product assets reside inside `public/` (`logo.png`, `footer.webp`, `logos/*.svg`, `thikana.png`, etc.).
-2. Install packages in a clean directory (remove `.next`, old `node_modules`, and `package-lock.json` if upgrading an earlier workspace):
-   ```bash
-   npm install
-   ```
-3. Launch the development server at `http://localhost:3000`:
-   ```bash
-   npm run dev
-   ```
-4. Run TypeScript & production build checks:
-   ```bash
-   npm run lint
-   npm run build
-   ```
-
----
-
-## 📦 GitHub Push Guide
-
-| Keep & Commit                                                                                                                                  | Exclude (Ignored via `.gitignore`)                                                   |
-| :--------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- |
-| `src/`, `public/`, `index.html`, `package.json`, `tsconfig.json`, `vite.config.ts`, `metadata.json`, `.env.example`, `.gitignore`, `README.md` | `node_modules/`, `dist/`, `.next/`, `.env*`, `.aistudio/`, `public/assets/aistudio/` |
-
----
-
 <div align="center">
   <img src="public/footer.webp" alt="OCTESY Orbital Emblem" width="58" />
   <br /><br />
