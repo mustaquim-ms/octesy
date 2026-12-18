@@ -1,9 +1,10 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { DELIVERY_PROCESS } from '../../data/octesyData';
-import { Reveal } from '../ui/Reveal';
-import { scrollToContact } from '../../lib/utils';
+import React, { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { DELIVERY_PROCESS } from "../../data/octesyData";
+import { Reveal } from "../ui/Reveal";
+import { scrollToContact } from "../../lib/utils";
+import { soundscape } from "../../lib/soundscape";
 
 export const ProcessSection: React.FC = () => {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -11,21 +12,23 @@ export const ProcessSection: React.FC = () => {
 
   return (
     <section id="process" className="bg-white text-zinc-950 py-24 sm:py-32">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+      <div className="mx-auto max-w-330 px-4 sm:px-8">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-zinc-200">
             <div>
-              <p className="text-sm font-medium text-[#649623] mb-3">Delivery Architecture</p>
+              <p className="text-sm font-medium text-[#649623] mb-3">
+                Delivery Architecture
+              </p>
               <h2
                 className="font-display font-bold tracking-tight text-zinc-950 text-balance"
-                style={{ fontSize: 'clamp(2rem, 3.8vw, 3.5rem)' }}
+                style={{ fontSize: "clamp(2rem, 3.8vw, 3.5rem)" }}
               >
                 From Threat Model to Global Edge
               </h2>
             </div>
             <p className="text-sm sm:text-base text-zinc-600 max-w-md leading-relaxed">
-              A disciplined four-stage engineering cadence designed to eliminate scope drift and
-              security surprises.
+              A disciplined four-stage engineering cadence designed to eliminate
+              scope drift and security surprises.
             </p>
           </div>
         </Reveal>
@@ -39,24 +42,27 @@ export const ProcessSection: React.FC = () => {
                 <button
                   key={stage.step}
                   type="button"
-                  onClick={() => setActiveIdx(idx)}
+                  onClick={() => {
+                    soundscape.playClick();
+                    setActiveIdx(idx);
+                  }}
                   className={`text-left p-6 rounded-3xl border transition-all duration-200 flex flex-col justify-between gap-5 ${
                     isSelected
-                      ? 'bg-zinc-950 text-white border-zinc-950 shadow-xl'
-                      : 'bg-zinc-50 text-zinc-950 border-zinc-200 hover:border-zinc-400'
+                      ? "bg-zinc-950 text-white border-zinc-950 shadow-xl"
+                      : "bg-zinc-50 text-zinc-950 border-zinc-200 hover:border-zinc-400"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
                     <span
                       className={`font-mono text-xs font-semibold ${
-                        isSelected ? 'text-[#8CC63F]' : 'text-zinc-500'
+                        isSelected ? "text-lime-brand" : "text-zinc-500"
                       }`}
                     >
                       Stage {stage.step}
                     </span>
                     <span
                       className={`font-mono text-xs ${
-                        isSelected ? 'text-zinc-300' : 'text-zinc-500'
+                        isSelected ? "text-zinc-300" : "text-zinc-500"
                       }`}
                     >
                       {stage.duration}
@@ -64,10 +70,12 @@ export const ProcessSection: React.FC = () => {
                   </div>
 
                   <div>
-                    <h3 className="font-display text-lg font-bold">{stage.title}</h3>
+                    <h3 className="font-display text-lg font-bold">
+                      {stage.title}
+                    </h3>
                     <p
                       className={`mt-2 text-xs sm:text-sm leading-relaxed ${
-                        isSelected ? 'text-zinc-300' : 'text-zinc-600'
+                        isSelected ? "text-zinc-300" : "text-zinc-600"
                       }`}
                     >
                       {stage.summary}
@@ -90,7 +98,7 @@ export const ProcessSection: React.FC = () => {
                 className="space-y-6"
               >
                 <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
-                  <span className="font-mono text-xs text-[#8CC63F]">
+                  <span className="font-mono text-xs text-lime-brand">
                     Phase {current.step} · {current.duration}
                   </span>
                   <span className="text-xs text-zinc-400">Primary Output</span>
@@ -106,8 +114,10 @@ export const ProcessSection: React.FC = () => {
                 </div>
 
                 <div className="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
-                  <div className="text-xs text-zinc-400">Guaranteed Stage Deliverable</div>
-                  <div className="mt-1.5 font-display text-lg font-semibold text-[#8CC63F]">
+                  <div className="text-xs text-zinc-400">
+                    Guaranteed Stage Deliverable
+                  </div>
+                  <div className="mt-1.5 font-display text-lg font-semibold text-lime-brand">
                     {current.artifact}
                   </div>
                 </div>
@@ -116,8 +126,11 @@ export const ProcessSection: React.FC = () => {
 
             <button
               type="button"
-              onClick={scrollToContact}
-              className="mt-8 inline-flex items-center justify-between w-full px-5 py-3.5 rounded-2xl bg-[#8CC63F] text-black text-sm font-bold hover:bg-[#9ee048] transition-colors"
+              onClick={() => {
+                soundscape.playSelect();
+                scrollToContact();
+              }}
+              className="mt-8 inline-flex items-center justify-between w-full px-5 py-3.5 rounded-2xl bg-lime-brand text-black text-sm font-bold hover:bg-[#9ee048] transition-colors"
             >
               <span>Kick Off Phase 01</span>
               <ArrowRight className="w-4 h-4" />

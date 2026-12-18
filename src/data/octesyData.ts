@@ -13,6 +13,12 @@ export interface CapabilityPillar {
   }[];
 }
 
+export interface TelemetryMetric {
+  label: string;
+  before: string;
+  after: string;
+}
+
 export interface CaseStudy {
   id: string;
   client: string;
@@ -28,6 +34,9 @@ export interface CaseStudy {
   architecture: string[];
   challenge: string;
   solution: string;
+  beforeLabel: string;
+  afterLabel: string;
+  telemetryComparison: TelemetryMetric[];
 }
 
 export interface PricingTier {
@@ -44,12 +53,37 @@ export interface PricingTier {
   }[];
 }
 
+export interface EstimatorModule {
+  id: string;
+  name: string;
+  category: string;
+  bdtMin: number;
+  bdtMax: number;
+  usdMin: number;
+  usdMax: number;
+  weeks: number;
+  recommendedTier: string;
+  deliverable: string;
+}
+
+export interface ConfiguredScope {
+  tier: string;
+  velocity: "standard" | "accelerated";
+  modules: string[];
+  bdtRange: string;
+  usdRange: string;
+  timelineWeeks: string;
+  summaryText: string;
+}
+
 export interface TeamMember {
   name: string;
   role: string;
   specialty: string;
   location: string;
   focus: string;
+  image: string;
+  fallbackImage?: string;
 }
 
 export interface TechLogoItem {
@@ -60,6 +94,8 @@ export interface TechLogoItem {
 export interface OctesyProduct {
   id: string;
   name: string;
+  slug: string;
+  frame: "desktop" | "mobile";
   category: "Enterprise & SaaS" | "Infra & Security" | "Consumer & Civic";
   tagline: string;
   description: string;
@@ -67,6 +103,14 @@ export interface OctesyProduct {
   fallbackImage: string;
   accent: string;
   highlights: string[];
+  stack: string[];
+  latencyMetric: string;
+  availabilityMetric: string;
+  deploymentModel: string;
+  architectureSummary: string;
+  beforeLabel: string;
+  afterLabel: string;
+  telemetryComparison: TelemetryMetric[];
 }
 
 export const TECH_STACK: TechLogoItem[] = [
@@ -87,6 +131,8 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
   {
     id: "echoflow",
     name: "EchoFlow Notebook",
+    slug: "echoflow.octesy.com",
+    frame: "desktop",
     category: "Enterprise & SaaS",
     tagline: "Collaborative Engineering & Knowledge Workspace",
     description:
@@ -99,10 +145,37 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
       "Structured technical specs",
       "Instant edge sync",
     ],
+    stack: ["Next.js", "CRDT Sync", "PostgreSQL", "Edge WebSockets"],
+    latencyMetric: "18ms Sync",
+    availabilityMetric: "99.99% Uptime",
+    deploymentModel: "Multi-Tenant Edge Cloud",
+    architectureSummary:
+      "Built on conflict-free replicated data types (CRDTs) with optimistic local writes and encrypted workspace snapshots replicated across Cloudflare Edge.",
+    beforeLabel: "Fragmented Wikis & Stale Docs",
+    afterLabel: "EchoFlow CRDT Edge Engine",
+    telemetryComparison: [
+      {
+        label: "Collaboration Sync",
+        before: "1.8s polling lag",
+        after: "18ms WebSocket CRDT",
+      },
+      {
+        label: "Doc Load (TTFB)",
+        before: "920ms origin fetch",
+        after: "42ms edge hydration",
+      },
+      {
+        label: "Audit Version History",
+        before: "Manual exports",
+        after: "Immutable diff ledger",
+      },
+    ],
   },
   {
     id: "ayojon",
     name: "Ayojon RMS",
+    slug: "ayojon.octesy.com",
+    frame: "desktop",
     category: "Enterprise & SaaS",
     tagline: "Hospitality, Dining & Operations Management Suite",
     description:
@@ -115,10 +188,37 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
       "Live inventory ledger",
       "Automated VAT & GST billing",
     ],
+    stack: ["React 19", "Node.js", "PostgreSQL", "Offline IndexedDB"],
+    latencyMetric: "35ms Ticket Route",
+    availabilityMetric: "100% Offline-Resilient",
+    deploymentModel: "Hybrid POS + Cloud HQ",
+    architectureSummary:
+      "Local-first counter POS queues orders even during ISP outages and reconciles stock deductions atomically with centralized branch dashboards once connectivity restores.",
+    beforeLabel: "Paper Tickets & Manual Stock",
+    afterLabel: "Ayojon Automated Multi-Branch Core",
+    telemetryComparison: [
+      {
+        label: "KDS Order Routing",
+        before: "4 min paper walk",
+        after: "35ms real-time display",
+      },
+      {
+        label: "Inventory Variance",
+        before: "11% shrinkage/mo",
+        after: "< 0.8% automated BOM",
+      },
+      {
+        label: "Tax Reconciliation",
+        before: "6 hrs monthly sheet",
+        after: "Instant NBR-ready CSV",
+      },
+    ],
   },
   {
     id: "school-app",
     name: "School App",
+    slug: "campus.octesy.com",
+    frame: "desktop",
     category: "Consumer & Civic",
     tagline: "Unified Campus ERP, Attendance & Parent Portal",
     description:
@@ -131,10 +231,37 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
       "Tuition & payroll ledger",
       "Parent & teacher apps",
     ],
+    stack: ["TypeScript", "Flutter", "Supabase", "SMS/Push Gateway"],
+    latencyMetric: "< 1.2s Alert Dispatch",
+    availabilityMetric: "99.98% Term Peak",
+    deploymentModel: "Managed Institutional SaaS",
+    architectureSummary:
+      "Direct hardware webhook bridges ingest RFID/biometric gate scans and immediately dispatch verified push and SMS notifications to guardians with zero manual CSV imports.",
+    beforeLabel: "Registers & Delayed Fee Notices",
+    afterLabel: "Unified Campus Portal & Ledger",
+    telemetryComparison: [
+      {
+        label: "Guardian Notification",
+        before: "Next-day phone tree",
+        after: "1.2s gate scan push",
+      },
+      {
+        label: "Fee Receipt Settlement",
+        before: "Manual bank slip check",
+        after: "Instant digital reconciliation",
+      },
+      {
+        label: "Report Card Generation",
+        before: "2 weeks manual entry",
+        after: "1-click weighted grading",
+      },
+    ],
   },
   {
     id: "quran",
     name: "Quran Digital",
+    slug: "quran.octesy.com",
+    frame: "desktop",
     category: "Consumer & Civic",
     tagline: "Multilingual Quranic Companion & Audio Platform",
     description:
@@ -147,10 +274,37 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
       "Offline audio sync",
       "Bangla & English tafsir",
     ],
+    stack: ["Next.js", "PWA Cache", "AudioWorklet", "Cloudflare CDN"],
+    latencyMetric: "60ms Recitation Seek",
+    availabilityMetric: "Offline PWA Ready",
+    deploymentModel: "Global CDN Edge PWA",
+    architectureSummary:
+      "Glyph-accurate vector font subsetting paired with byte-range audio streaming and IndexedDB ayah caching so readers experience seamless playback on low-bandwidth mobile connections.",
+    beforeLabel: "Heavy Scanned PDF Viewers",
+    afterLabel: "Vector Uthmani + Edge Audio",
+    telemetryComparison: [
+      {
+        label: "Initial Mushaf Payload",
+        before: "48 MB PDF download",
+        after: "380 KB crisp vectors",
+      },
+      {
+        label: "Audio Seek Latency",
+        before: "3.4s buffering",
+        after: "60ms range stream",
+      },
+      {
+        label: "Offline Availability",
+        before: "Unavailable offline",
+        after: "Full chapter caching",
+      },
+    ],
   },
   {
     id: "octa",
     name: "Octa",
+    slug: "octa.octesy.com",
+    frame: "desktop",
     category: "Infra & Security",
     tagline: "Distributed Cloud & API Orchestration Console",
     description:
@@ -163,10 +317,37 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
       "Edge rate-limit rules",
       "Encrypted secret vault",
     ],
+    stack: ["Go", "Kubernetes", "Terraform", "mTLS KMS"],
+    latencyMetric: "12s Blue/Green Swap",
+    availabilityMetric: "Zero-Downtime Cutover",
+    deploymentModel: "Dedicated Private Control Plane",
+    architectureSummary:
+      "Signed deployment manifests propagate through an encrypted HashiCorp/KMS secret envelope and health-gated traffic shifting so faulty builds roll back automatically before impacting users.",
+    beforeLabel: "Ad-Hoc SSH & Manual Deploys",
+    afterLabel: "Octa Deterministic Orchestration",
+    telemetryComparison: [
+      {
+        label: "Release Rollback Time",
+        before: "28 mins SSH rebuild",
+        after: "4s traffic shift",
+      },
+      {
+        label: "Secret Rotation",
+        before: "Shared .env files",
+        after: "Short-lived KMS leases",
+      },
+      {
+        label: "Multi-Region Drift",
+        before: "Manual YAML diffs",
+        after: "Continuous GitOps reconcile",
+      },
+    ],
   },
   {
     id: "root-pulse",
     name: "Root Pulse",
+    slug: "pulse.octesy.com",
+    frame: "desktop",
     category: "Infra & Security",
     tagline: "Zero-Trust Infrastructure Telemetry & Threat Monitor",
     description:
@@ -179,10 +360,37 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
       "SSL & endpoint probes",
       "Latency heatmaps",
     ],
+    stack: ["Python", "ClickHouse", "WebSockets", "eBPF Probes"],
+    latencyMetric: "250ms Alert Fire",
+    availabilityMetric: "300+ Synthetic PoPs",
+    deploymentModel: "Zero-Trust SaaS Telemetry",
+    architectureSummary:
+      "Lightweight kernel-level telemetry probes stream compressed metric frames to ClickHouse time-series partitions, correlating CPU bursts, SSL expiries, and brute-force IP clusters instantaneously.",
+    beforeLabel: "Post-Incident Log Grepping",
+    afterLabel: "Root Pulse Real-Time Telemetry",
+    telemetryComparison: [
+      {
+        label: "Incident Detection",
+        before: "19 mins user reports",
+        after: "250ms synthetic probe",
+      },
+      {
+        label: "Log Query Latency",
+        before: "42s full scan",
+        after: "110ms columnar index",
+      },
+      {
+        label: "WAF Block Propagation",
+        before: "Manual Cloudflare rule",
+        after: "Automated IP quarantine",
+      },
+    ],
   },
   {
     id: "thikana",
     name: "Thikana",
+    slug: "thikana.octesy.com",
+    frame: "mobile",
     category: "Consumer & Civic",
     tagline: "Verified Real Estate, Property & Address Platform",
     description:
@@ -195,10 +403,37 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
       "Interactive neighborhood search",
       "Owner & broker portal",
     ],
+    stack: ["React Native", "PostGIS", "Mapbox Vector", "Node.js"],
+    latencyMetric: "85ms Spatial Query",
+    availabilityMetric: "Verified Parcel Pins",
+    deploymentModel: "Mobile-First Civic Engine",
+    architectureSummary:
+      "Backed by PostGIS spatial R-tree indexes and multi-step title/phone verification, Thikana eliminates duplicate broker spam while snapping every building pin accurately inside Dhaka and major hubs.",
+    beforeLabel: "Duplicate Broker Classifieds",
+    afterLabel: "Thikana Geo-Verified Ledger",
+    telemetryComparison: [
+      {
+        label: "Address Pin Accuracy",
+        before: "Text-only street hints",
+        after: "3m GPS + polygon lock",
+      },
+      {
+        label: "Duplicate Listing Spam",
+        before: "38% repeat posts",
+        after: "0% parcel deduplication",
+      },
+      {
+        label: "Map Bounding Search",
+        before: "2.4s page reloads",
+        after: "85ms viewport tiling",
+      },
+    ],
   },
   {
     id: "helix",
     name: "Helix",
+    slug: "helix.octesy.com",
+    frame: "desktop",
     category: "Enterprise & SaaS",
     tagline: "Modular Healthcare & Clinical Workflow Engine",
     description:
@@ -211,10 +446,37 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
       "Lab & diagnostic routing",
       "Appointment automation",
     ],
+    stack: ["Next.js", "PostgreSQL RLS", "AES-256 Vault", "WebRTC"],
+    latencyMetric: "Zero Plaintext PII",
+    availabilityMetric: "Role-Isolated Access",
+    deploymentModel: "Single-Tenant Clinical Cloud",
+    architectureSummary:
+      "Row-Level Security policies enforce strict specialist-patient boundaries inside Postgres while envelope encryption isolates diagnostic attachments from application logs.",
+    beforeLabel: "Clipboards & Sideloaded Files",
+    afterLabel: "Helix Encrypted Clinical Suite",
+    telemetryComparison: [
+      {
+        label: "Lab Report Routing",
+        before: "Paper runner & courier",
+        after: "Encrypted physician push",
+      },
+      {
+        label: "Patient Queue Wait",
+        before: "45 min desk intake",
+        after: "10 min pre-triaged slot",
+      },
+      {
+        label: "Data Access Compliance",
+        before: "Shared reception logins",
+        after: "Per-clinician RLS audit",
+      },
+    ],
   },
   {
     id: "cms",
     name: "Octesy CMS",
+    slug: "cms.octesy.com",
+    frame: "desktop",
     category: "Enterprise & SaaS",
     tagline: "Headless Edge Content & Localization Studio",
     description:
@@ -226,6 +488,31 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
       "Edge-cached API delivery",
       "Multi-language schemas",
       "Role-based publishing",
+    ],
+    stack: ["TypeScript", "GraphQL Edge", "Supabase", "Webhook Revalidation"],
+    latencyMetric: "22ms API Edge Hit",
+    availabilityMetric: "Instant Purge Hooks",
+    deploymentModel: "Global Headless Content Mesh",
+    architectureSummary:
+      "Typed schema builders generate automatic TypeScript SDKs for frontend clients and push surrogate-key cache invalidations globally within 300ms of editorial publish.",
+    beforeLabel: "Bloated Monolithic Plugins",
+    afterLabel: "Octesy Edge Headless Core",
+    telemetryComparison: [
+      {
+        label: "API Response Time",
+        before: "780ms DB query",
+        after: "22ms edge cache",
+      },
+      {
+        label: "Security Surface",
+        before: "20+ unpatched plugins",
+        after: "Zero-plugin core API",
+      },
+      {
+        label: "Localization Rollout",
+        before: "Cloned separate sites",
+        after: "Unified locale fallback",
+      },
     ],
   },
 ];
@@ -337,6 +624,25 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Legacy batch reconciliation caused 14-minute settlement delays during peak retail hours and exposed inconsistent webhook retry states.",
     solution:
       "Octesy designed an event-sourced double-entry clearing pipeline with deterministic idempotency keys, hardware-backed signing, and automated failover.",
+    beforeLabel: "Legacy Batch Reconciliation",
+    afterLabel: "Event-Sourced Clearing Mesh",
+    telemetryComparison: [
+      {
+        label: "Settlement Clear Window",
+        before: "14 mins batch cron",
+        after: "410ms event stream",
+      },
+      {
+        label: "Peak API p99 Latency",
+        before: "890ms origin locks",
+        after: "320ms edge routed",
+      },
+      {
+        label: "Webhook Idempotency",
+        before: "2.1% duplicate retries",
+        after: "100% deterministic keys",
+      },
+    ],
   },
   {
     id: "cyber-sentinel",
@@ -361,6 +667,25 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Distributed freight partners relied on brittle VPN tunnels and shared credentials that failed international security compliance audits.",
     solution:
       "We replaced legacy VPNs with short-lived cryptographic certificates, continuous device posture checks, and an immutable compliance trail.",
+    beforeLabel: "Shared Legacy VPN Tunnels",
+    afterLabel: "Zero-Trust Cryptographic Mesh",
+    telemetryComparison: [
+      {
+        label: "Lateral Movement Exposure",
+        before: "Flat subnet trust",
+        after: "Micro-segmented mTLS",
+      },
+      {
+        label: "Credential Lifespan",
+        before: "Static shared certs",
+        after: "15-min ephemeral tokens",
+      },
+      {
+        label: "Audit Compliance Pass",
+        before: "3 failed partner checks",
+        after: "100% ISO/SOC2 ready",
+      },
+    ],
   },
   {
     id: "cloud-nexus",
@@ -385,6 +710,25 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Enterprise customers waited up to 45 seconds for multi-million-row cohort queries to render in browser dashboards.",
     solution:
       "Octesy engineered pre-aggregated materialized edge views and streaming query hydration, dropping dashboard paint times below 320ms.",
+    beforeLabel: "Cold Warehouse Scans",
+    afterLabel: "Materialized Edge Hydration",
+    telemetryComparison: [
+      {
+        label: "Cohort Query Hydration",
+        before: "45s spinner wait",
+        after: "320ms edge stream",
+      },
+      {
+        label: "Dashboard Render Frame",
+        before: "18 FPS DOM table",
+        after: "60 FPS canvas virtualization",
+      },
+      {
+        label: "Enterprise Account Expansion",
+        before: "Single-team pilot",
+        after: "+140% multi-region seats",
+      },
+    ],
   },
 ];
 
@@ -482,38 +826,123 @@ export const PRICING_TIERS: PricingTier[] = [
   },
 ];
 
+export const ESTIMATOR_MODULES: EstimatorModule[] = [
+  {
+    id: "web-flagship",
+    name: "Spatial Web Flagship & CMS",
+    category: "Frontend & Brand",
+    bdtMin: 35000,
+    bdtMax: 85000,
+    usdMin: 300,
+    usdMax: 750,
+    weeks: 2,
+    recommendedTier: "Web Ecosystems",
+    deliverable: "Interactive Next.js/React site + 3D accents + SEO setup",
+  },
+  {
+    id: "saas-core",
+    name: "Multi-Tenant SaaS & RBAC Core",
+    category: "Product Engineering",
+    bdtMin: 150000,
+    bdtMax: 380000,
+    usdMin: 1300,
+    usdMax: 3300,
+    weeks: 5,
+    recommendedTier: "Engineering & SaaS",
+    deliverable: "Auth, role boundaries, Postgres ledger & billing webhooks",
+  },
+  {
+    id: "enterprise-erp",
+    name: "Enterprise ERP & Clearing Engine",
+    category: "Distributed Systems",
+    bdtMin: 450000,
+    bdtMax: 1200000,
+    usdMin: 3900,
+    usdMax: 10500,
+    weeks: 8,
+    recommendedTier: "Engineering & SaaS",
+    deliverable: "Double-entry financial core, multi-branch sync & analytics",
+  },
+  {
+    id: "mobile-app",
+    name: "iOS & Android Mobile App",
+    category: "Mobile Engineering",
+    bdtMin: 120000,
+    bdtMax: 290000,
+    usdMin: 1050,
+    usdMax: 2500,
+    weeks: 5,
+    recommendedTier: "Mobile & Dedicated Ops",
+    deliverable: "Flutter / React Native build with offline sync & biometrics",
+  },
+  {
+    id: "security-audit",
+    name: "Zero-Trust Security & Pentest",
+    category: "Cybersecurity",
+    bdtMin: 25000,
+    bdtMax: 65000,
+    usdMin: 220,
+    usdMax: 580,
+    weeks: 1,
+    recommendedTier: "Engineering & SaaS",
+    deliverable: "OWASP verification, WAF tuning & executive risk roadmap",
+  },
+  {
+    id: "sre-retainer",
+    name: "Managed Cloud & SRE Pod",
+    category: "Operations",
+    bdtMin: 15000,
+    bdtMax: 45000,
+    usdMin: 130,
+    usdMax: 390,
+    weeks: 1,
+    recommendedTier: "Mobile & Dedicated Ops",
+    deliverable: "24/7 Root Pulse monitoring, CI/CD & monthly security patches",
+  },
+];
+
 export const TEAM_COLLECTIVE: TeamMember[] = [
   {
     name: "Mustaquim Ahmad",
-    role: "Founder, CTO & Principal System Architect & Designer",
-    specialty: "Distributed Ledgers & Edge Compute",
+    role: "Founder, CTO & Principal Systems Architect",
+    specialty: "Distributed Systems, Cloud & Security",
     location: "Dhaka HQ",
     focus:
-      "Designs multi-region failover topologies and high-throughput Node/Go backends.",
-  },
-  {
-    name: "Sabrina Sarah",
-    role: "Co-Founder, COO & Lead Product Strategist",
-    specialty: "Product Strategy, UX Design & Brand Narrative",
-    location: "Dhaka",
-    focus:
-      "Leads product strategy, threat modeling, and penetration testing for enterprise clients.",
+      "Leads global ITaaS strategy, distributed systems architecture, and zero-trust security for enterprise clients.",
+    image: "/1.webp",
+    fallbackImage:
+      "/src/assets/images/founder_rafiqul_portrait_1797612789363.jpg",
   },
   {
     name: "Tanvir Rahman",
-    role: "Co-Founder, CMO - Marketing & Growth",
-    specialty: "Technical Marketing & Brand Strategy",
+    role: "Co-Founder, COO & Principal Marketing Strategist",
+    specialty: "Marketing, Product Strategy & Operations",
     location: "Dhaka HQ",
     focus:
-      "Crafts beating-edge brand narratives and interactive 3D digital experiences.",
+      "Drives global marketing strategy, product positioning, and operational excellence for Octesy’s ITaaS offerings.",
+    image: "/4.webp",
+    fallbackImage: "/src/assets/images/cto_tariqul_portrait_1797612788333.jpg",
   },
   {
     name: "Asif Rahman",
-    role: "Co-Founder, C00 - Operations & Delivery Lead",
-    specialty: "Global Delivery, SRE Operations & Client Success",
-    location: "Dhaka",
+    role: "Co-Founder, Director Brand & Creative Systems",
+    specialty: "Branding, Sales Enablement & Market Research",
+    location: "Dhaka HQ",
     focus:
-      "Oversees global delivery, SRE operations, and client success for multi-region deployments.",
+      "Leads brand identity, creative systems, and market research to ensure Octesy’s offerings resonate with global clients.",
+    image: "/6.webp",
+    fallbackImage:
+      "/src/assets/images/farhan_chowdhury_portrait_1797612816241.jpg",
+  },
+  {
+    name: "Sabrina Sarah",
+    role: "Co-Founder & Chief of Digital Experience",
+    specialty: "Spatial UI, 3D & Motion Systems",
+    location: "Dhaka HQ",
+    focus:
+      "Leads interactive 3D brand viewports and sub-16ms WebGL interfaces for global clients.",
+    image: "/2.webp",
+    fallbackImage: "/src/assets/images/nadia_rahman_portrait_1797612813702.jpg",
   },
 ];
 
@@ -523,9 +952,12 @@ export interface ClientReview {
   author: string;
   role: string;
   organization: string;
+  monogram: string;
   location: string;
   beforeAfter: string;
   outcomeMetric: string;
+  verifiedVia: string;
+  year: string;
   accent: string;
 }
 
@@ -542,6 +974,8 @@ export interface LeadershipVoice {
   title: string;
   quote: string;
   focus: string;
+  avatar: string;
+  fallbackAvatar?: string;
 }
 
 export const LEADERSHIP_VOICES: LeadershipVoice[] = [
@@ -551,13 +985,18 @@ export const LEADERSHIP_VOICES: LeadershipVoice[] = [
     quote:
       "We founded Octesy in Dhaka to prove that a Bangladeshi software and ITaaS firm can set the global benchmark for architectural rigor. Clients do not come to us for temporary code—they partner with us for resilient digital infrastructure that compounds their competitive edge year after year.",
     focus: "ITaaS Strategy · Global Delivery · Long-Term Client Partnerships",
+    avatar: "/1.webp",
+    fallbackAvatar:
+      "/src/assets/images/founder_rafiqul_portrait_1797612789363.jpg",
   },
   {
     name: "Tanvir Rahman",
-    title: "Co-Founder, CMO - Marketing & Growth",
+    title: "Co-Founder & Chief Operating Officer",
     quote:
-      "Our mission is to craft a new generation of digital experiences that are not only visually compelling but also architecturally sound. By integrating security, performance, and user-centric design, we aim to redefine what it means to deliver software that truly serves its users.",
-    focus: "Brand Narrative · Interactive 3D Experiences · Technical Marketing",
+      "Software breaks at the seams between teams, networks, and neglected security assumptions. At Octesy, every system—from distributed fintech ledgers to interactive 3D client portals—is engineered from day one with deterministic state, zero-trust boundaries, and measurable sub-second latency.",
+    focus: "Distributed Systems · Zero-Trust Security · Engineering Standards",
+    avatar: "/4.webp",
+    fallbackAvatar: "/src/assets/images/cto_tariqul_portrait_1797612788333.jpg",
   },
 ];
 
@@ -601,8 +1040,8 @@ export const ABOUT_TENETS = [
 ];
 
 export const COMPANY_MILESTONES = [
-  { label: "Bangladeshi ITaaS Firm", value: "Est. 2022" },
-  { label: "Production Systems Shipped", value: "42+" },
+  { label: "Bangladeshi ITaaS Firm", value: "Est. 2026" },
+  { label: "Production Systems Shipped", value: "25+" },
   { label: "Global Regions Served", value: "APAC · EU · US" },
   { label: "Security Audit Pass Rate", value: "100%" },
 ];
@@ -650,10 +1089,13 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     author: "Tanvir Hossain",
     role: "Chief Technology Officer",
     organization: "Meridian Pay",
+    monogram: "MP",
     location: "Dhaka · Singapore",
     beforeAfter:
       "14-min batch settlement delays → sub-second idempotent clearing",
     outcomeMetric: "-64% p99 Latency",
+    verifiedVia: "Verified Executive Audit Sign-off · Ref #OCT-MP26",
+    year: "2026",
     accent: "#8CC63F",
   },
   {
@@ -663,9 +1105,12 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     author: "Hendrik Van Der Berg",
     role: "VP of Infrastructure Security",
     organization: "Aegis Logistics",
+    monogram: "AL",
     location: "Rotterdam",
     beforeAfter: "Brittle legacy VPN tunnels → 4,200 zero-trust edge endpoints",
     outcomeMetric: "100% Audit Pass",
+    verifiedVia: "Verified ISO/SOC2 Compliance Engagement · Ref #OCT-AL26",
+    year: "2026",
     accent: "#FDBA21",
   },
   {
@@ -675,9 +1120,12 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     author: "Claire Pemberton",
     role: "Head of Product Engineering",
     organization: "Vektor Analytics",
+    monogram: "VA",
     location: "London",
     beforeAfter: "45s query timeouts → 320ms streaming workspace hydration",
     outcomeMetric: "+140% Seat Growth",
+    verifiedVia: "Verified Multi-Region Production Case · Ref #OCT-VA25",
+    year: "2025",
     accent: "#00D1FF",
   },
 ];

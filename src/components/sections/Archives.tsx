@@ -1,16 +1,20 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUpRight, X, ShieldCheck, Check } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import {
   CASE_STUDIES,
   OCTESY_PRODUCTS,
-  type CaseStudy,
   type OctesyProduct,
 } from "../../data/octesyData";
 import { Reveal } from "../ui/Reveal";
-import { scrollToContact } from "../../lib/utils";
+import { soundscape } from "../../lib/soundscape";
 
 type ProductFilter = "All" | OctesyProduct["category"];
+
+interface ArchivesProps {
+  onSelectProduct: (productId: string) => void;
+  onSelectCase: (caseId: string) => void;
+}
 
 const FILTER_OPTIONS: ProductFilter[] = [
   "All",
@@ -46,12 +50,11 @@ const ProductImageFrame: React.FC<{
   );
 };
 
-export const Archives: React.FC = () => {
+export const Archives: React.FC<ArchivesProps> = ({
+  onSelectProduct,
+  onSelectCase,
+}) => {
   const [filter, setFilter] = useState<ProductFilter>("All");
-  const [activeProduct, setActiveProduct] = useState<OctesyProduct | null>(
-    null,
-  );
-  const [activeCase, setActiveCase] = useState<CaseStudy | null>(null);
 
   const filteredProducts = useMemo(
     () =>
@@ -72,7 +75,7 @@ export const Archives: React.FC = () => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800/80">
             <div>
               <p className="text-sm font-medium text-lime-brand mb-3">
-                Proprietary Software & Client Platforms
+                Proprietary Software &amp; Client Platforms
               </p>
               <h2
                 className="font-display font-bold tracking-tight text-white text-balance"
@@ -90,7 +93,10 @@ export const Archives: React.FC = () => {
                   <button
                     key={opt}
                     type="button"
-                    onClick={() => setFilter(opt)}
+                    onClick={() => {
+                      soundscape.playClick();
+                      setFilter(opt);
+                    }}
                     className={`relative pb-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
                       isSelected
                         ? "text-white"
@@ -116,16 +122,13 @@ export const Archives: React.FC = () => {
           </div>
         </Reveal>
 
-        {/* Museum-Grade Clean Editorial Gallery (No fake browser chrome, full focus on real product UI) */}
+        {/* Museum-Grade Clean Editorial Gallery */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
           {filteredProducts.map((product, idx) => {
             const globalIdx = OCTESY_PRODUCTS.findIndex(
               (p) => p.id === product.id,
             );
-            const isMobile =
-              ("frame" in product &&
-                (product as { frame?: string }).frame === "mobile") ||
-              product.id === "thikana";
+            const isMobile = product.frame === "mobile";
 
             return (
               <Reveal key={product.id} delay={idx * 0.04}>
@@ -143,13 +146,17 @@ export const Archives: React.FC = () => {
                       `${e.clientY - rect.top}px`,
                     );
                   }}
-                  onClick={() => setActiveProduct(product)}
+                  onClick={() => {
+                    soundscape.playSelect();
+                    onSelectProduct(product.id);
+                  }}
                   role="button"
                   tabIndex={0}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" || e.key === " ") {
                       e.preventDefault();
-                      setActiveProduct(product);
+                      soundscape.playSelect();
+                      onSelectProduct(product.id);
                     }
                   }}
                   data-inspect="true"
@@ -157,7 +164,6 @@ export const Archives: React.FC = () => {
                 >
                   {/* Clean Floating UI Artwork Stage */}
                   <div className="relative aspect-16/10 w-full rounded-2xl overflow-hidden bg-[#0a0c10] ring-1 ring-white/10 group-hover:ring-white/25 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
-                    {/* Accent Radial Backlight on Hover */}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -168,7 +174,6 @@ export const Archives: React.FC = () => {
 
                     {isMobile ? (
                       <>
-                        {/* Atmospheric Blurred Backdrop for Vertical Screens like Thikana */}
                         <ProductImageFrame
                           src={product.image}
                           fallbackSrc={product.fallbackImage}
@@ -193,7 +198,6 @@ export const Archives: React.FC = () => {
                       />
                     )}
 
-                    {/* Subtle Bottom Specular Accent Edge */}
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 h-0.5 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
@@ -227,8 +231,11 @@ export const Archives: React.FC = () => {
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-zinc-900 text-xs font-mono text-zinc-400">
-                      {product.highlights.join(" · ")}
+                    <div className="pt-3 border-t border-zinc-900 flex items-center justify-between text-xs font-mono text-zinc-400">
+                      <span className="truncate">{product.highlights[0]}</span>
+                      <span className="text-lime-brand shrink-0 ml-2">
+                        Inspect Specs →
+                      </span>
                     </div>
                   </div>
                 </motion.article>
@@ -275,13 +282,17 @@ export const Archives: React.FC = () => {
                     `${e.clientY - rect.top}px`,
                   );
                 }}
-                onClick={() => setActiveCase(item)}
+                onClick={() => {
+                  soundscape.playSelect();
+                  onSelectCase(item.id);
+                }}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
-                    setActiveCase(item);
+                    soundscape.playSelect();
+                    onSelectCase(item.id);
                   }
                 }}
                 data-inspect="true"
@@ -322,16 +333,21 @@ export const Archives: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-zinc-800">
-                    <div
-                      className="font-mono text-base font-semibold"
-                      style={{ color: item.accent }}
-                    >
-                      {item.impactMetric}
+                  <div className="pt-4 border-t border-zinc-800 flex items-center justify-between gap-2">
+                    <div>
+                      <div
+                        className="font-mono text-base font-semibold"
+                        style={{ color: item.accent }}
+                      >
+                        {item.impactMetric}
+                      </div>
+                      <div className="mt-1 text-xs text-zinc-400">
+                        {item.secondaryMetric}
+                      </div>
                     </div>
-                    <div className="mt-1 text-xs text-zinc-400">
-                      {item.secondaryMetric}
-                    </div>
+                    <span className="text-xs font-mono text-zinc-400 group-hover:text-lime-brand transition-colors">
+                      Deep Dive →
+                    </span>
                   </div>
                 </div>
               </motion.article>
@@ -339,197 +355,6 @@ export const Archives: React.FC = () => {
           ))}
         </div>
       </div>
-
-      {/* Interactive Full-Resolution Product Lightbox Modal */}
-      <AnimatePresence>
-        {activeProduct && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-1500 bg-black/85 flex items-center justify-center p-4"
-            onClick={() => setActiveProduct(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.22 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl rounded-3xl bg-[#0d0e12] border border-zinc-800 overflow-hidden shadow-2xl"
-            >
-              <div className="relative h-75 sm:h-95 w-full bg-[#07090d] flex items-center justify-center p-4">
-                <ProductImageFrame
-                  src={activeProduct.image}
-                  fallbackSrc={activeProduct.fallbackImage}
-                  alt={activeProduct.name}
-                  className="max-w-full max-h-full object-contain rounded-xl"
-                />
-                <button
-                  type="button"
-                  onClick={() => setActiveProduct(null)}
-                  aria-label="Close product modal"
-                  className="absolute top-4 right-4 z-20 w-9 h-9 rounded-xl bg-black/80 border border-zinc-700 text-white flex items-center justify-center hover:bg-zinc-800"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-
-              <div className="p-6 sm:p-8 space-y-5 border-t border-zinc-800">
-                <div>
-                  <div className="text-xs font-mono text-zinc-400">
-                    {activeProduct.category}
-                  </div>
-                  <h3 className="mt-1 font-display text-2xl font-bold text-white">
-                    {activeProduct.name}
-                  </h3>
-                </div>
-
-                <div
-                  className="text-sm font-medium"
-                  style={{ color: activeProduct.accent }}
-                >
-                  {activeProduct.tagline}
-                </div>
-                <p className="text-sm text-zinc-300 leading-relaxed">
-                  {activeProduct.description}
-                </p>
-                <ul className="space-y-2 pt-3 border-t border-zinc-800">
-                  {activeProduct.highlights.map((h) => (
-                    <li
-                      key={h}
-                      className="flex items-center gap-2.5 text-sm text-zinc-300"
-                    >
-                      <Check
-                        className="w-4 h-4 shrink-0"
-                        style={{ color: activeProduct.accent }}
-                      />
-                      <span>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="pt-3 flex items-center justify-end">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveProduct(null);
-                      scrollToContact();
-                    }}
-                    className="px-5 py-2.5 rounded-xl bg-lime-brand text-black text-xs font-semibold hover:bg-[#9ee048] transition-colors"
-                  >
-                    Request Demo or Custom Deployment
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Interactive Case Study Architectural Brief Modal */}
-      <AnimatePresence>
-        {activeCase && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-1500 bg-black/80 flex items-center justify-center p-4"
-            onClick={() => setActiveCase(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 12 }}
-              transition={{ duration: 0.22 }}
-              onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl rounded-3xl bg-[#0d0e12] border border-zinc-700 overflow-hidden shadow-2xl"
-            >
-              <div className="relative aspect-video w-full bg-zinc-900">
-                <img
-                  src={activeCase.image}
-                  alt={activeCase.title}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-[#0d0e12] via-black/30 to-transparent" />
-                <button
-                  type="button"
-                  onClick={() => setActiveCase(null)}
-                  aria-label="Close case study details"
-                  className="absolute top-4 right-4 w-10 h-10 rounded-xl bg-black/75 border border-zinc-700 text-white flex items-center justify-center hover:bg-zinc-800"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-                <div className="absolute bottom-4 left-6 right-6">
-                  <div className="text-xs text-zinc-300">
-                    {activeCase.client} · {activeCase.sector} ·{" "}
-                    {activeCase.region}
-                  </div>
-                  <h3 className="mt-1 font-display text-2xl font-bold text-white">
-                    {activeCase.title}
-                  </h3>
-                </div>
-              </div>
-
-              <div className="p-6 sm:p-8 space-y-5">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pb-4 border-b border-zinc-800">
-                  <div>
-                    <div className="text-xs text-zinc-400">Primary Outcome</div>
-                    <div
-                      className="mt-1 font-mono text-lg font-semibold"
-                      style={{ color: activeCase.accent }}
-                    >
-                      {activeCase.impactMetric}
-                    </div>
-                  </div>
-                  <div>
-                    <div className="text-xs text-zinc-400">Core Stack</div>
-                    <div className="mt-1 text-sm text-zinc-200">
-                      {activeCase.architecture.join(" · ")}
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                    Architectural Bottleneck
-                  </h4>
-                  <p className="mt-1.5 text-sm text-zinc-300 leading-relaxed">
-                    {activeCase.challenge}
-                  </p>
-                </div>
-
-                <div>
-                  <h4 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                    Octesy Engineering Solution
-                  </h4>
-                  <p className="mt-1.5 text-sm text-zinc-300 leading-relaxed">
-                    {activeCase.solution}
-                  </p>
-                </div>
-
-                <div className="pt-3 flex items-center justify-between gap-4">
-                  <div className="flex items-center gap-2 text-xs text-zinc-400">
-                    <ShieldCheck className="w-4 h-4 text-lime-brand" />
-                    <span>Verified production telemetry</span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setActiveCase(null);
-                      scrollToContact();
-                    }}
-                    className="px-5 py-2.5 rounded-xl bg-lime-brand text-black text-xs font-semibold hover:bg-[#9ee048] transition-colors"
-                  >
-                    Build Similar System
-                  </button>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   );
 };

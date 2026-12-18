@@ -1,33 +1,49 @@
-import React, { useState } from 'react';
-import { Check, ArrowUpRight } from 'lucide-react';
-import { CAPABILITY_PILLARS, type CapabilityPillar } from '../../data/octesyData';
-import { CapabilityTopology3D } from '../three/CapabilityTopology3D';
-import { Reveal } from '../ui/Reveal';
-import { scrollToContact } from '../../lib/utils';
+import React, { useState, Suspense, lazy } from "react";
+import { Check, ArrowUpRight } from "lucide-react";
+import {
+  CAPABILITY_PILLARS,
+  type CapabilityPillar,
+} from "../../data/octesyData";
+import { Reveal } from "../ui/Reveal";
+import { scrollToContact } from "../../lib/utils";
+import { soundscape } from "../../lib/soundscape";
+
+const CapabilityTopology3D = lazy(() =>
+  import("../three/CapabilityTopology3D").then((m) => ({
+    default: m.CapabilityTopology3D,
+  })),
+);
 
 export const Capabilities: React.FC = () => {
-  const [selectedId, setSelectedId] = useState<CapabilityPillar['id']>('security');
+  const [selectedId, setSelectedId] =
+    useState<CapabilityPillar["id"]>("security");
 
   const activePillar =
-    CAPABILITY_PILLARS.find((p) => p.id === selectedId) || CAPABILITY_PILLARS[0];
+    CAPABILITY_PILLARS.find((p) => p.id === selectedId) ||
+    CAPABILITY_PILLARS[0];
 
   return (
-    <section id="capabilities" className="bg-[#050505] text-white py-24 sm:py-32">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+    <section
+      id="capabilities"
+      className="bg-obsidian text-white py-24 sm:py-32"
+    >
+      <div className="mx-auto max-w-330 px-4 sm:px-8">
         <Reveal>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-800 pb-10">
             <div>
-              <p className="text-sm font-medium text-[#8CC63F] mb-3">Core Engineering Disciplines</p>
+              <p className="text-sm font-medium text-lime-brand mb-3">
+                Core Engineering Disciplines
+              </p>
               <h2
                 className="font-display font-bold tracking-tight text-white text-balance"
-                style={{ fontSize: 'clamp(2rem, 3.8vw, 3.5rem)' }}
+                style={{ fontSize: "clamp(2rem, 3.8vw, 3.5rem)" }}
               >
                 Four-Layer Systems Architecture
               </h2>
             </div>
             <p className="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
-              Select an engineering discipline to inspect its live 3D structural blueprint and
-              production deliverables.
+              Select an engineering discipline to inspect its live 3D structural
+              blueprint and production deliverables.
             </p>
           </div>
         </Reveal>
@@ -41,11 +57,14 @@ export const Capabilities: React.FC = () => {
                 <button
                   key={pillar.id}
                   type="button"
-                  onClick={() => setSelectedId(pillar.id)}
+                  onClick={() => {
+                    soundscape.playClick();
+                    setSelectedId(pillar.id);
+                  }}
                   className={`text-left p-5 rounded-2xl border transition-all duration-200 ${
                     isSelected
-                      ? 'bg-zinc-900 border-zinc-600'
-                      : 'bg-zinc-950/60 border-zinc-800/80 hover:border-zinc-700'
+                      ? "bg-zinc-900 border-zinc-600"
+                      : "bg-zinc-950/60 border-zinc-800/80 hover:border-zinc-700"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -54,18 +73,33 @@ export const Capabilities: React.FC = () => {
                     </span>
                     <span
                       className="w-2.5 h-2.5 rounded-full shrink-0"
-                      style={{ backgroundColor: isSelected ? pillar.accent : '#3f3f46' }}
+                      style={{
+                        backgroundColor: isSelected ? pillar.accent : "#3f3f46",
+                      }}
                     />
                   </div>
-                  <p className="mt-2 text-sm text-zinc-400 leading-relaxed">{pillar.summary}</p>
+                  <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+                    {pillar.summary}
+                  </p>
                 </button>
               );
             })}
           </div>
 
-          {/* Right 3D Topology & Asymmetric Deliverables */}
+          {/* Right Lazy-Loaded 3D Topology & Asymmetric Deliverables */}
           <div className="lg:col-span-7 flex flex-col gap-6">
-            <CapabilityTopology3D activePillar={selectedId} />
+            <Suspense
+              fallback={
+                <div className="w-full h-95 sm:h-110 rounded-3xl bg-[#090b10] border border-zinc-800 flex flex-col items-center justify-center gap-3">
+                  <div className="w-10 h-10 rounded-full border-2 border-cyan-brand/30 border-t-cyan-brand animate-spin" />
+                  <span className="font-mono text-xs text-zinc-500">
+                    Rendering Layer Blueprint
+                  </span>
+                </div>
+              }
+            >
+              <CapabilityTopology3D activePillar={selectedId} />
+            </Suspense>
 
             {/* Bento Architectural Spec Row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -75,15 +109,20 @@ export const Capabilities: React.FC = () => {
                     {activePillar.title} Deliverables
                   </h3>
                   <span className="font-mono text-xs text-zinc-400">
-                    {activePillar.stack.join(' · ')}
+                    {activePillar.stack.join(" · ")}
                   </span>
                 </div>
 
-                <p className="text-sm text-zinc-300 mb-5 leading-relaxed">{activePillar.outcome}</p>
+                <p className="text-sm text-zinc-300 mb-5 leading-relaxed">
+                  {activePillar.outcome}
+                </p>
 
                 <ul className="space-y-2.5">
                   {activePillar.deliverables.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-sm text-zinc-300"
+                    >
                       <Check
                         className="w-4 h-4 mt-0.5 shrink-0"
                         style={{ color: activePillar.accent }}
@@ -111,8 +150,11 @@ export const Capabilities: React.FC = () => {
 
                 <button
                   type="button"
-                  onClick={scrollToContact}
-                  className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-white text-black text-xs font-semibold hover:bg-[#8CC63F] transition-colors"
+                  onClick={() => {
+                    soundscape.playSelect();
+                    scrollToContact();
+                  }}
+                  className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-white text-black text-xs font-semibold hover:bg-lime-brand transition-colors"
                 >
                   <span>Scope This Architecture</span>
                   <ArrowUpRight className="w-4 h-4" />

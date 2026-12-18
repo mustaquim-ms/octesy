@@ -16,9 +16,10 @@ import {
 } from "lucide-react";
 import { OctesyMark } from "../ui/OctesyMark";
 import { Magnetic } from "../ui/Magnetic";
-import { scrollToSection } from "../../lib/utils";
+import { scrollToSection, scrollToTop } from "../../lib/utils";
+import { soundscape } from "../../lib/soundscape";
 
-export type AppRoute = "home" | "audit";
+export type AppRoute = "home" | "audit" | "product" | "case";
 
 interface NavbarProps {
   route: AppRoute;
@@ -27,40 +28,20 @@ interface NavbarProps {
 
 const TOP_NAV_ITEMS: {
   id: string;
-  index: string;
   label: string;
   route: AppRoute;
   sectionId?: string;
 }[] = [
-  {
-    id: "about",
-    index: "01",
-    label: "About",
-    route: "home",
-    sectionId: "about",
-  },
+  { id: "about", label: "About", route: "home", sectionId: "about" },
   {
     id: "capabilities",
-    index: "02",
     label: "Capabilities",
     route: "home",
     sectionId: "capabilities",
   },
-  {
-    id: "archives",
-    index: "03",
-    label: "Archives",
-    route: "home",
-    sectionId: "archives",
-  },
-  {
-    id: "reviews",
-    index: "04",
-    label: "Reviews",
-    route: "home",
-    sectionId: "reviews",
-  },
-  { id: "audit", index: "05", label: "360° Audit", route: "audit" },
+  { id: "archives", label: "Archives", route: "home", sectionId: "archives" },
+  { id: "reviews", label: "Reviews", route: "home", sectionId: "reviews" },
+  { id: "audit", label: "360° Audit", route: "audit" },
 ];
 
 const SIDEBAR_ITEMS: {
@@ -190,35 +171,41 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
     };
   }, [route, scheduleRailHide]);
 
-  const effectiveActive = route === "audit" ? "audit" : activeSection;
+  const effectiveActive =
+    route === "audit"
+      ? "audit"
+      : route === "product" || route === "case"
+        ? "archives"
+        : activeSection;
   const isScrolledHome = scrolled && route === "home";
   const showLeftSidebar = isScrolledHome && railVisible;
+  const isDarkHeader = route !== "home";
 
   const handleLinkClick = (targetRoute: AppRoute, sectionId?: string) => {
+    soundscape.playClick();
     setMobileOpen(false);
     if (sectionId) setActiveSection(sectionId);
     onNavigate(targetRoute, sectionId);
     if (targetRoute === "home" && sectionId) {
-      window.setTimeout(() => scrollToSection(sectionId), 60);
+      window.setTimeout(() => scrollToSection(sectionId), 65);
+    } else if (targetRoute !== "home") {
+      window.setTimeout(() => scrollToTop(), 30);
     }
   };
 
-  const isAudit = route === "audit";
-
   return (
     <>
-      {/* TOP ARCHITECTURAL PRECISION DOCK (Visible at Hero Top & on /audit route) */}
+      {/* TOP ARCHITECTURAL GLASS DOCK (Clean Open Links with Vertical Roll Hover Animation) */}
       <AnimatePresence>
         {(!isScrolledHome || mobileOpen) && (
           <motion.header
             key="top-navbar-dock"
-            initial={{ opacity: 0, y: -24 }}
+            initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -28, scale: 0.96 }}
+            exit={{ opacity: 0, y: -24, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
-            className="fixed top-0 left-0 right-0 z-[1000] px-4 sm:px-8 pt-4 pointer-events-none"
+            className="fixed top-0 left-0 right-0 z-1000 px-4 sm:px-8 pt-4 pointer-events-none"
           >
-            {/* Outer Precision Gradient Chassis */}
             <div
               onMouseMove={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
@@ -231,203 +218,167 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                   `${e.clientY - rect.top}px`,
                 );
               }}
-              className={`group/nav pointer-events-auto relative mx-auto max-w-[1160px] p-[1px] rounded-[22px] overflow-hidden transition-shadow duration-300 ${
-                isAudit
-                  ? "bg-gradient-to-r from-zinc-800 via-zinc-700/80 to-zinc-800 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
-                  : "bg-gradient-to-r from-zinc-200 via-zinc-300/85 to-zinc-200 shadow-[0_18px_48px_rgba(9,11,15,0.08)]"
+              className={`group/nav pointer-events-auto relative mx-auto max-w-305 flex items-center justify-between gap-6 px-5 sm:px-7 py-2.5 rounded-2xl border overflow-hidden transition-colors duration-300 ${
+                isDarkHeader
+                  ? "bg-[#090b10]/94 border-zinc-800 text-white shadow-[0_20px_50px_rgba(0,0,0,0.55)]"
+                  : "bg-white/95 border-zinc-200/90 text-zinc-950 shadow-[0_12px_36px_rgba(9,11,15,0.06)]"
               }`}
             >
-              {/* Animated Top Edge Shimmer Beam */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute top-0 left-0 h-[1.5px] w-44 animate-beam-sweep bg-gradient-to-r from-transparent via-[#8CC63F] to-[#00D1FF] opacity-85"
-              />
-
-              {/* Cursor-Reactive Border Highlight */}
+              {/* Subtle Cursor-Reactive Sheen */}
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 opacity-0 group-hover/nav:opacity-100 transition-opacity duration-300"
                 style={{
-                  background:
-                    "radial-gradient(260px circle at var(--nx, 50%) var(--ny, 50%), rgba(140, 198, 63, 0.35), transparent 70%)",
+                  background: isDarkHeader
+                    ? "radial-gradient(280px circle at var(--nx, 50%) var(--ny, 50%), rgba(140, 198, 63, 0.12), transparent 70%)"
+                    : "radial-gradient(280px circle at var(--nx, 50%) var(--ny, 50%), rgba(140, 198, 63, 0.1), transparent 70%)",
                 }}
               />
 
-              {/* Inner Architectural Deck */}
-              <div
-                className={`relative flex items-center justify-between gap-4 sm:gap-6 px-4 sm:px-5 py-2.5 rounded-[21px] ${
-                  isAudit
-                    ? "bg-[#090b10]/96 text-white"
-                    : "bg-white/95 text-zinc-950"
-                }`}
+              {/* Zone 1: Logo */}
+              <a
+                href="#hero"
+                aria-label="Octesy Home"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleLinkClick("home", "hero");
+                }}
+                className="relative z-10 flex items-center shrink-0 py-0.5 transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-brand rounded-lg"
               >
-                {/* Zone 1: Enlarged Logo Only + Precision Hairline Divider */}
-                <div className="flex items-center gap-4 shrink-0">
-                  <a
-                    href="#hero"
-                    aria-label="Octesy Home"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleLinkClick("home", "hero");
-                    }}
-                    className="group/logo relative flex items-center py-0.5 px-1.5 rounded-xl transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8CC63F]"
-                  >
-                    {logoAvailable ? (
-                      <img
-                        src="/logo.png"
-                        alt="Octesy"
-                        onError={() => setLogoAvailable(false)}
-                        className="h-10 sm:h-12 w-auto object-contain shrink-0"
-                      />
-                    ) : (
-                      <OctesyMark
-                        className="w-10 h-10 sm:w-11 sm:h-11 shrink-0"
-                        accentColor="#8CC63F"
-                      />
-                    )}
-                  </a>
-
-                  <div
-                    aria-hidden="true"
-                    className={`hidden lg:block h-7 w-px ${
-                      isAudit ? "bg-zinc-800" : "bg-zinc-200"
-                    }`}
+                {logoAvailable ? (
+                  <img
+                    src="/logo.png"
+                    alt="Octesy"
+                    onError={() => setLogoAvailable(false)}
+                    className="h-10 sm:h-12 w-auto object-contain shrink-0"
                   />
-                </div>
+                ) : (
+                  <OctesyMark
+                    className="w-10 h-10 sm:w-11 sm:h-11 shrink-0"
+                    accentColor="#8CC63F"
+                  />
+                )}
+              </a>
 
-                {/* Zone 2: Dark Obsidian Contrast Floating Rail */}
-                <nav
-                  aria-label="Primary Navigation"
-                  className={`hidden md:flex items-center gap-1 p-1.5 rounded-2xl border shadow-inner ${
-                    isAudit
-                      ? "bg-zinc-900/90 border-zinc-800"
-                      : "bg-zinc-950 border-zinc-800/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
-                  }`}
-                >
-                  {TOP_NAV_ITEMS.map((item) => {
-                    const isActive = effectiveActive === item.id;
-                    return (
-                      <a
-                        key={item.id}
-                        href={
-                          item.route === "audit"
-                            ? "#audit"
-                            : `#${item.sectionId}`
-                        }
-                        onClick={(e) => {
-                          e.preventDefault();
-                          handleLinkClick(item.route, item.sectionId);
-                        }}
-                        className={`group/item relative flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                          isActive
-                            ? "text-white"
-                            : "text-zinc-400 hover:text-white"
-                        }`}
-                      >
-                        {isActive && (
-                          <motion.span
-                            layoutId="top-navbar-active-pill"
-                            transition={{
-                              type: "spring",
-                              stiffness: 420,
-                              damping: 32,
-                            }}
-                            className="absolute inset-0 rounded-xl bg-zinc-800/95 border border-zinc-700/80 shadow-[0_2px_12px_rgba(0,0,0,0.4)]"
-                          />
-                        )}
-
-                        {/* Monospaced Index Tag */}
-                        <span
-                          className={`relative z-10 font-mono text-[10px] transition-colors ${
-                            isActive
-                              ? "text-[#8CC63F]"
-                              : "text-zinc-500 group-hover/item:text-[#8CC63F]"
-                          }`}
-                        >
-                          {item.index}
-                        </span>
-
-                        {/* Dual-Layer Kinetic Text Roll on Hover */}
-                        <span className="relative z-10 h-4 overflow-hidden flex flex-col">
-                          <span className="leading-4 transition-transform duration-300 ease-out group-hover/item:-translate-y-4">
-                            {item.label}
-                          </span>
-                          <span
-                            aria-hidden="true"
-                            className="leading-4 text-[#8CC63F] transition-transform duration-300 ease-out group-hover/item:-translate-y-4"
-                          >
-                            {item.label}
-                          </span>
-                        </span>
-
-                        {/* Active Bottom Laser Indicator */}
-                        {isActive && (
-                          <motion.span
-                            layoutId="top-nav-laser"
-                            transition={{
-                              type: "spring",
-                              stiffness: 420,
-                              damping: 30,
-                            }}
-                            className="absolute bottom-0.5 left-3 right-3 h-[2px] rounded-full bg-gradient-to-r from-[#8CC63F] via-[#9ee048] to-[#00D1FF] shadow-[0_0_10px_rgba(140,198,63,0.8)]"
-                          />
-                        )}
-                      </a>
-                    );
-                  })}
-                </nav>
-
-                {/* Zone 3: Magnetic Kinetic CTA + Mobile Trigger */}
-                <div className="flex items-center gap-3 shrink-0">
-                  <Magnetic strength={0.18}>
-                    <button
-                      type="button"
-                      onClick={() => handleLinkClick("home", "contact")}
-                      className={`group/cta relative hidden sm:inline-flex items-center gap-2 overflow-hidden px-5 py-2.5 rounded-xl text-xs font-bold tracking-wide whitespace-nowrap shrink-0 transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8CC63F] ${
-                        isAudit
-                          ? "bg-white text-black shadow-[0_0_24px_rgba(140,198,63,0.2)]"
-                          : "bg-zinc-950 text-white shadow-[0_8px_24px_rgba(0,0,0,0.16)]"
+              {/* Zone 2: Dark Center Capsule with Rollable Text Hover Animation */}
+              <nav
+                aria-label="Primary Navigation"
+                className="relative z-10 hidden md:flex items-center gap-1 lg:gap-2 px-2.5 py-1.5 rounded-xl bg-[#101114] border border-zinc-800/90 shadow-inner"
+              >
+                {TOP_NAV_ITEMS.map((item) => {
+                  const isActive = effectiveActive === item.id;
+                  return (
+                    <a
+                      key={item.id}
+                      href={
+                        item.route === "audit" ? "#audit" : `#${item.sectionId}`
+                      }
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleLinkClick(item.route, item.sectionId);
+                      }}
+                      className={`group/item relative px-3.5 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                        isActive ? "text-white" : "text-zinc-300"
                       }`}
                     >
-                      {/* Sweeping Brand Lime Fill */}
-                      <span
-                        aria-hidden="true"
-                        className="absolute inset-0 -translate-x-full group-hover/cta:translate-x-0 bg-gradient-to-r from-[#8CC63F] to-[#9ee048] transition-transform duration-300 ease-out"
-                      />
+                      {isActive && (
+                        <motion.span
+                          layoutId="top-navbar-active-bg"
+                          transition={{
+                            type: "spring",
+                            stiffness: 420,
+                            damping: 32,
+                          }}
+                          className="absolute inset-0 rounded-lg bg-white/10"
+                        />
+                      )}
 
-                      <span className="relative z-10 group-hover/cta:text-black transition-colors">
-                        Start Project
+                      {/* Rollable Vertical Slot Text */}
+                      <span className="relative z-10 block h-4.5 overflow-hidden leading-4.5">
+                        <span className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/item:-translate-y-full">
+                          {item.label}
+                        </span>
+                        <span
+                          aria-hidden="true"
+                          className="block text-lime-brand font-bold transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/item:-translate-y-full"
+                        >
+                          {item.label}
+                        </span>
                       </span>
 
-                      {/* Dual-Arrow Kinetic Exchange */}
-                      <span className="relative z-10 w-4 h-4 overflow-hidden flex items-center justify-center">
-                        <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/cta:translate-x-4 group-hover/cta:-translate-y-4" />
-                        <ArrowUpRight className="w-3.5 h-3.5 absolute -translate-x-4 translate-y-4 text-black transition-transform duration-300 group-hover/cta:translate-x-0 group-hover/cta:translate-y-0" />
-                      </span>
-                    </button>
-                  </Magnetic>
+                      {isActive && (
+                        <motion.span
+                          layoutId="top-nav-laser"
+                          transition={{
+                            type: "spring",
+                            stiffness: 420,
+                            damping: 30,
+                          }}
+                          className="absolute bottom-0.5 left-3 right-3 h-0.5 rounded-full bg-lime-brand"
+                        />
+                      )}
+                    </a>
+                  );
+                })}
+              </nav>
 
+              {/* Zone 3: Magnetic Kinetic Wipe CTA + Mobile Trigger */}
+              <div className="relative z-10 flex items-center gap-3 shrink-0">
+                <Magnetic strength={0.16}>
                   <button
                     type="button"
-                    onClick={() => setMobileOpen((prev) => !prev)}
-                    aria-label={
-                      mobileOpen
-                        ? "Close navigation menu"
-                        : "Open navigation menu"
-                    }
-                    className={`md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-colors ${
-                      isAudit
-                        ? "border-zinc-800 bg-zinc-900 text-white"
-                        : "border-zinc-200 bg-zinc-50 text-zinc-950"
+                    onClick={() => handleLinkClick("home", "contact")}
+                    className={`group/cta relative hidden sm:inline-flex items-center gap-2 overflow-hidden px-5 py-2.5 rounded-xl text-xs font-bold tracking-wide whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-brand ${
+                      isDarkHeader
+                        ? "bg-white text-black"
+                        : "bg-zinc-950 text-white"
                     }`}
                   >
-                    {mobileOpen ? (
-                      <X className="w-5 h-5" />
-                    ) : (
-                      <Menu className="w-5 h-5" />
-                    )}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 -translate-x-full group-hover/cta:translate-x-0 bg-lime-brand transition-transform duration-300 ease-out"
+                    />
+                    <span className="relative z-10 h-4 overflow-hidden leading-4">
+                      <span className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:-translate-y-full">
+                        Start Project
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="block text-black transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:-translate-y-full"
+                      >
+                        Start Project
+                      </span>
+                    </span>
+                    <span className="relative z-10 w-3.5 h-3.5 overflow-hidden flex items-center justify-center">
+                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/cta:translate-x-4 group-hover/cta:-translate-y-4" />
+                      <ArrowUpRight className="w-3.5 h-3.5 absolute -translate-x-4 translate-y-4 text-black transition-transform duration-300 group-hover/cta:translate-x-0 group-hover/cta:translate-y-0" />
+                    </span>
                   </button>
-                </div>
+                </Magnetic>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    soundscape.playClick();
+                    setMobileOpen((prev) => !prev);
+                  }}
+                  aria-label={
+                    mobileOpen
+                      ? "Close navigation menu"
+                      : "Open navigation menu"
+                  }
+                  className={`md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-colors ${
+                    isDarkHeader
+                      ? "border-zinc-800 bg-zinc-900 text-white"
+                      : "border-zinc-200 bg-zinc-50 text-zinc-950"
+                  }`}
+                >
+                  {mobileOpen ? (
+                    <X className="w-5 h-5" />
+                  ) : (
+                    <Menu className="w-5 h-5" />
+                  )}
+                </button>
               </div>
             </div>
           </motion.header>
@@ -442,11 +393,11 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
             setRailVisible(true);
             scheduleRailHide();
           }}
-          className="fixed left-0 top-1/4 bottom-1/4 w-4 z-[990] hidden sm:block"
+          className="fixed left-0 top-1/4 bottom-1/4 w-4 z-990 hidden sm:block"
         />
       )}
 
-      {/* SCROLLED LEFT-MIDDLE ICON-ONLY SIDEBAR RAIL (Visible while scrolling, auto-hides while reading) */}
+      {/* SCROLLED LEFT-MIDDLE ICON-ONLY SIDEBAR RAIL */}
       <AnimatePresence>
         {showLeftSidebar && (
           <motion.aside
@@ -465,9 +416,9 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
               scheduleRailHide();
             }}
             aria-label="Section Quick Navigation"
-            className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-[1000] hidden sm:flex flex-col items-center gap-1.5 p-2 rounded-2xl bg-[#0a0c10]/96 border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
+            className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-1000 hidden sm:flex flex-col items-center gap-1.5 p-2 rounded-2xl bg-[#0a0c10]/96 border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
           >
-            {/* Compact Brand Mark at Top of Rail */}
+            {/* Compact Brand Mark */}
             <button
               type="button"
               onClick={() => handleLinkClick("home", "hero")}
@@ -513,12 +464,11 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                         stiffness: 420,
                         damping: 30,
                       }}
-                      className="absolute inset-0 rounded-xl bg-[#8CC63F] shadow-[0_0_14px_rgba(140,198,63,0.45)]"
+                      className="absolute inset-0 rounded-xl bg-lime-brand shadow-[0_0_14px_rgba(140,198,63,0.45)]"
                     />
                   )}
                   <Icon className="relative z-10 w-4 h-4" />
 
-                  {/* Hover Label Tooltip */}
                   <span className="pointer-events-none absolute left-12 px-2.5 py-1 rounded-lg bg-[#101217] border border-zinc-700 text-xs font-medium text-white whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-xl">
                     {item.label}
                   </span>
@@ -531,10 +481,13 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
 
       {/* Mobile Compact Floating Menu Trigger when scrolled */}
       {isScrolledHome && !mobileOpen && (
-        <div className="sm:hidden fixed top-4 left-4 z-[1000]">
+        <div className="sm:hidden fixed top-4 left-4 z-1000">
           <button
             type="button"
-            onClick={() => setMobileOpen(true)}
+            onClick={() => {
+              soundscape.playClick();
+              setMobileOpen(true);
+            }}
             aria-label="Open navigation menu"
             className="w-11 h-11 rounded-2xl bg-[#0a0c10]/95 border border-zinc-800 text-white flex items-center justify-center shadow-xl"
           >
@@ -545,7 +498,7 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="fixed top-20 left-4 right-4 z-[1000] md:hidden p-5 rounded-2xl bg-[#090a0d] border border-zinc-800 text-white shadow-2xl">
+        <div className="fixed top-20 left-4 right-4 z-1000 md:hidden p-5 rounded-2xl bg-[#090a0d] border border-zinc-800 text-white shadow-2xl">
           <div className="flex flex-col gap-2 text-sm font-medium">
             {SIDEBAR_ITEMS.map((item) => (
               <button
@@ -554,7 +507,7 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                 onClick={() => handleLinkClick(item.route, item.sectionId)}
                 className={`flex items-center gap-3 text-left py-2 border-b border-zinc-800/70 ${
                   effectiveActive === item.id
-                    ? "text-[#8CC63F] font-semibold"
+                    ? "text-lime-brand font-semibold"
                     : "text-zinc-300"
                 }`}
               >

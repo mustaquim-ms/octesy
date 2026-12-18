@@ -19,23 +19,66 @@ import { StudioAndTeam } from "./components/sections/StudioAndTeam";
 import { Pricing } from "./components/sections/Pricing";
 import { TransformAndContact } from "./components/sections/TransformAndContact";
 import { AuditPage } from "./components/sections/AuditPage";
+import { DetailPage } from "./components/sections/DetailPage";
+import { SmoothInertiaScroller } from "./lib/smoothScroll";
+import { registerScroller, scrollToSection, scrollToTop } from "./lib/utils";
+import type { ConfiguredScope } from "./data/octesyData";
+
+interface RouteState {
+  route: AppRoute;
+  detailId: string;
+}
+
+function parseHashRoute(hash: string): RouteState {
+  if (hash === "#audit") {
+    return { route: "audit", detailId: "" };
+  }
+  if (hash.startsWith("#product/")) {
+    return { route: "product", detailId: hash.replace("#product/", "").trim() };
+  }
+  if (hash.startsWith("#case/")) {
+    return { route: "case", detailId: hash.replace("#case/", "").trim() };
+  }
+  return { route: "home", detailId: "" };
+}
 
 export default function App() {
-  const [route, setRoute] = useState<AppRoute>(() => {
-    if (typeof window !== "undefined" && window.location.hash === "#audit") {
-      return "audit";
+  const [routeState, setRouteState] = useState<RouteState>(() => {
+    if (typeof window !== "undefined") {
+      return parseHashRoute(window.location.hash);
     }
-    return "home";
+    return { route: "home", detailId: "" };
   });
 
   const [selectedTier, setSelectedTier] =
     useState<string>("Engineering & SaaS");
+  const [configuredScope, setConfiguredScope] =
+    useState<ConfiguredScope | null>(null);
 
+  // Global Zero-Dependency Smooth Inertia Scroll
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (prefersReduced) return;
+
+    const scroller = new SmoothInertiaScroller();
+    registerScroller(scroller);
+
+    return () => {
+      registerScroller(null);
+      scroller.destroy();
+    };
+  }, []);
+
+  // Browser Back/Forward Hash Sync
   useEffect(() => {
     const onHashChange = () => {
-      if (window.location.hash === "#audit") {
-        setRoute("audit");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+      const parsed = parseHashRoute(window.location.hash);
+      setRouteState(parsed);
+      if (parsed.route !== "home") {
+        scrollToTop();
       }
     };
     window.addEventListener("hashchange", onHashChange);
@@ -44,23 +87,57 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (targetRoute: AppRoute, sectionId?: string) => {
-      setRoute(targetRoute);
       if (targetRoute === "audit") {
+        setRouteState({ route: "audit", detailId: "" });
         window.history.replaceState(null, "", "#audit");
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        scrollToTop();
+        return;
+      }
+
+      if (targetRoute === "product" && sectionId) {
+        setRouteState({ route: "product", detailId: sectionId });
+        window.history.replaceState(null, "", `#product/${sectionId}`);
+        scrollToTop();
+        return;
+      }
+
+      if (targetRoute === "case" && sectionId) {
+        setRouteState({ route: "case", detailId: sectionId });
+        window.history.replaceState(null, "", `#case/${sectionId}`);
+        scrollToTop();
+        return;
+      }
+
+      setRouteState({ route: "home", detailId: "" });
+      window.history.replaceState(
+        null,
+        "",
+        sectionId ? `#${sectionId}` : "#hero",
+      );
+      if (!sectionId || sectionId === "hero") {
+        scrollToTop();
       } else {
-        window.history.replaceState(
-          null,
-          "",
-          sectionId ? `#${sectionId}` : "#hero",
-        );
-        if (!sectionId) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
+        window.setTimeout(() => scrollToSection(sectionId), 65);
       }
     },
     [],
   );
+
+  const handleDeploySimilar = useCallback((systemTitle: string) => {
+    setSelectedTier("Engineering & SaaS");
+    setConfiguredScope({
+      tier: "Engineering & SaaS",
+      velocity: "standard",
+      modules: [`Reference Blueprint: ${systemTitle}`],
+      bdtRange: "Custom Architecture Quote",
+      usdRange: "Tailored SLA Scope",
+      timelineWeeks: "2–8 Weeks",
+      summaryText: `Interested in architecting a production deployment modeled after "${systemTitle}". Please advise on cloud topology, security hardening, and sprint kickoff.`,
+    });
+    setRouteState({ route: "home", detailId: "" });
+    window.history.replaceState(null, "", "#contact");
+    window.setTimeout(() => scrollToSection("contact-form-panel"), 90);
+  }, []);
 
   return (
     <div className="min-h-screen bg-obsidian text-white selection:bg-lime-brand selection:text-black">
@@ -68,23 +145,38 @@ export default function App() {
       <CustomCursor />
       <ScrollProgressAndTop />
 
-      <Navbar route={route} onNavigate={handleNavigate} />
+      <Navbar route={routeState.route} onNavigate={handleNavigate} />
 
       <main>
-        {route === "audit" ? (
+        {routeState.route === "audit" ? (
           <AuditPage onBackHome={() => handleNavigate("home", "hero")} />
+        ) : routeState.route === "product" || routeState.route === "case" ? (
+          <DetailPage
+            mode={routeState.route}
+            itemId={routeState.detailId}
+            onBackToArchives={() => handleNavigate("home", "archives")}
+            onDeploySimilar={handleDeploySimilar}
+          />
         ) : (
           <>
             <Hero onOpenAudit={() => handleNavigate("audit")} />
             <AboutSection />
             <Capabilities />
             <ProcessSection />
-            <Archives />
+            <Archives
+              onSelectProduct={(id) => handleNavigate("product", id)}
+              onSelectCase={(id) => handleNavigate("case", id)}
+            />
             <ReviewsSection onOpenAudit={() => handleNavigate("audit")} />
             <StudioAndTeam />
-            <Pricing onSelectTier={setSelectedTier} />
+            <Pricing
+              onSelectTier={setSelectedTier}
+              onApplyConfiguredScope={(scope) => setConfiguredScope(scope)}
+            />
             <TransformAndContact
               selectedTier={selectedTier}
+              configuredScope={configuredScope}
+              onClearScope={() => setConfiguredScope(null)}
               onOpenAudit={() => handleNavigate("audit")}
             />
           </>

@@ -1,8 +1,9 @@
 import React, { useState } from "react";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { OctesyMark } from "../ui/OctesyMark";
-import { scrollToSection } from "../../lib/utils";
+import { scrollToSection, scrollToTop } from "../../lib/utils";
 import { downloadOctesyBrochure } from "../../lib/brochure";
+import { soundscape } from "../../lib/soundscape";
 import type { AppRoute } from "../layout/Navbar";
 
 interface FooterProps {
@@ -87,11 +88,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   const [footerLogoAvailable, setFooterLogoAvailable] = useState(true);
 
   const handleNav = (route: AppRoute, sectionId?: string) => {
+    soundscape.playClick();
     onNavigate(route, sectionId);
     if (route === "home" && sectionId) {
-      window.setTimeout(() => scrollToSection(sectionId), 60);
+      window.setTimeout(() => scrollToSection(sectionId), 65);
     } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      scrollToTop();
     }
   };
 
