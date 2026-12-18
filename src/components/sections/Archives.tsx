@@ -66,12 +66,12 @@ export const Archives: React.FC = () => {
       id="archives"
       className="bg-zinc-950 text-white py-24 sm:py-32 border-t border-zinc-900"
     >
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
+      <div className="mx-auto max-w-330 px-4 sm:px-8">
         {/* PART 1: OCTESY PRODUCT ECOSYSTEM */}
         <Reveal>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800/80">
             <div>
-              <p className="text-sm font-medium text-[#8CC63F] mb-3">
+              <p className="text-sm font-medium text-lime-brand mb-3">
                 Proprietary Software & Client Platforms
               </p>
               <h2
@@ -106,7 +106,7 @@ export const Archives: React.FC = () => {
                           stiffness: 420,
                           damping: 32,
                         }}
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#8CC63F]"
+                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-lime-brand"
                       />
                     )}
                   </button>
@@ -122,7 +122,10 @@ export const Archives: React.FC = () => {
             const globalIdx = OCTESY_PRODUCTS.findIndex(
               (p) => p.id === product.id,
             );
-            const isMobile = product.frame === "mobile";
+            const isMobile =
+              ("frame" in product &&
+                (product as { frame?: string }).frame === "mobile") ||
+              product.id === "thikana";
 
             return (
               <Reveal key={product.id} delay={idx * 0.04}>
@@ -153,7 +156,7 @@ export const Archives: React.FC = () => {
                   className="group relative h-full flex flex-col cursor-pointer"
                 >
                   {/* Clean Floating UI Artwork Stage */}
-                  <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden bg-[#0a0c10] ring-1 ring-white/10 group-hover:ring-white/25 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
+                  <div className="relative aspect-16/10 w-full rounded-2xl overflow-hidden bg-[#0a0c10] ring-1 ring-white/10 group-hover:ring-white/25 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
                     {/* Accent Radial Backlight on Hover */}
                     <div
                       aria-hidden="true"
@@ -172,7 +175,7 @@ export const Archives: React.FC = () => {
                           alt=""
                           className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-35 scale-110"
                         />
-                        <div className="relative z-[1] w-full h-full flex items-center justify-center p-3">
+                        <div className="relative z-1 w-full h-full flex items-center justify-center p-3">
                           <ProductImageFrame
                             src={product.image}
                             fallbackSrc={product.fallbackImage}
@@ -193,7 +196,7 @@ export const Archives: React.FC = () => {
                     {/* Subtle Bottom Specular Accent Edge */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 h-[2px] scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
+                      className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 h-0.5 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
                       style={{ backgroundColor: product.accent }}
                     />
                   </div>
@@ -208,7 +211,7 @@ export const Archives: React.FC = () => {
                         <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                       </div>
 
-                      <h3 className="mt-2 font-display text-xl font-bold text-white tracking-tight group-hover:text-[#8CC63F] transition-colors">
+                      <h3 className="mt-2 font-display text-xl font-bold text-white tracking-tight group-hover:text-lime-brand transition-colors">
                         {product.name}
                       </h3>
 
@@ -238,7 +241,7 @@ export const Archives: React.FC = () => {
         <Reveal>
           <div className="mt-28 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-zinc-800">
             <div>
-              <p className="text-sm font-medium text-[#FDBA21] mb-3">
+              <p className="text-sm font-medium text-amber-brand mb-3">
                 Selected Case Studies
               </p>
               <h3
@@ -293,14 +296,14 @@ export const Archives: React.FC = () => {
                   }}
                 />
 
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-900">
+                <div className="relative aspect-4/3 w-full overflow-hidden bg-zinc-900">
                   <img
                     src={item.image}
                     alt={`${item.client} — ${item.title}`}
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent" />
+                  <div className="absolute inset-0 bg-linear-to-t from-zinc-950/90 via-zinc-950/20 to-transparent" />
                   <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-zinc-300">
                     <span>
                       {item.sector} · {item.region} · {item.year}
@@ -344,7 +347,7 @@ export const Archives: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[1500] bg-black/85 flex items-center justify-center p-4"
+            className="fixed inset-0 z-1500 bg-black/85 flex items-center justify-center p-4"
             onClick={() => setActiveProduct(null)}
           >
             <motion.div
@@ -355,7 +358,7 @@ export const Archives: React.FC = () => {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-2xl rounded-3xl bg-[#0d0e12] border border-zinc-800 overflow-hidden shadow-2xl"
             >
-              <div className="relative h-[300px] sm:h-[380px] w-full bg-[#07090d] flex items-center justify-center p-4">
+              <div className="relative h-75 sm:h-95 w-full bg-[#07090d] flex items-center justify-center p-4">
                 <ProductImageFrame
                   src={activeProduct.image}
                   fallbackSrc={activeProduct.fallbackImage}
@@ -413,7 +416,7 @@ export const Archives: React.FC = () => {
                       setActiveProduct(null);
                       scrollToContact();
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-[#8CC63F] text-black text-xs font-semibold hover:bg-[#9ee048] transition-colors"
+                    className="px-5 py-2.5 rounded-xl bg-lime-brand text-black text-xs font-semibold hover:bg-[#9ee048] transition-colors"
                   >
                     Request Demo or Custom Deployment
                   </button>
@@ -431,7 +434,7 @@ export const Archives: React.FC = () => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[1500] bg-black/80 flex items-center justify-center p-4"
+            className="fixed inset-0 z-1500 bg-black/80 flex items-center justify-center p-4"
             onClick={() => setActiveCase(null)}
           >
             <motion.div
@@ -442,14 +445,14 @@ export const Archives: React.FC = () => {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-2xl rounded-3xl bg-[#0d0e12] border border-zinc-700 overflow-hidden shadow-2xl"
             >
-              <div className="relative aspect-[16/9] w-full bg-zinc-900">
+              <div className="relative aspect-video w-full bg-zinc-900">
                 <img
                   src={activeCase.image}
                   alt={activeCase.title}
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0d0e12] via-black/30 to-transparent" />
+                <div className="absolute inset-0 bg-linear-to-t from-[#0d0e12] via-black/30 to-transparent" />
                 <button
                   type="button"
                   onClick={() => setActiveCase(null)}
@@ -508,7 +511,7 @@ export const Archives: React.FC = () => {
 
                 <div className="pt-3 flex items-center justify-between gap-4">
                   <div className="flex items-center gap-2 text-xs text-zinc-400">
-                    <ShieldCheck className="w-4 h-4 text-[#8CC63F]" />
+                    <ShieldCheck className="w-4 h-4 text-lime-brand" />
                     <span>Verified production telemetry</span>
                   </div>
                   <button
@@ -517,7 +520,7 @@ export const Archives: React.FC = () => {
                       setActiveCase(null);
                       scrollToContact();
                     }}
-                    className="px-5 py-2.5 rounded-xl bg-[#8CC63F] text-black text-xs font-semibold hover:bg-[#9ee048] transition-colors"
+                    className="px-5 py-2.5 rounded-xl bg-lime-brand text-black text-xs font-semibold hover:bg-[#9ee048] transition-colors"
                   >
                     Build Similar System
                   </button>

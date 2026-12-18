@@ -484,36 +484,36 @@ export const PRICING_TIERS: PricingTier[] = [
 
 export const TEAM_COLLECTIVE: TeamMember[] = [
   {
-    name: "Tariqul Islam",
-    role: "Principal Systems Architect",
+    name: "Mustaquim Ahmad",
+    role: "Founder, CTO & Principal System Architect & Designer",
     specialty: "Distributed Ledgers & Edge Compute",
     location: "Dhaka HQ",
     focus:
       "Designs multi-region failover topologies and high-throughput Node/Go backends.",
   },
   {
-    name: "Nadia Rahman",
-    role: "Head of Zero-Trust Security",
-    specialty: "Offensive Auditing & Cryptography",
-    location: "Dhaka · Singapore",
+    name: "Sabrina Sarah",
+    role: "Co-Founder, COO & Lead Product Strategist",
+    specialty: "Product Strategy, UX Design & Brand Narrative",
+    location: "Dhaka",
     focus:
-      "Leads 360° penetration testing, cloud IAM hardening, and OWASP verification.",
+      "Leads product strategy, threat modeling, and penetration testing for enterprise clients.",
   },
   {
-    name: "Farhan Chowdhury",
-    role: "Director of Spatial UI & 3D",
-    specialty: "WebGL, Shaders & Motion Systems",
+    name: "Tanvir Rahman",
+    role: "Co-Founder, CMO - Marketing & Growth",
+    specialty: "Technical Marketing & Brand Strategy",
     location: "Dhaka HQ",
     focus:
-      "Crafts physically-based 3D brand viewports and sub-16ms interactive interfaces.",
+      "Crafts beating-edge brand narratives and interactive 3D digital experiences.",
   },
   {
-    name: "Sadia Karim",
-    role: "Lead Cloud & Data Engineer",
-    specialty: "Databricks, Postgres & SRE",
-    location: "Dhaka · London",
+    name: "Asif Rahman",
+    role: "Co-Founder, C00 - Operations & Delivery Lead",
+    specialty: "Global Delivery, SRE Operations & Client Success",
+    location: "Dhaka",
     focus:
-      "Architects real-time analytics pipelines and zero-downtime Kubernetes delivery.",
+      "Oversees global delivery, SRE operations, and client success for multi-region deployments.",
   },
 ];
 
@@ -546,18 +546,18 @@ export interface LeadershipVoice {
 
 export const LEADERSHIP_VOICES: LeadershipVoice[] = [
   {
-    name: "Rafiqul Hasan",
-    title: "Founder & Chief Executive Officer",
+    name: "Mustaquim Ahmad",
+    title: "Founder & Chief Technology Officer",
     quote:
       "We founded Octesy in Dhaka to prove that a Bangladeshi software and ITaaS firm can set the global benchmark for architectural rigor. Clients do not come to us for temporary code—they partner with us for resilient digital infrastructure that compounds their competitive edge year after year.",
     focus: "ITaaS Strategy · Global Delivery · Long-Term Client Partnerships",
   },
   {
-    name: "Tariqul Islam",
-    title: "Co-Founder & Chief Technology Officer",
+    name: "Tanvir Rahman",
+    title: "Co-Founder, CMO - Marketing & Growth",
     quote:
-      "Software breaks at the seams between teams, networks, and neglected security assumptions. At Octesy, every system—from distributed fintech ledgers to interactive 3D client portals—is engineered from day one with deterministic state, zero-trust boundaries, and measurable sub-second latency.",
-    focus: "Distributed Systems · Zero-Trust Security · Engineering Standards",
+      "Our mission is to craft a new generation of digital experiences that are not only visually compelling but also architecturally sound. By integrating security, performance, and user-centric design, we aim to redefine what it means to deliver software that truly serves its users.",
+    focus: "Brand Narrative · Interactive 3D Experiences · Technical Marketing",
   },
 ];
 
