@@ -91,7 +91,7 @@
 }
 
 .animate-orbit-logo {
-  animation: orbit-slow 12s linear infinite;
+  animation: orbit-slow 7.5s linear infinite;
 }
 
 .animate-orbit-reverse {
@@ -128,4 +128,12 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: #8cc63f;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

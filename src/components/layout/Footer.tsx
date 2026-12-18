@@ -27,13 +27,13 @@ const FooterMenuLink: React.FC<FooterMenuLinkProps> = ({
       {/* Subtle Glass Highlight Backdrop */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-xl bg-gradient-to-r from-zinc-900/95 via-zinc-900/60 to-transparent opacity-0 group-hover/link:opacity-100 border border-transparent group-hover/link:border-zinc-800/90 transition-all duration-300"
+        className="pointer-events-none absolute inset-0 rounded-xl bg-linear-to-r from-zinc-900/95 via-zinc-900/60 to-transparent opacity-0 group-hover/link:opacity-100 border border-transparent group-hover/link:border-zinc-800/90 transition-all duration-300"
       />
 
       {/* Left Sliding Brand Chevron */}
       <ChevronRight
         aria-hidden="true"
-        className="relative z-10 w-3.5 h-3.5 text-[#8CC63F] -ml-4 opacity-0 -translate-x-2 group-hover/link:ml-0 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-300 ease-out shrink-0"
+        className="relative z-10 w-3.5 h-3.5 text-lime-brand -ml-4 opacity-0 -translate-x-2 group-hover/link:ml-0 group-hover/link:opacity-100 group-hover/link:translate-x-0 transition-all duration-300 ease-out shrink-0"
       />
 
       {/* Kinetic Text Shift */}
@@ -44,19 +44,19 @@ const FooterMenuLink: React.FC<FooterMenuLinkProps> = ({
       {/* Trailing Diagonal Action Arrow */}
       <ArrowUpRight
         aria-hidden="true"
-        className="relative z-10 ml-auto w-3.5 h-3.5 text-[#8CC63F] opacity-0 -translate-x-1.5 translate-y-1.5 group-hover/link:opacity-100 group-hover/link:translate-x-0 group-hover/link:translate-y-0 transition-all duration-300 ease-out shrink-0"
+        className="relative z-10 ml-auto w-3.5 h-3.5 text-lime-brand opacity-0 -translate-x-1.5 translate-y-1.5 group-hover/link:opacity-100 group-hover/link:translate-x-0 group-hover/link:translate-y-0 transition-all duration-300 ease-out shrink-0"
       />
 
       {/* Bottom Laser Underline Sweep */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-3 right-3 h-[1.5px] bg-gradient-to-r from-[#8CC63F] via-[#00D1FF] to-transparent scale-x-0 origin-left group-hover/link:scale-x-100 transition-transform duration-300 ease-out"
+        className="pointer-events-none absolute bottom-0 left-3 right-3 h-[1.5px] bg-linear-to-r from-lime-brand via-cyan-brand to-transparent scale-x-0 origin-left group-hover/link:scale-x-100 transition-transform duration-300 ease-out"
       />
     </>
   );
 
   const sharedClasses =
-    "group/link relative flex items-center gap-2 w-full px-3 py-2 -mx-3 rounded-xl text-sm transition-opacity duration-300 group-hover/col:opacity-45 hover:!opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8CC63F]";
+    "group/link relative flex items-center gap-2 w-full px-3 py-2 -mx-3 rounded-xl text-sm transition-opacity duration-300 group-hover/col:opacity-45 hover:!opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-brand";
 
   if (href) {
     return (
@@ -114,7 +114,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-[1320px] px-4 sm:px-8">
+      <div className="relative z-10 mx-auto max-w-330 px-4 sm:px-8">
         {/* Interactive Blur-to-Glow Monumental Wordmark */}
         <div
           onMouseEnter={() => setWordmarkHovered(true)}
@@ -144,7 +144,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
         <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-10 items-start">
           <div>
             <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-4">
-              <span className="w-3 h-[2px] bg-[#8CC63F]" />
+              <span className="w-3 h-0.5 bg-lime-brand" />
               <span>Capabilities</span>
             </h3>
             <ul className="group/col space-y-1">
@@ -177,7 +177,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           <div>
             <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-4">
-              <span className="w-3 h-[2px] bg-[#FDBA21]" />
+              <span className="w-3 h-0.5 bg-amber-brand" />
               <span>Agency</span>
             </h3>
             <ul className="group/col space-y-1">
@@ -222,7 +222,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
           <div>
             <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-4">
-              <span className="w-3 h-[2px] bg-[#00D1FF]" />
+              <span className="w-3 h-0.5 bg-cyan-brand" />
               <span>Connect</span>
             </h3>
             <ul className="group/col space-y-1">
@@ -256,62 +256,32 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </ul>
           </div>
 
-          {/* Continuously Rotating Orbital Emblem Return-to-Top */}
+          {/* Continuously Rotating Footer Logo Return-to-Top */}
           <div className="flex flex-col items-start md:items-end justify-between gap-6">
             <button
               type="button"
               onClick={() => handleNav("home", "hero")}
               aria-label="Return to top of Octesy"
-              className="group/emblem relative w-28 h-28 rounded-full bg-zinc-950 border border-zinc-800/90 flex items-center justify-center p-4 transition-all duration-500 hover:border-[#8CC63F] hover:shadow-[0_0_52px_rgba(140,198,63,0.45)]"
+              className="group/emblem relative w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center transition-transform duration-300 hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-brand"
             >
-              {/* Counter-Rotating Precision Orbital Ring */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 120 120"
-                className="pointer-events-none absolute inset-0 w-full h-full animate-orbit-reverse opacity-70 group-hover/emblem:opacity-100 transition-opacity"
-              >
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="56"
-                  fill="none"
-                  stroke="#8CC63F"
-                  strokeWidth="1.5"
-                  strokeDasharray="18 14 4 14"
-                  strokeLinecap="round"
-                  opacity="0.55"
-                />
-                <circle
-                  cx="60"
-                  cy="60"
-                  r="48"
-                  fill="none"
-                  stroke="#00D1FF"
-                  strokeWidth="1"
-                  strokeDasharray="6 22"
-                  strokeLinecap="round"
-                  opacity="0.4"
-                />
-              </svg>
-
-              {/* Soft Radial Backlight */}
+              {/* Soft Ambient Radial Glow */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-4 rounded-full bg-[#8CC63F]/10 blur-md group-hover/emblem:bg-[#8CC63F]/25 transition-colors"
+                className="pointer-events-none absolute inset-2 rounded-full bg-lime-brand/10 blur-xl group-hover/emblem:bg-lime-brand/25 transition-colors duration-300"
               />
 
-              {/* Always-Rotating Center Logo */}
-              <div className="relative z-10 flex items-center justify-center animate-orbit-logo group-hover/emblem:scale-110 transition-transform duration-300">
+              {/* Always-Rotating Center Logo (matching reference video) */}
+              <div className="relative z-10 flex items-center justify-center animate-orbit-logo">
                 {footerLogoAvailable ? (
                   <img
                     src="/footer.webp"
                     alt="Octesy Footer Logo"
                     onError={() => setFooterLogoAvailable(false)}
-                    className="w-16 h-16 object-contain"
+                    className="w-20 h-20 sm:w-24 sm:h-24 object-contain"
                   />
                 ) : (
                   <OctesyMark
-                    className="w-12 h-12 text-white"
+                    className="w-16 h-16 sm:w-20 sm:h-20 text-white"
                     accentColor="#8CC63F"
                   />
                 )}
