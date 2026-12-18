@@ -1,27 +1,68 @@
-"use client";
-import { useEffect, useState } from "react";
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 
-export default function ScrambleText({ text }: { text: string }) {
-  const [displayText, setDisplayText] = useState(text);
-  const chars = "!<>-_\\/[]{}—=+*^?#________";
+const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 
-  useEffect(() => {
+interface ScrambleTextProps {
+  text: string;
+  className?: string;
+  triggerOnMount?: boolean;
+}
+
+export const ScrambleText: React.FC<ScrambleTextProps> = ({
+  text,
+  className = '',
+  triggerOnMount = true,
+}) => {
+  const [display, setDisplay] = useState(text);
+  const intervalRef = useRef<number | null>(null);
+
+  const runScramble = useCallback(() => {
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplay(text);
+      return;
+    }
+
+    if (intervalRef.current) {
+      window.clearInterval(intervalRef.current);
+    }
+
     let iteration = 0;
-    const interval = setInterval(() => {
-      setDisplayText((prev) =>
-        prev
-          .split("")
-          .map((letter, index) => {
+    intervalRef.current = window.setInterval(() => {
+      setDisplay(
+        text
+          .split('')
+          .map((char, index) => {
+            if (char === ' ') return ' ';
             if (index < iteration) return text[index];
-            return chars[Math.floor(Math.random() * chars.length)];
+            return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
           })
-          .join(""),
+          .join('')
       );
-      if (iteration >= text.length) clearInterval(interval);
-      iteration += 1 / 3;
-    }, 30);
-    return () => clearInterval(interval);
+
+      iteration += 0.55;
+      if (iteration >= text.length) {
+        if (intervalRef.current) window.clearInterval(intervalRef.current);
+        setDisplay(text);
+      }
+    }, 24);
   }, [text]);
 
-  return <span>{displayText}</span>;
-}
+  useEffect(() => {
+    if (triggerOnMount) {
+      const timer = window.setTimeout(runScramble, 450);
+      return () => {
+        window.clearTimeout(timer);
+        if (intervalRef.current) window.clearInterval(intervalRef.current);
+      };
+    }
+    return () => {
+      if (intervalRef.current) window.clearInterval(intervalRef.current);
+    };
+  }, [triggerOnMount, runScramble]);
+
+  return (
+    <span onMouseEnter={runScramble} className={className}>
+      {display}
+    </span>
+  );
+};

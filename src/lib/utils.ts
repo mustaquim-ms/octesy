@@ -1,16 +1,18 @@
-export const scrollToContact = (e?: React.MouseEvent) => {
-  if (e) e.preventDefault();
-  const element = document.getElementById("contact");
-  if (element) {
-    const offset = 80;
-    const bodyRect = document.body.getBoundingClientRect().top;
-    const elementRect = element.getBoundingClientRect().top;
-    const elementPosition = elementRect - bodyRect;
-    const offsetPosition = elementPosition - offset;
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
 
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: "smooth",
-    });
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
+
+export function scrollToSection(id: string) {
+  if (typeof document === 'undefined') return;
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-};
+}
+
+export function scrollToContact() {
+  scrollToSection('contact');
+}

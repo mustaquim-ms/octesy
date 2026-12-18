@@ -1,0 +1,6 @@
+{
+  "name": "Octesy",
+  "description": "Software engineering, distributed cloud systems, and zero-trust cybersecurity agency originating from Dhaka for the global edge.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

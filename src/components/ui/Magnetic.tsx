@@ -1,38 +1,48 @@
-"use client";
-import { motion, useSpring, useMotionValue } from "framer-motion";
-import React, { useRef } from "react";
+import React, { useRef, useState, useCallback } from 'react';
+import { motion } from 'framer-motion';
 
-export default function Magnetic({ children }: { children: React.ReactNode }) {
+interface MagneticProps {
+  children: React.ReactNode;
+  className?: string;
+  strength?: number;
+}
+
+export const Magnetic: React.FC<MagneticProps> = ({
+  children,
+  className = '',
+  strength = 0.28,
+}) => {
   const ref = useRef<HTMLDivElement>(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
 
-  const springConfig = { damping: 15, stiffness: 150, mass: 0.1 };
-  const springX = useSpring(x, springConfig);
-  const springY = useSpring(y, springConfig);
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!ref.current) return;
+      const rect = ref.current.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      setOffset({
+        x: (e.clientX - centerX) * strength,
+        y: (e.clientY - centerY) * strength,
+      });
+    },
+    [strength]
+  );
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    const { clientX, clientY } = e;
-    const { left, top, width, height } = ref.current!.getBoundingClientRect();
-    const centerX = left + width / 2;
-    const centerY = top + height / 2;
-    x.set((clientX - centerX) * 0.35); // Strength of pull
-    y.set((clientY - centerY) * 0.35);
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
+  const handleMouseLeave = useCallback(() => {
+    setOffset({ x: 0, y: 0 });
+  }, []);
 
   return (
     <motion.div
       ref={ref}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ x: springX, y: springY }}
+      animate={{ x: offset.x, y: offset.y }}
+      transition={{ type: 'spring', stiffness: 320, damping: 22, mass: 0.2 }}
+      className={className}
     >
       {children}
     </motion.div>
   );
-}
+};

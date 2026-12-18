@@ -1,141 +1,201 @@
-"use client";
-import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { OctesyMark } from './OctesyMark';
 
-export default function PageLoader() {
-  const [isVisible, setIsVisible] = useState(true);
+interface PageLoaderProps {
+  onComplete?: () => void;
+}
+
+export const PageLoader: React.FC<PageLoaderProps> = ({ onComplete }) => {
+  const [phase, setPhase] = useState<'loading' | 'splitting' | 'done'>('loading');
+  const [progress, setProgress] = useState(0);
+  const [logoAvailable, setLogoAvailable] = useState(true);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsVisible(false);
-    }, 4500); // Sequence timing for maximum impact
+    if (typeof document === 'undefined') return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setPhase('done');
+      onComplete?.();
+      return;
+    }
 
-    return () => clearTimeout(timer);
-  }, []);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const start = performance.now();
+    const duration = 1750;
+    let rafId = 0;
+
+    const animateProgress = (now: number) => {
+      const elapsed = now - start;
+      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
+      setProgress(pct);
+      if (elapsed < duration) {
+        rafId = requestAnimationFrame(animateProgress);
+      }
+    };
+    rafId = requestAnimationFrame(animateProgress);
+
+    const splitTimer = window.setTimeout(() => {
+      setPhase('splitting');
+    }, 1850);
+
+    const doneTimer = window.setTimeout(() => {
+      setPhase('done');
+      document.body.style.overflow = prevOverflow;
+      onComplete?.();
+    }, 2500);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.clearTimeout(splitTimer);
+      window.clearTimeout(doneTimer);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onComplete]);
+
+  const handleSkip = () => {
+    setProgress(100);
+    setPhase('splitting');
+    window.setTimeout(() => {
+      setPhase('done');
+      if (typeof document !== 'undefined') {
+        document.body.style.overflow = '';
+      }
+      onComplete?.();
+    }, 480);
+  };
+
+  if (phase === 'done') return null;
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      <div
+        className="fixed inset-0 z-[2000] pointer-events-auto flex items-center justify-center overflow-hidden"
+        role="status"
+        aria-label="Loading Octesy"
+      >
+        {/* Top Mechanical Shutter Panel */}
         <motion.div
-          exit={{ opacity: 1 }} // Keeping container for shutter logic
-          onAnimationStart={() => (document.body.style.overflow = "hidden")}
-          onAnimationComplete={() => (document.body.style.overflow = "unset")}
-          className="fixed inset-0 z-[99999] flex items-center justify-center overflow-hidden bg-transparent"
-        >
-          {/* 1. MECHANICAL SHUTTER EXIT (The Darkness parting ways) */}
-          <motion.div
-            initial={{ y: 0 }}
-            exit={{ y: "-100%" }}
-            transition={{ duration: 1.2, ease: [0.8, 0, 0.1, 1], delay: 0.2 }}
-            className="absolute top-0 left-0 w-full h-1/2 bg-[#020202] z-50 border-b border-white/5"
-          />
-          <motion.div
-            initial={{ y: 0 }}
-            exit={{ y: "100%" }}
-            transition={{ duration: 1.2, ease: [0.8, 0, 0.1, 1], delay: 0.2 }}
-            className="absolute bottom-0 left-0 w-full h-1/2 bg-[#020202] z-50 border-t border-white/5"
-          />
+          initial={{ y: '0%' }}
+          animate={{ y: phase === 'splitting' ? '-100%' : '0%' }}
+          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+          className="absolute top-0 left-0 right-0 h-1/2 bg-[#020202] border-b border-zinc-800/80"
+        />
 
-          {/* 2. CORE CONTENT LAYER */}
-          <div className="relative z-[60] flex flex-col items-center">
-            {/* ANAMORPHIC LENS FLARE (The "Ignition") */}
+        {/* Bottom Mechanical Shutter Panel */}
+        <motion.div
+          initial={{ y: '0%' }}
+          animate={{ y: phase === 'splitting' ? '100%' : '0%' }}
+          transition={{ duration: 0.65, ease: [0.76, 0, 0.24, 1] }}
+          className="absolute bottom-0 left-0 right-0 h-1/2 bg-[#020202] border-t border-zinc-800/80"
+        />
+
+        {/* Ambient Radial Lime Pulse */}
+        <motion.div
+          animate={{
+            opacity: phase === 'splitting' ? 0 : [0.22, 0.45, 0.25],
+            scale: phase === 'splitting' ? 1.2 : [0.95, 1.08, 0.98],
+          }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
+          className="pointer-events-none absolute w-[460px] h-[460px] rounded-full bg-[#8CC63F]/20 blur-[120px]"
+        />
+
+        {/* Horizontal Anamorphic Laser Ignition Line */}
+        <motion.div
+          initial={{ scaleX: 0, opacity: 0 }}
+          animate={{
+            scaleX: phase === 'splitting' ? 1.5 : 1,
+            opacity: phase === 'splitting' ? 0 : [0, 1, 0.35],
+          }}
+          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+          className="absolute left-0 right-0 h-[1px] bg-[#8CC63F] shadow-[0_0_28px_#8CC63F]"
+        />
+
+        {/* Central Logo + OCTESY Animated Typography */}
+        <motion.div
+          animate={{
+            opacity: phase === 'splitting' ? 0 : 1,
+            scale: phase === 'splitting' ? 0.92 : 1,
+          }}
+          transition={{ duration: 0.35 }}
+          className="relative z-10 flex flex-col items-center gap-6 px-6"
+        >
+          {/* Orbiting Ring + Logo Frame (/logo.png with seamless fallback) */}
+          <div className="relative w-28 h-28 flex items-center justify-center">
             <motion.div
-              initial={{ width: 0, opacity: 0 }}
-              animate={{ width: ["0%", "100%", "0%"], opacity: [0, 1, 0] }}
-              transition={{
-                duration: 2,
-                times: [0, 0.5, 1],
-                ease: "easeInOut",
-              }}
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[1px] bg-[#8CC63F] shadow-[0_0_30px_#8CC63F] blur-[2px]"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 7, repeat: Infinity, ease: 'linear' }}
+              className="absolute inset-0 rounded-full border border-dashed border-[#8CC63F]/50"
+            />
+            <motion.div
+              animate={{ rotate: -360 }}
+              transition={{ duration: 11, repeat: Infinity, ease: 'linear' }}
+              className="absolute inset-2 rounded-full border border-zinc-700/80"
             />
 
-            {/* THE ARTIFACT (Logo) */}
             <motion.div
-              initial={{
-                scale: 0.8,
-                opacity: 0,
-                filter: "brightness(0) blur(10px)",
-              }}
-              animate={{
-                scale: 1,
-                opacity: 1,
-                filter: "brightness(1) blur(0px)",
-              }}
-              exit={{
-                scale: 0.9,
-                opacity: 0,
-                filter: "brightness(2) blur(10px)",
-                transition: { duration: 0.4 },
-              }}
-              transition={{
-                duration: 1.5,
-                ease: [0.16, 1, 0.3, 1],
-                delay: 0.5,
-              }}
-              className="relative w-32 h-32 md:w-48 md:h-48"
+              initial={{ scale: 0.72, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+              className="relative w-16 h-16 flex items-center justify-center overflow-hidden rounded-2xl"
             >
-              <Image
-                src="/footer.webp"
-                alt="Octesy"
-                fill
-                className="object-contain"
-                priority
-              />
+              {logoAvailable ? (
+                <img
+                  src="/logo.png"
+                  alt="Octesy Logo"
+                  onError={() => setLogoAvailable(false)}
+                  className="w-14 h-14 object-contain"
+                />
+              ) : (
+                <OctesyMark className="w-14 h-14 text-white" accentColor="#8CC63F" />
+              )}
 
-              {/* High-Frequency Scanning Line */}
+              {/* Vertical High-Frequency Laser Sweep */}
               <motion.div
-                animate={{ top: ["-10%", "110%"] }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                className="absolute left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#8CC63F] to-transparent opacity-40 blur-[1px]"
+                initial={{ top: '0%' }}
+                animate={{ top: ['0%', '96%', '0%'] }}
+                transition={{ duration: 1.25, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute left-0 right-0 h-[2px] bg-[#8CC63F] shadow-[0_0_12px_#8CC63F]"
               />
             </motion.div>
+          </div>
 
-            {/* MONUMENTAL TYPOGRAPHY */}
-            <div className="mt-12 overflow-hidden px-4">
-              <motion.h1
-                initial={{ letterSpacing: "1.5em", opacity: 0, y: 20 }}
-                animate={{ letterSpacing: "0.4em", opacity: 1, y: 0 }}
-                exit={{ opacity: 0, scale: 1.1, transition: { duration: 0.3 } }}
-                transition={{ duration: 2, ease: [0.16, 1, 0.3, 1], delay: 1 }}
-                className="text-4xl md:text-6xl font-black text-white uppercase tracking-[0.4em] flex items-center justify-center italic"
-              >
-                OCTE<span className="text-[#8CC63F]">SY</span>
-              </motion.h1>
+          {/* OCTESY Animated Letter-Spacing Collapse */}
+          <motion.div
+            initial={{ letterSpacing: '1.15em', opacity: 0, y: 8 }}
+            animate={{ letterSpacing: '0.38em', opacity: 1, y: 0 }}
+            transition={{ duration: 1.05, ease: [0.16, 1, 0.3, 1] }}
+            className="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-[0.38em] pl-[0.38em]"
+          >
+            <span className="text-white">OCTE</span>
+            <span className="text-[#8CC63F]">SY</span>
+          </motion.div>
 
-              {/* Spatial Status Readout */}
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: [0, 1, 0.5] }}
-                transition={{ delay: 2, duration: 1 }}
-                className="text-[8px] md:text-[10px] font-mono text-zinc-500 text-center mt-4 tracking-[0.8em] uppercase"
-              >
-                Initializing Core Protocols
-              </motion.p>
+          {/* Calibrated Progress Rail */}
+          <div className="w-48 flex flex-col items-center gap-2">
+            <div className="w-full h-[2px] bg-zinc-800 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-[#8CC63F] transition-all duration-75"
+                style={{ width: `${progress}%` }}
+              />
+            </div>
+            <div className="w-full flex items-center justify-between text-[11px] font-mono text-zinc-400">
+              <span>OCTESY</span>
+              <span>{progress}%</span>
             </div>
           </div>
 
-          {/* BACKGROUND SPATIAL DEPTH (Stars/Grains) */}
-          <div className="absolute inset-0 pointer-events-none z-40">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.05 }}
-              className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] brightness-100"
-            />
-
-            {/* Radial Pulse */}
-            <motion.div
-              animate={{
-                scale: [1, 1.2, 1],
-                opacity: [0.05, 0.1, 0.05],
-              }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute inset-0 bg-[radial-gradient(circle_at_center,#8CC63F_0%,transparent_70%)]"
-            />
-          </div>
+          <button
+            type="button"
+            onClick={handleSkip}
+            className="px-3.5 py-1.5 rounded-lg text-xs font-medium text-zinc-400 hover:text-white border border-zinc-800 hover:border-zinc-600 transition-colors"
+          >
+            Enter Experience
+          </button>
         </motion.div>
-      )}
+      </div>
     </AnimatePresence>
   );
-}
+};
