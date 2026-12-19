@@ -8,6 +8,7 @@ import type { AppRoute } from "../layout/Navbar";
 
 interface FooterProps {
   onNavigate: (route: AppRoute, sectionId?: string) => void;
+  onPreviewBrochure?: () => void;
 }
 
 interface FooterMenuLinkProps {
@@ -83,7 +84,10 @@ const FooterMenuLink: React.FC<FooterMenuLinkProps> = ({
   );
 };
 
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onNavigate,
+  onPreviewBrochure,
+}) => {
   const [wordmarkHovered, setWordmarkHovered] = useState(false);
   const [footerLogoAvailable, setFooterLogoAvailable] = useState(true);
 
@@ -216,7 +220,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <li>
                 <FooterMenuLink
                   label="Capabilities Brochure"
-                  onClick={downloadOctesyBrochure}
+                  onClick={() => {
+                    soundscape.playClick();
+                    if (onPreviewBrochure) onPreviewBrochure();
+                    else downloadOctesyBrochure();
+                  }}
                 />
               </li>
             </ul>

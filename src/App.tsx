@@ -20,6 +20,7 @@ import { Pricing } from "./components/sections/Pricing";
 import { TransformAndContact } from "./components/sections/TransformAndContact";
 import { AuditPage } from "./components/sections/AuditPage";
 import { DetailPage } from "./components/sections/DetailPage";
+import { BrochurePreviewModal } from "./components/ui/BrochurePreviewModal";
 import { SmoothInertiaScroller } from "./lib/smoothScroll";
 import { registerScroller, scrollToSection, scrollToTop } from "./lib/utils";
 import type { ConfiguredScope } from "./data/octesyData";
@@ -54,6 +55,7 @@ export default function App() {
     useState<string>("Engineering & SaaS");
   const [configuredScope, setConfiguredScope] =
     useState<ConfiguredScope | null>(null);
+  const [brochureOpen, setBrochureOpen] = useState<boolean>(false);
 
   // Global Zero-Dependency Smooth Inertia Scroll
   useEffect(() => {
@@ -159,7 +161,10 @@ export default function App() {
           />
         ) : (
           <>
-            <Hero onOpenAudit={() => handleNavigate("audit")} />
+            <Hero
+              onOpenAudit={() => handleNavigate("audit")}
+              onPreviewBrochure={() => setBrochureOpen(true)}
+            />
             <AboutSection />
             <Capabilities />
             <ProcessSection />
@@ -183,7 +188,15 @@ export default function App() {
         )}
       </main>
 
-      <Footer onNavigate={handleNavigate} />
+      <Footer
+        onNavigate={handleNavigate}
+        onPreviewBrochure={() => setBrochureOpen(true)}
+      />
+
+      <BrochurePreviewModal
+        open={brochureOpen}
+        onClose={() => setBrochureOpen(false)}
+      />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Download,
+  Eye,
   Play,
   ShieldCheck,
   Cpu,
@@ -23,6 +24,7 @@ const OctesyCore3D = lazy(() =>
 
 interface HeroProps {
   onOpenAudit: () => void;
+  onPreviewBrochure?: () => void;
 }
 
 const UNIFIED_PILLARS: {
@@ -78,7 +80,10 @@ const TechLogoChip: React.FC<{ name: string; logo: string }> = ({
   );
 };
 
-export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
+export const Hero: React.FC<HeroProps> = ({
+  onOpenAudit,
+  onPreviewBrochure,
+}) => {
   const sectionRef = useRef<HTMLElement>(null);
   const [activeDiscipline, setActiveDiscipline] = useState<DisciplineKey>(null);
 
@@ -259,18 +264,32 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
                 </button>
               </div>
 
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-1 text-xs font-medium text-zinc-600">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-xs font-medium text-zinc-600">
                 <button
                   type="button"
                   onClick={() => {
                     soundscape.playSuccess();
                     downloadOctesyBrochure();
                   }}
-                  className="inline-flex items-center gap-2 text-zinc-700 hover:text-zinc-950 transition-colors font-mono"
+                  className="inline-flex items-center gap-2 text-zinc-700 hover:text-zinc-950 transition-colors font-mono cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5 text-lime-brand" />
                   <span>Download Brochure (PDF)</span>
                 </button>
+
+                {onPreviewBrochure && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundscape.playClick();
+                      onPreviewBrochure();
+                    }}
+                    className="inline-flex items-center gap-1.5 text-zinc-600 hover:text-zinc-950 transition-colors font-mono cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5 text-zinc-400" />
+                    <span>Preview</span>
+                  </button>
+                )}
 
                 <span
                   aria-hidden="true"
@@ -285,7 +304,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
                     soundscape.playClick();
                     onOpenAudit();
                   }}
-                  className="inline-flex items-center gap-1.5 text-zinc-700 hover:text-lime-brand underline underline-offset-4 transition-colors"
+                  className="inline-flex items-center gap-1.5 text-zinc-700 hover:text-lime-brand underline underline-offset-4 transition-colors cursor-pointer"
                 >
                   <span>Request 360° Digital Health Check</span>
                 </button>
