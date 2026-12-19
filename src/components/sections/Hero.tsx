@@ -2,6 +2,7 @@ import React, { useState, useRef, Suspense, lazy } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUpRight,
   Download,
   Play,
   ShieldCheck,
@@ -9,6 +10,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { Magnetic } from "../ui/Magnetic";
+import { ScrambleText } from "../ui/ScrambleText";
 import { TECH_STACK } from "../../data/octesyData";
 import { scrollToSection, scrollToContact } from "../../lib/utils";
 import { downloadOctesyBrochure } from "../../lib/brochure";
@@ -126,9 +128,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
                 style={{ fontSize: "clamp(2rem, 3.15vw, 3.25rem)" }}
               >
                 Still stitching together five different vendors for{" "}
-                <span className="text-lime-brand">
-                  engineering, security, and brand?
-                </span>
+                <ScrambleText
+                  text="engineering, security, and brand?"
+                  className="text-lime-brand"
+                />
               </h1>
 
               <div className="mt-5 h-1 w-20 bg-lime-brand" />
@@ -138,8 +141,8 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
                 one roof.
               </p>
 
-              {/* Unified Convergence Architecture Strip (hover/click to spotlight in 3D) */}
-              <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 border-t border-b border-zinc-200 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200">
+              {/* Unified Convergence Architecture Cards (tactile hover + live 3D focus sync) */}
+              <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {UNIFIED_PILLARS.map((pillar) => {
                   const Icon = pillar.icon;
                   const isFocused = activeDiscipline === pillar.key;
@@ -147,35 +150,78 @@ export const Hero: React.FC<HeroProps> = ({ onOpenAudit }) => {
                     <button
                       key={pillar.key}
                       type="button"
-                      onMouseEnter={() => setActiveDiscipline(pillar.key)}
+                      onMouseEnter={() => {
+                        soundscape.playClick();
+                        setActiveDiscipline(pillar.key);
+                      }}
                       onMouseLeave={() => setActiveDiscipline(null)}
                       onFocus={() => setActiveDiscipline(pillar.key)}
                       onBlur={() => setActiveDiscipline(null)}
                       onClick={() => {
-                        soundscape.playClick();
+                        soundscape.playSelect();
                         setActiveDiscipline((prev) =>
                           prev === pillar.key ? null : pillar.key,
                         );
                       }}
-                      className={`group text-left py-3.5 sm:px-3.5 first:pl-0 last:pr-0 transition-colors cursor-pointer ${
-                        isFocused ? "bg-zinc-50/90" : "hover:bg-zinc-50/60"
+                      className={`group relative overflow-hidden text-left p-4 rounded-2xl border transition-all duration-300 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-brand ${
+                        isFocused
+                          ? "bg-zinc-950 border-zinc-950 text-white -translate-y-1.5 shadow-[0_18px_35px_-18px_rgba(140,198,63,0.45)]"
+                          : "bg-zinc-50/70 border-zinc-200/90 text-zinc-950 hover:bg-zinc-950 hover:border-zinc-950 hover:text-white hover:-translate-y-1.5 hover:shadow-[0_18px_35px_-18px_rgba(140,198,63,0.45)]"
                       }`}
                     >
-                      <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400">
-                        <span>{pillar.index}</span>
-                        <Icon
-                          className={`w-3.5 h-3.5 transition-colors ${
+                      {/* Animated top lime sweep bar */}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute inset-x-0 top-0 h-0.5 bg-lime-brand origin-left transition-transform duration-300 ease-out ${
+                          isFocused
+                            ? "scale-x-100"
+                            : "scale-x-0 group-hover:scale-x-100"
+                        }`}
+                      />
+
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`text-[11px] font-mono tabular-nums tracking-wider transition-colors duration-200 ${
                             isFocused
                               ? "text-lime-brand"
-                              : "text-zinc-400 group-hover:text-zinc-900"
+                              : "text-zinc-400 group-hover:text-lime-brand"
                           }`}
-                        />
+                        >
+                          {pillar.index}
+                        </span>
+                        <span
+                          className={`flex items-center justify-center w-7 h-7 rounded-lg transition-all duration-300 ${
+                            isFocused
+                              ? "bg-lime-brand text-zinc-950 scale-105"
+                              : "bg-white border border-zinc-200 text-zinc-500 group-hover:bg-lime-brand group-hover:border-lime-brand group-hover:text-zinc-950 group-hover:scale-105"
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5" />
+                        </span>
                       </div>
-                      <div className="mt-1.5 text-xs sm:text-sm font-display font-bold text-zinc-950 whitespace-nowrap">
+
+                      <div className="mt-3 text-xs sm:text-[13px] font-display font-bold leading-tight whitespace-nowrap transition-colors duration-200">
                         {pillar.title}
                       </div>
-                      <div className="mt-0.5 text-[11px] text-zinc-500 leading-snug">
+                      <div
+                        className={`mt-1 text-[11px] leading-snug transition-colors duration-200 ${
+                          isFocused
+                            ? "text-zinc-300"
+                            : "text-zinc-500 group-hover:text-zinc-300"
+                        }`}
+                      >
                         {pillar.detail}
+                      </div>
+
+                      <div
+                        className={`mt-3 flex items-center gap-1 text-[10px] font-mono tracking-wide transition-all duration-300 ${
+                          isFocused
+                            ? "text-lime-brand opacity-100 translate-y-0"
+                            : "text-lime-brand opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0"
+                        }`}
+                      >
+                        <span>Focus 3D layer</span>
+                        <ArrowUpRight className="w-3 h-3" />
                       </div>
                     </button>
                   );
