@@ -14,11 +14,13 @@ import { Footer } from "./components/layout/Footer";
 import { Hero } from "./components/sections/Hero";
 import { AboutSection } from "./components/sections/AboutSection";
 import { Capabilities } from "./components/sections/Capabilities";
+import { InteractiveTerminal } from "./components/sections/InteractiveTerminal";
 import { ProcessSection } from "./components/sections/ProcessSection";
 import { Archives } from "./components/sections/Archives";
 import { ReviewsSection } from "./components/sections/ReviewsSection";
 import { StudioAndTeam } from "./components/sections/StudioAndTeam";
 import { Pricing } from "./components/sections/Pricing";
+import { FaqSection } from "./components/sections/FaqSection";
 import { TransformAndContact } from "./components/sections/TransformAndContact";
 import { AuditPage } from "./components/sections/AuditPage";
 import { DetailPage } from "./components/sections/DetailPage";
@@ -197,6 +199,10 @@ export default function App() {
                 />
                 <AboutSection />
                 <Capabilities />
+                <InteractiveTerminal
+                  onNavigate={handleNavigate}
+                  onPreviewBrochure={() => setBrochureOpen(true)}
+                />
                 <ProcessSection />
                 <Archives
                   onSelectProduct={(id) => handleNavigate("product", id)}
@@ -208,6 +214,7 @@ export default function App() {
                   onSelectTier={setSelectedTier}
                   onApplyConfiguredScope={(scope) => setConfiguredScope(scope)}
                 />
+                <FaqSection />
                 <TransformAndContact
                   selectedTier={selectedTier}
                   configuredScope={configuredScope}

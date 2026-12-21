@@ -107,7 +107,7 @@ export const Footer: React.FC<FooterProps> = ({
                 alt="OCTESY"
                 onError={() => setMainLogoAvailable(false)}
                 className="w-auto max-w-full object-contain mx-auto"
-                style={{ height: "clamp(7rem, 18vw, 15rem)" }}
+                style={{ height: "clamp(5.2rem, 17vw, 15rem)" }}
               />
             ) : (
               <div className="inline-flex items-center justify-center gap-4 sm:gap-8">
@@ -159,6 +159,18 @@ export const Footer: React.FC<FooterProps> = ({
                 <FooterMenuLink
                   label="Live 360° Domain Audit"
                   onClick={() => handleNav("audit")}
+                />
+              </li>
+              <li>
+                <FooterMenuLink
+                  label="Interactive Terminal"
+                  onClick={() => handleNav("home", "terminal")}
+                />
+              </li>
+              <li>
+                <FooterMenuLink
+                  label="Common Questions (FAQ)"
+                  onClick={() => handleNav("home", "faq")}
                 />
               </li>
             </ul>

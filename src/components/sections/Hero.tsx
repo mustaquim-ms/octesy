@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { Magnetic } from "../ui/Magnetic";
 import { ScrambleText } from "../ui/ScrambleText";
+import { AnimatedStat } from "../ui/AnimatedStat";
 import { TECH_STACK } from "../../data/octesyData";
 import { scrollToSection, scrollToContact } from "../../lib/utils";
 import { downloadOctesyBrochure } from "../../lib/brochure";
@@ -331,7 +332,7 @@ export const Hero: React.FC<HeroProps> = ({
         <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-[#F5F4F0]/12 border-t border-b border-[#F5F4F0]/14 py-7">
           <div className="lg:pr-6">
             <div className="font-garet text-2xl sm:text-3xl font-bold text-[#FAF9F6]">
-              99.99%
+              <AnimatedStat value="99.99%" />
             </div>
             <div className="mt-1 text-xs text-[#8E8A80]">
               Multi-region production availability
@@ -339,7 +340,7 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
           <div className="lg:px-6">
             <div className="font-garet text-2xl sm:text-3xl font-bold text-[#E8E3D5]">
-              −64%
+              <AnimatedStat value="−64%" />
             </div>
             <div className="mt-1 text-xs text-[#8E8A80]">
               Median p99 latency reduction
@@ -347,7 +348,7 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
           <div className="lg:px-6">
             <div className="font-garet text-2xl sm:text-3xl font-bold text-[#FAF9F6]">
-              24–48h
+              <AnimatedStat value="24–48h" />
             </div>
             <div className="mt-1 text-xs text-[#8E8A80]">
               360° security &amp; SEO audit turnaround
@@ -355,7 +356,7 @@ export const Hero: React.FC<HeroProps> = ({
           </div>
           <div className="lg:pl-6">
             <div className="font-garet text-2xl sm:text-3xl font-bold text-[#E8E3D5]">
-              18M+
+              <AnimatedStat value="18M+" />
             </div>
             <div className="mt-1 text-xs text-[#8E8A80]">
               Daily hardened API requests

@@ -7,6 +7,7 @@ import {
   ITAAS_MODELS,
 } from "../../data/octesyData";
 import { Reveal } from "../ui/Reveal";
+import { AnimatedStat } from "../ui/AnimatedStat";
 import { scrollToSection } from "../../lib/utils";
 import { soundscape } from "../../lib/soundscape";
 
@@ -32,14 +33,14 @@ export const AboutSection: React.FC = () => {
             </div>
 
             <div className="lg:col-span-6 space-y-5">
-              <p className="text-base sm:text-lg text-zinc-300 leading-relaxed">
+              <p className="text-base sm:text-lg text-[#C9C4B8] leading-relaxed">
                 Octesy is a next-generation Bangladeshi software firm and
                 IT-as-a-Service (ITaaS) partner built for ambitious startups and
                 enterprises. We replace fragmented vendor handoffs with unified
                 product engineering, cloud orchestration, and offensive
                 cybersecurity.
               </p>
-              <p className="text-sm sm:text-base text-zinc-400 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#8E8A80] leading-relaxed">
                 From our engineering studio in Dhaka, our squads operate as an
                 extension of client teams across Singapore, London, Rotterdam,
                 and North America—shipping deterministic codebases, interactive
@@ -80,7 +81,7 @@ export const AboutSection: React.FC = () => {
             <Reveal key={item.label} delay={idx * 0.05}>
               <div>
                 <div className="font-garet text-2xl sm:text-3xl font-bold text-[#FAF9F6]">
-                  {item.value}
+                  <AnimatedStat value={item.value} />
                 </div>
                 <div className="mt-1.5 text-xs sm:text-sm text-[#8E8A80]">
                   {item.label}
@@ -110,7 +111,7 @@ export const AboutSection: React.FC = () => {
                 <Reveal key={leader.name} delay={idx * 0.08}>
                   <div className="group h-full p-6 sm:p-8 rounded-2xl bg-[#111115] border border-[#F5F4F0]/14 hover:border-[#F5F4F0]/30 transition-colors flex flex-col justify-between gap-6">
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
-                      <div className="sm:col-span-4 aspect-3/4 w-36 sm:w-full rounded-2xl overflow-hidden bg-black border border-zinc-800 shrink-0">
+                      <div className="sm:col-span-4 aspect-3/4 w-36 sm:w-full rounded-2xl overflow-hidden bg-[#070709] border border-[#F5F4F0]/14 shrink-0">
                         <img
                           src={leader.avatar}
                           alt={`${leader.name} — ${leader.title}`}
@@ -130,15 +131,15 @@ export const AboutSection: React.FC = () => {
 
                       <div className="sm:col-span-8 space-y-4">
                         <Quote className="w-6 h-6" style={{ color: accent }} />
-                        <blockquote className="text-sm sm:text-base text-zinc-200 leading-relaxed font-normal">
+                        <blockquote className="text-sm sm:text-base text-[#E8E3D5] leading-relaxed font-normal">
                           &ldquo;{leader.quote}&rdquo;
                         </blockquote>
                       </div>
                     </div>
 
-                    <div className="pt-5 border-t border-zinc-800/90 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div className="pt-5 border-t border-[#F5F4F0]/12 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
                       <div>
-                        <div className="font-display text-lg font-bold text-white">
+                        <div className="font-garet text-lg font-bold text-[#FAF9F6]">
                           {leader.name}
                         </div>
                         <div
@@ -148,7 +149,7 @@ export const AboutSection: React.FC = () => {
                           {leader.title}
                         </div>
                       </div>
-                      <div className="text-xs text-zinc-500">
+                      <div className="text-xs text-[#8E8A80]">
                         {leader.focus}
                       </div>
                     </div>
@@ -162,7 +163,7 @@ export const AboutSection: React.FC = () => {
         {/* ITaaS Operating Models + Founding Tenets */}
         <div className="mt-14 space-y-12">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-5">
+            <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E8A80] mb-5">
               IT-as-a-Service (ITaaS) Operating Models
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

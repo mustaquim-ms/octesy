@@ -41,7 +41,7 @@ export const Capabilities: React.FC = () => {
                 Four-Layer Systems Architecture
               </h2>
             </div>
-            <p className="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
+            <p className="text-sm sm:text-base text-[#8E8A80] max-w-md leading-relaxed">
               Select an engineering discipline to inspect its live 3D structural
               blueprint and production deliverables.
             </p>
@@ -93,9 +93,9 @@ export const Capabilities: React.FC = () => {
           <div className="lg:col-span-7 flex flex-col gap-6">
             <Suspense
               fallback={
-                <div className="w-full h-95 sm:h-110 rounded-3xl bg-[#090b10] border border-zinc-800 flex flex-col items-center justify-center gap-3">
-                  <div className="w-10 h-10 rounded-full border-2 border-cyan-brand/30 border-t-cyan-brand animate-spin" />
-                  <span className="font-mono text-xs text-zinc-500">
+                <div className="w-full h-95 sm:h-110 rounded-2xl bg-[#0B0B0E] border border-[#F5F4F0]/14 flex flex-col items-center justify-center gap-3">
+                  <div className="w-10 h-10 rounded-full border border-[#F5F4F0]/20 border-t-[#E8E3D5] animate-spin" />
+                  <span className="font-mono text-xs text-[#8E8A80]">
                     Rendering Layer Blueprint
                   </span>
                 </div>

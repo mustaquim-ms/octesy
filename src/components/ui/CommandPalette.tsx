@@ -111,11 +111,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         "Capabilities",
         "Interactive 3D four-layer architecture",
       ],
+      [
+        "terminal",
+        "Interactive Terminal",
+        "Query platforms or run a live domain scan",
+      ],
       ["process", "Delivery Process", "Four-stage engineering cadence"],
       ["archives", "Platforms & Case Studies", "Full editorial software index"],
-      ["reviews", "Client Reviews", "Verified engineering outcomes"],
+      ["reviews", "Client Reviews", "Swipeable partner testimonials carousel"],
       ["team", "Engineering Collective", "Dhaka-to-global senior squads"],
       ["pricing", "Pricing & Scope Estimator", "Transparent BDT / USD tiers"],
+      ["faq", "FAQ", "Ownership, security, timezones & support"],
       ["contact", "Start a Project", "Direct engineering intake form"],
     ].map(([id, label, sublabel]) => ({
       id: `nav-${id}`,

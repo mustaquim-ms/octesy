@@ -936,9 +936,9 @@ export const TEAM_COLLECTIVE: TeamMember[] = [
   },
   {
     name: "Sabrina Sarah",
-    role: "Co-Founder & Chief of Digital Experience",
+    role: "Chief of Digital Experience",
     specialty: "Spatial UI, 3D & Motion Systems",
-    location: "Dhaka HQ",
+    location: "Dhaka · Singapore",
     focus:
       "Leads interactive 3D brand viewports and sub-16ms WebGL interfaces for global clients.",
     image: "/2.webp",
@@ -1127,6 +1127,87 @@ export const CLIENT_REVIEWS: ClientReview[] = [
     verifiedVia: "Verified Multi-Region Production Case · Ref #OCT-VA25",
     year: "2025",
     accent: "#00D1FF",
+  },
+  {
+    id: "saffron-review",
+    quote:
+      "Running 11 dining branches meant losing orders whenever ISP lines dropped and spending hours reconciling paper stock sheets. With Ayojon RMS, every kitchen display routes in milliseconds and offline billing syncs cleanly without a single lost receipt.",
+    author: "Farhana Karim",
+    role: "Director of Operations",
+    organization: "Saffron Hospitality",
+    monogram: "SH",
+    location: "Dhaka · Chattogram",
+    beforeAfter:
+      "11% monthly stock variance → under 0.8% automated reconciliation",
+    outcomeMetric: "35ms KDS Route",
+    verifiedVia: "Verified Multi-Branch Deployment · Ref #OCT-SH26",
+    year: "2026",
+    accent: "#7ed957",
+  },
+  {
+    id: "northbridge-review",
+    quote:
+      "Fee settlement, attendance alerts, and exam grading used to live across four disconnected tools. Octesy deployed our unified campus portal with live biometric hooks—parents now get gate confirmations in under two seconds and grading wraps in an afternoon.",
+    author: "Dr. Mahmudul Islam",
+    role: "Principal & Academic Director",
+    organization: "Northbridge Academy",
+    monogram: "NA",
+    location: "Dhaka",
+    beforeAfter: "2-week manual report cards → 1-click weighted grading ledger",
+    outcomeMetric: "1.2s Alert Push",
+    verifiedVia: "Verified Institutional Rollout · Ref #OCT-NA26",
+    year: "2026",
+    accent: "#ffb423",
+  },
+];
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  topic: string;
+}
+
+export const ENGINEERING_FAQ: FaqItem[] = [
+  {
+    id: "ip-ownership",
+    topic: "Ownership & NDA",
+    question:
+      "Do we retain 100% ownership of the source code, infrastructure, and designs?",
+    answer:
+      "Yes. Every repository, Figma system, Terraform config, and database schema transfers directly to your organization under a mutual NDA and clean IP assignment agreement upon milestone sign-off.",
+  },
+  {
+    id: "security-included",
+    topic: "Security",
+    question:
+      "How do you handle security audits and compliance during development?",
+    answer:
+      "Security is embedded from Sprint 1 rather than bolted on at launch. Every build passes dependency scanning, OWASP header and auth-boundary verification, secret rotation checks, and load validation before production cutover.",
+  },
+  {
+    id: "timezone-collab",
+    topic: "Collaboration",
+    question:
+      "How does your Dhaka engineering team overlap with EU, UK, and US teams?",
+    answer:
+      "Our squads maintain structured overlap windows with Singapore, Europe/UK, and US East Coast mornings. You work directly with principal engineers in Slack or Linear with weekly live staging demos and recorded walkthroughs.",
+  },
+  {
+    id: "pricing-milestones",
+    topic: "Engagement",
+    question:
+      "Are projects billed fixed-scope or via monthly dedicated engineering pods?",
+    answer:
+      "Both models are available. Turnkey products follow fixed milestone tranches tied to demonstrable staging builds, while ongoing product teams embed dedicated full-stack, security, and SRE engineers on a predictable monthly cadence.",
+  },
+  {
+    id: "post-launch",
+    topic: "Reliability",
+    question:
+      "What happens after launch if traffic spikes or dependencies need patching?",
+    answer:
+      "Every production handoff includes an operational runbook, monitoring hooks, and a warranty window. Optional Managed Cloud & SRE retainers cover 24/7 Root Pulse alerting, zero-downtime upgrades, and monthly security audits.",
   },
 ];
 
