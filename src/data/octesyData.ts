@@ -108,6 +108,11 @@ export interface OctesyProduct {
   availabilityMetric: string;
   deploymentModel: string;
   architectureSummary: string;
+  edition?: string;
+  modules?: {
+    title: string;
+    detail: string;
+  }[];
   beforeLabel: string;
   afterLabel: string;
   telemetryComparison: TelemetryMetric[];
@@ -129,8 +134,121 @@ export const TECH_STACK: TechLogoItem[] = [
 
 export const OCTESY_PRODUCTS: OctesyProduct[] = [
   {
+    id: "quran",
+    name: "Raudatul Quran",
+    slug: "quran.octesy.com",
+    frame: "desktop",
+    category: "Consumer & Civic",
+    tagline: "Multilingual Quranic Companion & Audio Platform",
+    description:
+      "Crafted with crisp Uthmani typography and distraction-free reading modes, offering synchronized verse-by-verse audio recitation, Bangla and English translations, tafsir, and offline bookmarking.",
+    image: "/quran.png",
+    fallbackImage: "/src/assets/images/case_cyber_sentinel_1797576267944.jpg",
+    accent: "#7ed957",
+    highlights: [
+      "Crisp Uthmani typography",
+      "Offline verse audio sync",
+      "Bangla & English tafsir",
+    ],
+    stack: ["Next.js", "PWA Cache", "AudioWorklet", "Cloudflare CDN"],
+    latencyMetric: "60ms Recitation Seek",
+    availabilityMetric: "Offline PWA Ready",
+    deploymentModel: "Global CDN Edge PWA",
+    architectureSummary:
+      "Glyph-accurate vector font subsetting paired with byte-range audio streaming and IndexedDB ayah caching so readers experience seamless playback even on low-bandwidth mobile connections.",
+    beforeLabel: "Heavy Scanned PDF Viewers",
+    afterLabel: "Vector Uthmani + Edge Audio",
+    telemetryComparison: [
+      {
+        label: "Initial Mushaf Payload",
+        before: "48 MB PDF download",
+        after: "380 KB crisp vectors",
+      },
+      {
+        label: "Audio Seek Latency",
+        before: "3.4s buffering",
+        after: "60ms range stream",
+      },
+      {
+        label: "Offline Availability",
+        before: "Unavailable offline",
+        after: "Full chapter caching",
+      },
+    ],
+  },
+  {
+    id: "counted",
+    name: "Counted",
+    slug: "counted.octesy.com",
+    frame: "desktop",
+    category: "Enterprise & SaaS",
+    edition: "v1.0.0 · Precision Edition · Local / Offline Capable",
+    tagline: "Every One. Every hour.",
+    description:
+      "An enterprise workforce attendance, geolocation and kiosk verification, rolling shift scheduling, and statutory BDT payroll platform built by Octesy Bangladesh Ltd. Tracks every shift accurately with tamper-evident records across web, installable PWA, and Windows desktop (.exe).",
+    image: "/counted.png",
+    fallbackImage: "/src/assets/images/octesy_og_card_1797703302047.jpg",
+    accent: "#7ed957",
+    highlights: [
+      "16 integrated HR & ops modules",
+      "Statutory BDT payroll & SHA-256 hash lock",
+      "Offline PWA & Windows desktop (.exe)",
+    ],
+    modules: [
+      {
+        title: "16 Integrated Modules",
+        detail: "Attendance, leaves, HR, expenses, helpdesk, IT assets & KPIs.",
+      },
+      {
+        title: "3-Month Shift Roster",
+        detail: "Rolling shift plans, swaps, handoffs & overtime budgets.",
+      },
+      {
+        title: "BDT Payroll & Hash Lock",
+        detail: "NBR tax, PF, bonuses & tamper-evident SHA-256 snapshots.",
+      },
+      {
+        title: "AES-256-GCM Backups",
+        detail: "Encrypted export/restore, audit logs & RBAC access control.",
+      },
+      {
+        title: "Bilingual & Dual Theme",
+        detail: "Full English & বাংলা UI with light and dark workspaces.",
+      },
+      {
+        title: "Offline PWA & Desktop",
+        detail: "Queued offline punches with web install and Windows .exe.",
+      },
+    ],
+    stack: ["React 19", "TypeScript", "Tailwind v4", "Express", "Firebase"],
+    latencyMetric: "SHA-256 Hash Locked",
+    availabilityMetric: "Web · PWA · Windows .exe",
+    deploymentModel: "Offline-First Enterprise Suite",
+    architectureSummary:
+      "Engineered by Octesy Bangladesh Ltd. with queued offline attendance punches, geolocation and kiosk verification, immutable SHA-256 payroll snapshots, and encrypted AES-256-GCM backup/restore pipelines guarded by role-based access control.",
+    beforeLabel: "Spreadsheets & Paper Punch Cards",
+    afterLabel: "Counted Precision Edition",
+    telemetryComparison: [
+      {
+        label: "Payroll Audit Integrity",
+        before: "Editable Excel sheets",
+        after: "SHA-256 hash-locked runs",
+      },
+      {
+        label: "Offline Punch Capture",
+        before: "Lost during outages",
+        after: "Queued PWA + .exe sync",
+      },
+      {
+        label: "Shift & Overtime Planning",
+        before: "Weekly ad-hoc chats",
+        after: "3-month rolling roster",
+      },
+    ],
+  },
+  {
     id: "echoflow",
-    name: "EchoFlow Notebook",
+    name: "EchoFlow",
     slug: "echoflow.octesy.com",
     frame: "desktop",
     category: "Enterprise & SaaS",
@@ -139,7 +257,7 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
       "A high-speed technical notebook and workflow engine designed for software teams to document architectures, run structured playbooks, and synchronize sprint artifacts in real time.",
     image: "/echoflow-notebook.png",
     fallbackImage: "/src/assets/images/case_cloud_nexus_1797576266306.jpg",
-    accent: "#8CC63F",
+    accent: "#7ed957",
     highlights: [
       "Real-time collaborative canvas",
       "Structured technical specs",
@@ -172,17 +290,60 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
     ],
   },
   {
+    id: "thikana",
+    name: "Thikana",
+    slug: "thikana.octesy.com",
+    frame: "mobile",
+    category: "Consumer & Civic",
+    tagline: "Verified Real Estate, Property & Address Platform",
+    description:
+      "Geo-indexed property discovery and verified address management ecosystem built for Bangladesh, simplifying transparent residential and commercial listings with interactive map routing.",
+    image: "/thikana.png",
+    fallbackImage: "/src/assets/images/case_cloud_nexus_1797576266306.jpg",
+    accent: "#7ed957",
+    highlights: [
+      "Verified property ledger",
+      "Interactive neighborhood search",
+      "Owner & broker portal",
+    ],
+    stack: ["React Native", "PostGIS", "Mapbox Vector", "Node.js"],
+    latencyMetric: "85ms Spatial Query",
+    availabilityMetric: "Verified Parcel Pins",
+    deploymentModel: "Mobile-First Civic Engine",
+    architectureSummary:
+      "Backed by PostGIS spatial R-tree indexes and multi-step title/phone verification, Thikana eliminates duplicate broker spam while snapping every building pin accurately inside Dhaka and major hubs.",
+    beforeLabel: "Duplicate Broker Classifieds",
+    afterLabel: "Thikana Geo-Verified Ledger",
+    telemetryComparison: [
+      {
+        label: "Address Pin Accuracy",
+        before: "Text-only street hints",
+        after: "3m GPS + polygon lock",
+      },
+      {
+        label: "Duplicate Listing Spam",
+        before: "38% repeat posts",
+        after: "0% parcel deduplication",
+      },
+      {
+        label: "Map Bounding Search",
+        before: "2.4s page reloads",
+        after: "85ms viewport tiling",
+      },
+    ],
+  },
+  {
     id: "ayojon",
-    name: "Ayojon RMS",
+    name: "Ayojon",
     slug: "ayojon.octesy.com",
     frame: "desktop",
     category: "Enterprise & SaaS",
-    tagline: "Hospitality, Dining & Operations Management Suite",
+    tagline: "Hospitality, Dining & Multi-Branch POS Suite",
     description:
-      "End-to-end restaurant and hospitality management platform covering multi-branch POS billing, live kitchen display routing, inventory forecasting, and table reservation analytics.",
+      "End-to-end restaurant and hospitality management platform covering multi-branch POS billing, live kitchen display routing, inventory forecasting, VAT automation, and reservation analytics.",
     image: "/ayojon-rms.png",
     fallbackImage: "/src/assets/images/case_fintech_core_1797576265550.jpg",
-    accent: "#FDBA21",
+    accent: "#ffb423",
     highlights: [
       "Multi-branch POS & KDS",
       "Live inventory ledger",
@@ -222,10 +383,10 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
     category: "Consumer & Civic",
     tagline: "Unified Campus ERP, Attendance & Parent Portal",
     description:
-      "Comprehensive academic management system built for modern institutions—connecting biometric attendance, automated fee ledgers, exam grading, and parent notifications in one platform.",
+      "Comprehensive academic management system built for modern institutions—connecting biometric attendance, automated fee ledgers, exam grading, and instant parent notifications in one platform.",
     image: "/school-app.png",
     fallbackImage: "/src/assets/images/case_cloud_nexus_1797576266306.jpg",
-    accent: "#00D1FF",
+    accent: "#7ed957",
     highlights: [
       "Smart attendance & alerts",
       "Tuition & payroll ledger",
@@ -258,221 +419,6 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
     ],
   },
   {
-    id: "quran",
-    name: "Quran Digital",
-    slug: "quran.octesy.com",
-    frame: "desktop",
-    category: "Consumer & Civic",
-    tagline: "Multilingual Quranic Companion & Audio Platform",
-    description:
-      "Crafted with crisp typography and distraction-free reading modes, offering synchronized verse-by-verse audio recitation, Bangla and English translations, and offline bookmarking.",
-    image: "/quran.png",
-    fallbackImage: "/src/assets/images/case_cyber_sentinel_1797576267944.jpg",
-    accent: "#8CC63F",
-    highlights: [
-      "Crisp Uthmani typography",
-      "Offline audio sync",
-      "Bangla & English tafsir",
-    ],
-    stack: ["Next.js", "PWA Cache", "AudioWorklet", "Cloudflare CDN"],
-    latencyMetric: "60ms Recitation Seek",
-    availabilityMetric: "Offline PWA Ready",
-    deploymentModel: "Global CDN Edge PWA",
-    architectureSummary:
-      "Glyph-accurate vector font subsetting paired with byte-range audio streaming and IndexedDB ayah caching so readers experience seamless playback on low-bandwidth mobile connections.",
-    beforeLabel: "Heavy Scanned PDF Viewers",
-    afterLabel: "Vector Uthmani + Edge Audio",
-    telemetryComparison: [
-      {
-        label: "Initial Mushaf Payload",
-        before: "48 MB PDF download",
-        after: "380 KB crisp vectors",
-      },
-      {
-        label: "Audio Seek Latency",
-        before: "3.4s buffering",
-        after: "60ms range stream",
-      },
-      {
-        label: "Offline Availability",
-        before: "Unavailable offline",
-        after: "Full chapter caching",
-      },
-    ],
-  },
-  {
-    id: "octa",
-    name: "Octa",
-    slug: "octa.octesy.com",
-    frame: "desktop",
-    category: "Infra & Security",
-    tagline: "Distributed Cloud & API Orchestration Console",
-    description:
-      "Centralized developer control plane for managing multi-region microservices, edge rate limiting, automated blue/green rollouts, and unified environment secrets.",
-    image: "/octa.webp",
-    fallbackImage: "/src/assets/images/case_fintech_core_1797576265550.jpg",
-    accent: "#00D1FF",
-    highlights: [
-      "Multi-region deployments",
-      "Edge rate-limit rules",
-      "Encrypted secret vault",
-    ],
-    stack: ["Go", "Kubernetes", "Terraform", "mTLS KMS"],
-    latencyMetric: "12s Blue/Green Swap",
-    availabilityMetric: "Zero-Downtime Cutover",
-    deploymentModel: "Dedicated Private Control Plane",
-    architectureSummary:
-      "Signed deployment manifests propagate through an encrypted HashiCorp/KMS secret envelope and health-gated traffic shifting so faulty builds roll back automatically before impacting users.",
-    beforeLabel: "Ad-Hoc SSH & Manual Deploys",
-    afterLabel: "Octa Deterministic Orchestration",
-    telemetryComparison: [
-      {
-        label: "Release Rollback Time",
-        before: "28 mins SSH rebuild",
-        after: "4s traffic shift",
-      },
-      {
-        label: "Secret Rotation",
-        before: "Shared .env files",
-        after: "Short-lived KMS leases",
-      },
-      {
-        label: "Multi-Region Drift",
-        before: "Manual YAML diffs",
-        after: "Continuous GitOps reconcile",
-      },
-    ],
-  },
-  {
-    id: "root-pulse",
-    name: "Root Pulse",
-    slug: "pulse.octesy.com",
-    frame: "desktop",
-    category: "Infra & Security",
-    tagline: "Zero-Trust Infrastructure Telemetry & Threat Monitor",
-    description:
-      "Continuous server health, p99 latency diagnostics, and adversarial intrusion monitoring giving DevOps and security teams sub-second visibility across production clusters.",
-    image: "/root-pulse.png",
-    fallbackImage: "/src/assets/images/case_cyber_sentinel_1797576267944.jpg",
-    accent: "#FDBA21",
-    highlights: [
-      "Real-time anomaly alerts",
-      "SSL & endpoint probes",
-      "Latency heatmaps",
-    ],
-    stack: ["Python", "ClickHouse", "WebSockets", "eBPF Probes"],
-    latencyMetric: "250ms Alert Fire",
-    availabilityMetric: "300+ Synthetic PoPs",
-    deploymentModel: "Zero-Trust SaaS Telemetry",
-    architectureSummary:
-      "Lightweight kernel-level telemetry probes stream compressed metric frames to ClickHouse time-series partitions, correlating CPU bursts, SSL expiries, and brute-force IP clusters instantaneously.",
-    beforeLabel: "Post-Incident Log Grepping",
-    afterLabel: "Root Pulse Real-Time Telemetry",
-    telemetryComparison: [
-      {
-        label: "Incident Detection",
-        before: "19 mins user reports",
-        after: "250ms synthetic probe",
-      },
-      {
-        label: "Log Query Latency",
-        before: "42s full scan",
-        after: "110ms columnar index",
-      },
-      {
-        label: "WAF Block Propagation",
-        before: "Manual Cloudflare rule",
-        after: "Automated IP quarantine",
-      },
-    ],
-  },
-  {
-    id: "thikana",
-    name: "Thikana",
-    slug: "thikana.octesy.com",
-    frame: "mobile",
-    category: "Consumer & Civic",
-    tagline: "Verified Real Estate, Property & Address Platform",
-    description:
-      "Geo-indexed property discovery and verified address management ecosystem built for Bangladesh, simplifying transparent residential and commercial listings with interactive map routing.",
-    image: "/thikana.png",
-    fallbackImage: "/src/assets/images/case_cloud_nexus_1797576266306.jpg",
-    accent: "#8CC63F",
-    highlights: [
-      "Verified property ledger",
-      "Interactive neighborhood search",
-      "Owner & broker portal",
-    ],
-    stack: ["React Native", "PostGIS", "Mapbox Vector", "Node.js"],
-    latencyMetric: "85ms Spatial Query",
-    availabilityMetric: "Verified Parcel Pins",
-    deploymentModel: "Mobile-First Civic Engine",
-    architectureSummary:
-      "Backed by PostGIS spatial R-tree indexes and multi-step title/phone verification, Thikana eliminates duplicate broker spam while snapping every building pin accurately inside Dhaka and major hubs.",
-    beforeLabel: "Duplicate Broker Classifieds",
-    afterLabel: "Thikana Geo-Verified Ledger",
-    telemetryComparison: [
-      {
-        label: "Address Pin Accuracy",
-        before: "Text-only street hints",
-        after: "3m GPS + polygon lock",
-      },
-      {
-        label: "Duplicate Listing Spam",
-        before: "38% repeat posts",
-        after: "0% parcel deduplication",
-      },
-      {
-        label: "Map Bounding Search",
-        before: "2.4s page reloads",
-        after: "85ms viewport tiling",
-      },
-    ],
-  },
-  {
-    id: "helix",
-    name: "Helix",
-    slug: "helix.octesy.com",
-    frame: "desktop",
-    category: "Enterprise & SaaS",
-    tagline: "Modular Healthcare & Clinical Workflow Engine",
-    description:
-      "HIPAA-aligned digital clinical suite streamlining patient scheduling, electronic diagnostic records, pharmacy stock tracking, and encrypted teleconsultation.",
-    image: "/helix.png",
-    fallbackImage: "/src/assets/images/case_cyber_sentinel_1797576267944.jpg",
-    accent: "#00D1FF",
-    highlights: [
-      "Encrypted patient records",
-      "Lab & diagnostic routing",
-      "Appointment automation",
-    ],
-    stack: ["Next.js", "PostgreSQL RLS", "AES-256 Vault", "WebRTC"],
-    latencyMetric: "Zero Plaintext PII",
-    availabilityMetric: "Role-Isolated Access",
-    deploymentModel: "Single-Tenant Clinical Cloud",
-    architectureSummary:
-      "Row-Level Security policies enforce strict specialist-patient boundaries inside Postgres while envelope encryption isolates diagnostic attachments from application logs.",
-    beforeLabel: "Clipboards & Sideloaded Files",
-    afterLabel: "Helix Encrypted Clinical Suite",
-    telemetryComparison: [
-      {
-        label: "Lab Report Routing",
-        before: "Paper runner & courier",
-        after: "Encrypted physician push",
-      },
-      {
-        label: "Patient Queue Wait",
-        before: "45 min desk intake",
-        after: "10 min pre-triaged slot",
-      },
-      {
-        label: "Data Access Compliance",
-        before: "Shared reception logins",
-        after: "Per-clinician RLS audit",
-      },
-    ],
-  },
-  {
     id: "cms",
     name: "Octesy CMS",
     slug: "cms.octesy.com",
@@ -480,10 +426,10 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
     category: "Enterprise & SaaS",
     tagline: "Headless Edge Content & Localization Studio",
     description:
-      "Developer-first headless CMS with instant GraphQL/REST edge caching, multi-language publishing pipelines, and role-based approval workflows.",
+      "Developer-first headless CMS with instant GraphQL and REST edge caching, multi-language publishing pipelines, typed schemas, and role-based approval workflows.",
     image: "/cms.webp",
     fallbackImage: "/src/assets/images/case_fintech_core_1797576265550.jpg",
-    accent: "#FDBA21",
+    accent: "#ffb423",
     highlights: [
       "Edge-cached API delivery",
       "Multi-language schemas",
@@ -512,6 +458,135 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
         label: "Localization Rollout",
         before: "Cloned separate sites",
         after: "Unified locale fallback",
+      },
+    ],
+  },
+  {
+    id: "octa",
+    name: "Octaguard",
+    slug: "octaguard.octesy.com",
+    frame: "desktop",
+    category: "Infra & Security",
+    tagline: "Zero-Trust Access, Edge Gateway & Policy Shield",
+    description:
+      "Hardened perimeter security and identity guard platform protecting cloud workloads, APIs, and distributed teams with ephemeral access leases, WAF automation, and encrypted secret rotation.",
+    image: "/octa.webp",
+    fallbackImage: "/src/assets/images/case_cyber_sentinel_1797576267944.jpg",
+    accent: "#7ed957",
+    highlights: [
+      "Zero-trust identity gateway",
+      "Edge rate-limit & WAF rules",
+      "Encrypted KMS secret vault",
+    ],
+    stack: ["Go", "mTLS Mesh", "Cloudflare WAF", "KMS Vault"],
+    latencyMetric: "12s Policy Propagate",
+    availabilityMetric: "Zero-Trust Enforced",
+    deploymentModel: "Dedicated Security Control Plane",
+    architectureSummary:
+      "Short-lived mTLS certificates, continuous device posture checks, and automated edge quarantine rules replace brittle VPNs and static credentials across multi-region deployments.",
+    beforeLabel: "Shared VPNs & Static Keys",
+    afterLabel: "Octaguard Zero-Trust Perimeter",
+    telemetryComparison: [
+      {
+        label: "Access Lease Lifespan",
+        before: "Long-lived shared certs",
+        after: "15-min ephemeral tokens",
+      },
+      {
+        label: "Policy Rollout Time",
+        before: "28 mins manual ACL",
+        after: "12s global edge push",
+      },
+      {
+        label: "Credential Exposure",
+        before: "Static .env secrets",
+        after: "Rotated KMS envelopes",
+      },
+    ],
+  },
+  {
+    id: "root-pulse",
+    name: "RootPulse",
+    slug: "rootpulse.octesy.com",
+    frame: "desktop",
+    category: "Infra & Security",
+    tagline: "Real-Time Infrastructure Telemetry & Uptime Monitor",
+    description:
+      "Continuous server health, p99 latency diagnostics, SSL expiry tracking, and anomaly alerting giving engineering and security teams sub-second visibility across production clusters.",
+    image: "/root-pulse.png",
+    fallbackImage: "/src/assets/images/case_fintech_core_1797576265550.jpg",
+    accent: "#ffb423",
+    highlights: [
+      "Real-time anomaly alerts",
+      "SSL & endpoint probes",
+      "Latency heatmaps",
+    ],
+    stack: ["Python", "ClickHouse", "WebSockets", "eBPF Probes"],
+    latencyMetric: "250ms Alert Fire",
+    availabilityMetric: "300+ Synthetic PoPs",
+    deploymentModel: "Zero-Trust SaaS Telemetry",
+    architectureSummary:
+      "Lightweight kernel-level telemetry probes stream compressed metric frames to ClickHouse time-series partitions, correlating CPU spikes, SSL expiries, and brute-force IP clusters instantaneously.",
+    beforeLabel: "Post-Incident Log Grepping",
+    afterLabel: "RootPulse Real-Time Telemetry",
+    telemetryComparison: [
+      {
+        label: "Incident Detection",
+        before: "19 mins user reports",
+        after: "250ms synthetic probe",
+      },
+      {
+        label: "Log Query Latency",
+        before: "42s full scan",
+        after: "110ms columnar index",
+      },
+      {
+        label: "WAF Block Propagation",
+        before: "Manual Cloudflare rule",
+        after: "Automated IP quarantine",
+      },
+    ],
+  },
+  {
+    id: "helix",
+    name: "Octesy Helix EDR",
+    slug: "helix.octesy.com",
+    frame: "desktop",
+    category: "Infra & Security",
+    tagline: "Endpoint Detection, Response & Threat Containment",
+    description:
+      "Autonomous endpoint detection and response (EDR) platform built for corporate fleets—monitoring process trees, detecting lateral intrusion patterns, and isolating compromised hosts in real time.",
+    image: "/helix.png",
+    fallbackImage: "/src/assets/images/case_cyber_sentinel_1797576267944.jpg",
+    accent: "#7ed957",
+    highlights: [
+      "Behavioral threat detection",
+      "Instant host isolation",
+      "Tamper-proof forensic trails",
+    ],
+    stack: ["Rust Agent", "eBPF Telemetry", "ClickHouse", "AES-256 Vault"],
+    latencyMetric: "< 1.5s Host Isolation",
+    availabilityMetric: "Win · macOS · Linux",
+    deploymentModel: "Enterprise Fleet EDR Cloud",
+    architectureSummary:
+      "A lightweight signed endpoint agent streams behavioral telemetry and kernel events into the Helix correlation engine, automatically flagging suspicious executions, quarantining malicious processes, and sealing forensic snapshots for compliance reviews.",
+    beforeLabel: "Reactive Signature Antivirus",
+    afterLabel: "Helix Autonomous EDR Mesh",
+    telemetryComparison: [
+      {
+        label: "Threat Containment",
+        before: "Hours of manual triage",
+        after: "< 1.5s automated isolate",
+      },
+      {
+        label: "Agent Resource Footprint",
+        before: "Heavy 400MB+ scanners",
+        after: "Ultra-light Rust daemon",
+      },
+      {
+        label: "Forensic Integrity",
+        before: "Editable local logs",
+        after: "Signed immutable timeline",
       },
     ],
   },

@@ -314,7 +314,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
           <div className="lg:col-span-8 space-y-4">
             <div className="font-mono text-xs uppercase tracking-[0.16em] text-[#C9C4B8]">
               {product
-                ? `${product.category} · ${product.slug}`
+                ? `${product.category} · ${product.slug}${product.edition ? ` · ${product.edition}` : ""}`
                 : `${caseItem?.client} · ${caseItem?.sector} · ${caseItem?.region}`}
             </div>
             <h1
@@ -367,6 +367,29 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                     {product.architectureSummary}
                   </p>
                 </div>
+
+                {product.modules && product.modules.length > 0 && (
+                  <div className="pt-5 border-t border-white/[0.08]">
+                    <div className="text-xs font-mono uppercase tracking-wider text-[#8E8A80] mb-3">
+                      What&apos;s Included
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                      {product.modules.map((mod) => (
+                        <div
+                          key={mod.title}
+                          className="p-4 rounded-xl bg-[#070709] border border-white/[0.08] space-y-1"
+                        >
+                          <div className="font-garet text-sm font-bold text-[#FAF9F6]">
+                            {mod.title}
+                          </div>
+                          <p className="text-xs text-[#8E8A80] leading-relaxed">
+                            {mod.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
 
                 <div className="pt-5 border-t border-white/[0.08]">
                   <div className="text-xs font-mono uppercase tracking-wider text-[#8E8A80] mb-3">
