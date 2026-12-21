@@ -1,28 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Outfit", system-ui, sans-serif;
+  --font-display: "Garet", "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-garet: "Garet", "Outfit", "Plus Jakarta Sans", system-ui, sans-serif;
 
-  --color-lime-brand: #8cc63f;
-  --color-lime-soft: #93d64c;
-  --color-amber-brand: #fdba21;
-  --color-cyan-brand: #00d1ff;
-  --color-obsidian: #050505;
+  /* Unified Dark Obsidian + Warm Off-White & Cream Design Tokens */
+  --color-obsidian: #070709;
+  --color-obsidian-soft: #0b0b0e;
+  --color-surface: #111115;
+  --color-surface-raised: #16161b;
+  --color-offwhite: #faf9f6;
+  --color-cream: #e8e3d5;
+  --color-stone: #c9c4b8;
+  --color-ash: #8e8a80;
+
+  /* Brand Signature Accents (OCTESY mark & surgical highlights) */
+  --color-octe: #7ed957;
+  --color-sy: #ffb423;
+  --color-lime-brand: #7ed957;
+  --color-lime-soft: #95e472;
+  --color-amber-brand: #ffb423;
+  --color-cyan-brand: #e8e3d5;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #050505;
-    color: #fafafa;
+    background-color: #070709;
+    color: #faf9f6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
 
   body {
     overflow-x: hidden;
+    background-color: #070709;
+    color: #faf9f6;
   }
 
   h1,
@@ -33,10 +49,24 @@
     font-family: var(--font-display);
   }
 
+  .font-garet {
+    font-family: var(--font-garet);
+  }
+
   .font-mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
   }
+
+  ::selection {
+    background-color: #e8e3d5;
+    color: #070709;
+  }
+}
+
+/* Smooth architectural View Transition support */
+@view-transition {
+  navigation: auto;
 }
 
 @keyframes marquee-scroll {
@@ -78,7 +108,7 @@
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 34s linear infinite;
+  animation: marquee-scroll 38s linear infinite;
 }
 
 .animate-marquee:hover {
@@ -90,7 +120,7 @@
 }
 
 .animate-orbit-logo {
-  animation: orbit-slow 7.5s linear infinite;
+  animation: orbit-slow 9s linear infinite;
 }
 
 .animate-orbit-reverse {
@@ -114,19 +144,19 @@
   }
 }
 
-/* Custom sleek dark scrollbar */
+/* Sleek monochrome scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: #050505;
+  background: #070709;
 }
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #27272e;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8cc63f;
+  background: #e8e3d5;
 }
 
 .no-scrollbar::-webkit-scrollbar {

@@ -1,5 +1,10 @@
 import React, { useState, useMemo, useEffect } from "react";
-import { motion } from "framer-motion";
+import {
+  motion,
+  useMotionValue,
+  useSpring,
+  AnimatePresence,
+} from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import {
   CASE_STUDIES,
@@ -23,12 +28,17 @@ const FILTER_OPTIONS: ProductFilter[] = [
   "Consumer & Civic",
 ];
 
-const ProductImageFrame: React.FC<{
+const PreviewImage: React.FC<{
   src: string;
-  fallbackSrc: string;
+  fallbackSrc?: string;
   alt: string;
   className?: string;
-}> = ({ src, fallbackSrc, alt, className = "w-full h-full object-cover" }) => {
+}> = ({
+  src,
+  fallbackSrc,
+  alt,
+  className = "w-full h-full object-cover object-top",
+}) => {
   const [currentSrc, setCurrentSrc] = useState(src);
 
   useEffect(() => {
@@ -41,9 +51,8 @@ const ProductImageFrame: React.FC<{
       alt={alt}
       referrerPolicy="no-referrer"
       onError={() => {
-        if (currentSrc !== fallbackSrc) {
+        if (fallbackSrc && currentSrc !== fallbackSrc)
           setCurrentSrc(fallbackSrc);
-        }
       }}
       className={className}
     />
@@ -55,6 +64,15 @@ export const Archives: React.FC<ArchivesProps> = ({
   onSelectCase,
 }) => {
   const [filter, setFilter] = useState<ProductFilter>("All");
+  const [hoveredProduct, setHoveredProduct] = useState<OctesyProduct | null>(
+    null,
+  );
+
+  // Smooth spring-damped cursor tracking for floating editorial preview frame
+  const rawX = useMotionValue(0);
+  const rawY = useMotionValue(0);
+  const previewX = useSpring(rawX, { stiffness: 260, damping: 28, mass: 0.4 });
+  const previewY = useSpring(rawY, { stiffness: 260, damping: 28, mass: 0.4 });
 
   const filteredProducts = useMemo(
     () =>
@@ -64,24 +82,29 @@ export const Archives: React.FC<ArchivesProps> = ({
     [filter],
   );
 
+  const handleListMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    rawX.set(e.clientX + 26);
+    rawY.set(e.clientY - 120);
+  };
+
   return (
     <section
       id="archives"
-      className="bg-zinc-950 text-white py-24 sm:py-32 border-t border-zinc-900"
+      className="relative bg-[#070709] text-[#FAF9F6] py-28 sm:py-36 border-t border-[#F5F4F0]/12"
     >
       <div className="mx-auto max-w-330 px-4 sm:px-8">
-        {/* PART 1: OCTESY PRODUCT ECOSYSTEM */}
+        {/* PART 1: EDITORIAL HAIRLINE PRODUCT ECOSYSTEM INDEX */}
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-zinc-800/80">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-[#F5F4F0]/18">
             <div>
-              <p className="text-sm font-medium text-lime-brand mb-3">
-                Proprietary Software &amp; Client Platforms
+              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E8A80] mb-3">
+                Proprietary Software &amp; Platforms
               </p>
               <h2
-                className="font-display font-bold tracking-tight text-white text-balance"
+                className="font-garet font-bold tracking-tight text-[#FAF9F6] leading-[1.06] text-balance"
                 style={{ fontSize: "clamp(2rem, 3.8vw, 3.5rem)" }}
               >
-                Octesy Product Ecosystem
+                Product Ecosystem
               </h2>
             </div>
 
@@ -97,22 +120,22 @@ export const Archives: React.FC<ArchivesProps> = ({
                       soundscape.playClick();
                       setFilter(opt);
                     }}
-                    className={`relative pb-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors ${
+                    className={`relative pb-2 text-xs sm:text-sm font-medium whitespace-nowrap transition-colors cursor-pointer ${
                       isSelected
-                        ? "text-white"
-                        : "text-zinc-500 hover:text-zinc-300"
+                        ? "text-[#FAF9F6]"
+                        : "text-[#8E8A80] hover:text-[#E8E3D5]"
                     }`}
                   >
                     <span>{opt}</span>
                     {isSelected && (
                       <motion.span
-                        layoutId="product-filter-underline"
+                        layoutId="archives-filter-underline"
                         transition={{
                           type: "spring",
                           stiffness: 420,
                           damping: 32,
                         }}
-                        className="absolute bottom-0 left-0 right-0 h-0.5 bg-lime-brand"
+                        className="absolute bottom-0 left-0 right-0 h-px bg-[#FAF9F6]"
                       />
                     )}
                   </button>
@@ -122,237 +145,182 @@ export const Archives: React.FC<ArchivesProps> = ({
           </div>
         </Reveal>
 
-        {/* Museum-Grade Clean Editorial Gallery */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+        {/* Full-Width Hairline Index with Floating Cursor Preview */}
+        <div
+          onMouseMove={handleListMouseMove}
+          onMouseLeave={() => setHoveredProduct(null)}
+          className="relative divide-y divide-[#F5F4F0]/12 border-b border-[#F5F4F0]/18"
+        >
           {filteredProducts.map((product, idx) => {
-            const globalIdx = OCTESY_PRODUCTS.findIndex(
-              (p) => p.id === product.id,
-            );
-            const isMobile = product.frame === "mobile";
-
+            const isHovered = hoveredProduct?.id === product.id;
             return (
-              <Reveal key={product.id} delay={idx * 0.04}>
-                <motion.article
-                  whileHover={{ y: -6 }}
-                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                  onMouseMove={(e) => {
-                    const rect = e.currentTarget.getBoundingClientRect();
-                    e.currentTarget.style.setProperty(
-                      "--mx",
-                      `${e.clientX - rect.left}px`,
-                    );
-                    e.currentTarget.style.setProperty(
-                      "--my",
-                      `${e.clientY - rect.top}px`,
-                    );
-                  }}
-                  onClick={() => {
-                    soundscape.playSelect();
-                    onSelectProduct(product.id);
-                  }}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      soundscape.playSelect();
-                      onSelectProduct(product.id);
-                    }
-                  }}
-                  data-inspect="true"
-                  className="group relative h-full flex flex-col cursor-pointer"
-                >
-                  {/* Clean Floating UI Artwork Stage */}
-                  <div className="relative aspect-16/10 w-full rounded-2xl overflow-hidden bg-[#0a0c10] ring-1 ring-white/10 group-hover:ring-white/25 transition-all duration-300 shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                      style={{
-                        background: `radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), ${product.accent}24, transparent 65%)`,
-                      }}
-                    />
-
-                    {isMobile ? (
-                      <>
-                        <ProductImageFrame
-                          src={product.image}
-                          fallbackSrc={product.fallbackImage}
-                          alt=""
-                          className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-35 scale-110"
-                        />
-                        <div className="relative z-1 w-full h-full flex items-center justify-center p-3">
-                          <ProductImageFrame
-                            src={product.image}
-                            fallbackSrc={product.fallbackImage}
-                            alt={`${product.name} — ${product.tagline}`}
-                            className="h-full w-auto object-contain rounded-xl shadow-[0_16px_40px_rgba(0,0,0,0.75)] transition-transform duration-500 group-hover:scale-[1.04]"
-                          />
-                        </div>
-                      </>
-                    ) : (
-                      <ProductImageFrame
-                        src={product.image}
-                        fallbackSrc={product.fallbackImage}
-                        alt={`${product.name} — ${product.tagline}`}
-                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                      />
-                    )}
-
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute bottom-0 left-0 right-0 z-20 h-0.5 scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
-                      style={{ backgroundColor: product.accent }}
-                    />
+              <button
+                key={product.id}
+                type="button"
+                onMouseEnter={() => {
+                  soundscape.playClick();
+                  setHoveredProduct(product);
+                }}
+                onFocus={() => setHoveredProduct(product)}
+                onBlur={() => setHoveredProduct(null)}
+                onClick={() => {
+                  soundscape.playSelect();
+                  onSelectProduct(product.id);
+                }}
+                className="group w-full text-left py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-4 items-center transition-colors duration-200 hover:bg-[#F5F4F0]/[0.025] px-2 sm:px-4 -mx-2 sm:-mx-4 rounded-xl cursor-pointer"
+              >
+                {/* Index & Name */}
+                <div className="md:col-span-5 flex items-baseline gap-4 min-w-0">
+                  <span className="font-mono text-xs text-[#8E8A80] shrink-0">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <h3
+                      className={`font-garet font-bold text-xl sm:text-2xl tracking-tight transition-all duration-300 ${
+                        isHovered
+                          ? "text-[#FAF9F6] translate-x-1.5"
+                          : "text-[#E8E3D5] group-hover:text-[#FAF9F6] group-hover:translate-x-1.5"
+                      }`}
+                    >
+                      {product.name}
+                    </h3>
+                    <p className="mt-1 text-xs sm:text-sm text-[#8E8A80] leading-snug">
+                      {product.tagline}
+                    </p>
                   </div>
+                </div>
 
-                  {/* Clean Open Editorial Typography Beneath */}
-                  <div className="mt-5 flex-1 flex flex-col justify-between gap-4 px-1">
-                    <div>
-                      <div className="flex items-center justify-between text-xs text-zinc-500">
-                        <span className="font-mono">
-                          0{globalIdx + 1} · {product.category}
-                        </span>
-                        <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                      </div>
+                {/* Category & Stack */}
+                <div className="md:col-span-4 hidden md:flex flex-col gap-1">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.1em] text-[#C9C4B8]">
+                    {product.category}
+                  </span>
+                  <span className="text-xs font-mono text-[#8E8A80]">
+                    {product.stack.slice(0, 3).join(" · ")}
+                  </span>
+                </div>
 
-                      <h3 className="mt-2 font-display text-xl font-bold text-white tracking-tight group-hover:text-lime-brand transition-colors">
-                        {product.name}
-                      </h3>
+                {/* Latency Metric & Arrow */}
+                <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-5">
+                  <span className="text-xs font-mono text-[#E8E3D5]">
+                    {product.latencyMetric}
+                  </span>
+                  <span className="w-9 h-9 rounded-full border border-[#F5F4F0]/18 flex items-center justify-center text-[#FAF9F6] transition-all duration-300 group-hover:bg-[#FAF9F6] group-hover:text-[#070709] group-hover:border-[#FAF9F6]">
+                    <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </span>
+                </div>
 
-                      <div
-                        className="mt-1 text-xs font-medium"
-                        style={{ color: product.accent }}
-                      >
-                        {product.tagline}
-                      </div>
-
-                      <p className="mt-2.5 text-sm text-zinc-400 leading-relaxed">
-                        {product.description}
-                      </p>
-                    </div>
-
-                    <div className="pt-3 border-t border-zinc-900 flex items-center justify-between text-xs font-mono text-zinc-400">
-                      <span className="truncate">{product.highlights[0]}</span>
-                      <span className="text-lime-brand shrink-0 ml-2">
-                        Inspect Specs →
-                      </span>
-                    </div>
-                  </div>
-                </motion.article>
-              </Reveal>
+                {/* Mobile Inline Preview Thumbnail */}
+                <div className="md:hidden mt-2 aspect-16/9 w-full rounded-xl overflow-hidden bg-[#111115] border border-[#F5F4F0]/12">
+                  <PreviewImage
+                    src={product.image}
+                    fallbackSrc={product.fallbackImage}
+                    alt={product.name}
+                  />
+                </div>
+              </button>
             );
           })}
         </div>
 
-        {/* PART 2: SELECTED ARCHITECTURE CASE STUDIES */}
-        <Reveal>
-          <div className="mt-28 flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-zinc-800">
-            <div>
-              <p className="text-sm font-medium text-amber-brand mb-3">
-                Selected Case Studies
+        {/* Floating Cursor-Following Editorial Preview Frame (Desktop only) */}
+        <AnimatePresence>
+          {hoveredProduct && (
+            <motion.div
+              key={hoveredProduct.id}
+              aria-hidden="true"
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.92 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              style={{
+                left: previewX,
+                top: previewY,
+              }}
+              className="pointer-events-none fixed z-900 hidden lg:block w-80 aspect-16/10 rounded-xl overflow-hidden bg-[#111115] border border-[#F5F4F0]/28 shadow-[0_28px_70px_rgba(0,0,0,0.85)]"
+            >
+              <PreviewImage
+                src={hoveredProduct.image}
+                fallbackSrc={hoveredProduct.fallbackImage}
+                alt=""
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent flex items-end justify-between p-3.5">
+                <span className="font-garet font-bold text-xs text-[#FAF9F6]">
+                  {hoveredProduct.name}
+                </span>
+                <span className="font-mono text-[10px] text-[#E8E3D5]">
+                  {hoveredProduct.latencyMetric}
+                </span>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* PART 2: SELECTED CASE STUDIES */}
+        <div className="mt-24 sm:mt-28">
+          <Reveal>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-[#F5F4F0]/18">
+              <div>
+                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E8A80] mb-3">
+                  Client Architecture Studies
+                </p>
+                <h2
+                  className="font-garet font-bold tracking-tight text-[#FAF9F6] leading-[1.06]"
+                  style={{ fontSize: "clamp(1.75rem, 3vw, 2.75rem)" }}
+                >
+                  Selected Engineering Work
+                </h2>
+              </div>
+              <p className="text-xs sm:text-sm text-[#8E8A80] max-w-sm">
+                Click any study to explore the interactive before-and-after
+                architecture slider.
               </p>
-              <h3
-                className="font-display font-bold tracking-tight text-white text-balance"
-                style={{ fontSize: "clamp(1.85rem, 3.2vw, 2.75rem)" }}
-              >
-                Enterprise Systems in Production
-              </h3>
             </div>
-            <p className="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed">
-              Verified architecture deployments across fintech clearing,
-              cryptographic fleet telemetry, and multi-tenant SaaS.
-            </p>
-          </div>
-        </Reveal>
+          </Reveal>
 
-        <div className="mt-10 grid grid-cols-1 lg:grid-cols-3 gap-7">
-          {CASE_STUDIES.map((item, idx) => (
-            <Reveal key={item.id} delay={idx * 0.08}>
-              <motion.article
-                whileHover={{ y: -6 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                onMouseMove={(e) => {
-                  const rect = e.currentTarget.getBoundingClientRect();
-                  e.currentTarget.style.setProperty(
-                    "--mx",
-                    `${e.clientX - rect.left}px`,
-                  );
-                  e.currentTarget.style.setProperty(
-                    "--my",
-                    `${e.clientY - rect.top}px`,
-                  );
-                }}
-                onClick={() => {
-                  soundscape.playSelect();
-                  onSelectCase(item.id);
-                }}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+            {CASE_STUDIES.map((cs, idx) => (
+              <Reveal key={cs.id} delay={idx * 0.06}>
+                <button
+                  type="button"
+                  onClick={() => {
                     soundscape.playSelect();
-                    onSelectCase(item.id);
-                  }
-                }}
-                data-inspect="true"
-                className="group relative h-full flex flex-col rounded-3xl bg-zinc-900/50 border border-zinc-800 hover:border-zinc-600 overflow-hidden cursor-pointer transition-colors"
-              >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                  style={{
-                    background:
-                      "radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(140, 198, 63, 0.12), transparent 65%)",
+                    onSelectCase(cs.id);
                   }}
-                />
-
-                <div className="relative aspect-4/3 w-full overflow-hidden bg-zinc-900">
-                  <img
-                    src={item.image}
-                    alt={`${item.client} — ${item.title}`}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-linear-to-t from-zinc-950/90 via-zinc-950/20 to-transparent" />
-                  <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-xs text-zinc-300">
-                    <span>
-                      {item.sector} · {item.region} · {item.year}
-                    </span>
-                    <ArrowUpRight className="w-4 h-4 text-white opacity-70 group-hover:opacity-100 transition-opacity" />
-                  </div>
-                </div>
-
-                <div className="p-6 flex-1 flex flex-col justify-between gap-6">
+                  className="group h-full w-full text-left flex flex-col justify-between gap-5 pb-6 border-b border-[#F5F4F0]/16 hover:border-[#FAF9F6] transition-colors cursor-pointer"
+                >
                   <div>
-                    <h3 className="font-display text-xl font-semibold text-white leading-snug">
-                      {item.title}
+                    <div className="aspect-16/10 w-full rounded-xl overflow-hidden bg-[#111115] border border-[#F5F4F0]/12">
+                      <PreviewImage
+                        src={cs.image}
+                        alt={cs.title}
+                        className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 grayscale-[0.25] group-hover:grayscale-0"
+                      />
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between gap-2 text-[10.5px] font-mono">
+                      <span className="text-[#8E8A80] uppercase tracking-wider">
+                        {cs.client}
+                      </span>
+                      <span className="text-[#E8E3D5]">{cs.impactMetric}</span>
+                    </div>
+
+                    <h3 className="mt-2 font-garet font-bold text-lg text-[#FAF9F6] leading-snug">
+                      {cs.title}
                     </h3>
-                    <p className="mt-3 text-sm text-zinc-400 leading-relaxed">
-                      {item.summary}
+                    <p className="mt-2 text-xs sm:text-sm text-[#8E8A80] leading-relaxed">
+                      {cs.summary}
                     </p>
                   </div>
 
-                  <div className="pt-4 border-t border-zinc-800 flex items-center justify-between gap-2">
-                    <div>
-                      <div
-                        className="font-mono text-base font-semibold"
-                        style={{ color: item.accent }}
-                      >
-                        {item.impactMetric}
-                      </div>
-                      <div className="mt-1 text-xs text-zinc-400">
-                        {item.secondaryMetric}
-                      </div>
-                    </div>
-                    <span className="text-xs font-mono text-zinc-400 group-hover:text-lime-brand transition-colors">
-                      Deep Dive →
-                    </span>
+                  <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#E8E3D5] group-hover:text-[#FAF9F6]">
+                    <span>Inspect Case Study</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
-                </div>
-              </motion.article>
-            </Reveal>
-          ))}
+                </button>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>

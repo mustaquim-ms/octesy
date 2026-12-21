@@ -25,17 +25,17 @@ export const Capabilities: React.FC = () => {
   return (
     <section
       id="capabilities"
-      className="bg-obsidian text-white py-24 sm:py-32"
+      className="bg-[#070709] text-[#FAF9F6] py-24 sm:py-32 border-t border-[#F5F4F0]/12"
     >
       <div className="mx-auto max-w-330 px-4 sm:px-8">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-800 pb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-[#F5F4F0]/18 pb-10">
             <div>
-              <p className="text-sm font-medium text-lime-brand mb-3">
+              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E8A80] mb-3">
                 Core Engineering Disciplines
               </p>
               <h2
-                className="font-display font-bold tracking-tight text-white text-balance"
+                className="font-garet font-bold tracking-tight text-[#FAF9F6] leading-[1.06] text-balance"
                 style={{ fontSize: "clamp(2rem, 3.8vw, 3.5rem)" }}
               >
                 Four-Layer Systems Architecture
@@ -61,24 +61,27 @@ export const Capabilities: React.FC = () => {
                     soundscape.playClick();
                     setSelectedId(pillar.id);
                   }}
-                  className={`text-left p-5 rounded-2xl border transition-all duration-200 ${
+                  className={`text-left p-5 rounded-2xl border transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? "bg-zinc-900 border-zinc-600"
-                      : "bg-zinc-950/60 border-zinc-800/80 hover:border-zinc-700"
+                      ? "bg-[#FAF9F6] text-[#070709] border-[#FAF9F6]"
+                      : "bg-[#111115] text-[#FAF9F6] border-[#F5F4F0]/14 hover:border-[#F5F4F0]/35"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
-                    <span className="font-display text-lg font-semibold text-white">
+                    <span className="font-garet text-lg font-bold">
                       {pillar.index}. {pillar.title}
                     </span>
                     <span
-                      className="w-2.5 h-2.5 rounded-full shrink-0"
-                      style={{
-                        backgroundColor: isSelected ? pillar.accent : "#3f3f46",
-                      }}
+                      className={`w-2 h-2 rounded-full shrink-0 ${
+                        isSelected ? "bg-[#070709]" : "bg-[#5E5B54]"
+                      }`}
                     />
                   </div>
-                  <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+                  <p
+                    className={`mt-2 text-sm leading-relaxed ${
+                      isSelected ? "text-[#3F3D38]" : "text-[#8E8A80]"
+                    }`}
+                  >
                     {pillar.summary}
                   </p>
                 </button>
@@ -103,17 +106,17 @@ export const Capabilities: React.FC = () => {
 
             {/* Bento Architectural Spec Row */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              <div className="md:col-span-2 p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800">
+              <div className="md:col-span-2 p-6 rounded-2xl bg-[#111115] border border-[#F5F4F0]/14">
                 <div className="flex items-center justify-between gap-4 mb-4">
-                  <h3 className="font-display text-lg font-semibold text-white">
+                  <h3 className="font-garet text-lg font-bold text-[#FAF9F6]">
                     {activePillar.title} Deliverables
                   </h3>
-                  <span className="font-mono text-xs text-zinc-400">
+                  <span className="font-mono text-xs text-[#8E8A80]">
                     {activePillar.stack.join(" · ")}
                   </span>
                 </div>
 
-                <p className="text-sm text-zinc-300 mb-5 leading-relaxed">
+                <p className="text-sm text-[#C9C4B8] mb-5 leading-relaxed">
                   {activePillar.outcome}
                 </p>
 
@@ -121,27 +124,21 @@ export const Capabilities: React.FC = () => {
                   {activePillar.deliverables.map((item) => (
                     <li
                       key={item}
-                      className="flex items-start gap-2.5 text-sm text-zinc-300"
+                      className="flex items-start gap-2.5 text-sm text-[#FAF9F6]"
                     >
-                      <Check
-                        className="w-4 h-4 mt-0.5 shrink-0"
-                        style={{ color: activePillar.accent }}
-                      />
+                      <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#E8E3D5]" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800 flex flex-col justify-between gap-6">
+              <div className="p-6 rounded-2xl bg-[#111115] border border-[#F5F4F0]/14 flex flex-col justify-between gap-6">
                 <div className="space-y-5">
                   {activePillar.topologyStats.map((stat) => (
                     <div key={stat.label}>
-                      <div className="text-xs text-zinc-400">{stat.label}</div>
-                      <div
-                        className="mt-1 font-mono text-xl font-semibold"
-                        style={{ color: activePillar.accent }}
-                      >
+                      <div className="text-xs text-[#8E8A80]">{stat.label}</div>
+                      <div className="mt-1 font-garet text-xl font-bold text-[#FAF9F6]">
                         {stat.value}
                       </div>
                     </div>
@@ -154,7 +151,7 @@ export const Capabilities: React.FC = () => {
                     soundscape.playSelect();
                     scrollToContact();
                   }}
-                  className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-white text-black text-xs font-semibold hover:bg-lime-brand transition-colors"
+                  className="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-[#FAF9F6] text-[#070709] text-xs font-bold hover:bg-[#E8E3D5] transition-colors cursor-pointer"
                 >
                   <span>Scope This Architecture</span>
                   <ArrowUpRight className="w-4 h-4" />

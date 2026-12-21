@@ -4,9 +4,11 @@
  */
 
 import React, { useState, useEffect, useCallback } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { PageLoader } from "./components/ui/PageLoader";
 import { CustomCursor } from "./components/ui/CustomCursor";
 import { ScrollProgressAndTop } from "./components/ui/ScrollProgressAndTop";
+import { CommandPalette } from "./components/ui/CommandPalette";
 import { Navbar, type AppRoute } from "./components/layout/Navbar";
 import { Footer } from "./components/layout/Footer";
 import { Hero } from "./components/sections/Hero";
@@ -56,6 +58,7 @@ export default function App() {
   const [configuredScope, setConfiguredScope] =
     useState<ConfiguredScope | null>(null);
   const [brochureOpen, setBrochureOpen] = useState<boolean>(false);
+  const [commandOpen, setCommandOpen] = useState<boolean>(false);
 
   // Global Zero-Dependency Smooth Inertia Scroll
   useEffect(() => {
@@ -72,6 +75,18 @@ export default function App() {
       registerScroller(null);
       scroller.destroy();
     };
+  }, []);
+
+  // Global Cmd+K / Ctrl+K Command Palette Shortcut
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
   // Browser Back/Forward Hash Sync
@@ -141,54 +156,78 @@ export default function App() {
     window.setTimeout(() => scrollToSection("contact-form-panel"), 90);
   }, []);
 
+  const routeKey = `${routeState.route}:${routeState.detailId}`;
+
   return (
-    <div className="min-h-screen bg-obsidian text-white selection:bg-lime-brand selection:text-black">
+    <div className="min-h-screen bg-[#070709] text-[#FAF9F6] selection:bg-[#E8E3D5] selection:text-[#070709]">
       <PageLoader />
       <CustomCursor />
       <ScrollProgressAndTop />
 
-      <Navbar route={routeState.route} onNavigate={handleNavigate} />
+      <Navbar
+        route={routeState.route}
+        onNavigate={handleNavigate}
+        onOpenCommand={() => setCommandOpen(true)}
+      />
 
       <main>
-        {routeState.route === "audit" ? (
-          <AuditPage onBackHome={() => handleNavigate("home", "hero")} />
-        ) : routeState.route === "product" || routeState.route === "case" ? (
-          <DetailPage
-            mode={routeState.route}
-            itemId={routeState.detailId}
-            onBackToArchives={() => handleNavigate("home", "archives")}
-            onDeploySimilar={handleDeploySimilar}
-          />
-        ) : (
-          <>
-            <Hero
-              onOpenAudit={() => handleNavigate("audit")}
-              onPreviewBrochure={() => setBrochureOpen(true)}
-            />
-            <AboutSection />
-            <Capabilities />
-            <ProcessSection />
-            <Archives
-              onSelectProduct={(id) => handleNavigate("product", id)}
-              onSelectCase={(id) => handleNavigate("case", id)}
-            />
-            <ReviewsSection onOpenAudit={() => handleNavigate("audit")} />
-            <StudioAndTeam />
-            <Pricing
-              onSelectTier={setSelectedTier}
-              onApplyConfiguredScope={(scope) => setConfiguredScope(scope)}
-            />
-            <TransformAndContact
-              selectedTier={selectedTier}
-              configuredScope={configuredScope}
-              onClearScope={() => setConfiguredScope(null)}
-              onOpenAudit={() => handleNavigate("audit")}
-            />
-          </>
-        )}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={routeKey}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {routeState.route === "audit" ? (
+              <AuditPage onBackHome={() => handleNavigate("home", "hero")} />
+            ) : routeState.route === "product" ||
+              routeState.route === "case" ? (
+              <DetailPage
+                mode={routeState.route}
+                itemId={routeState.detailId}
+                onBackToArchives={() => handleNavigate("home", "archives")}
+                onDeploySimilar={handleDeploySimilar}
+              />
+            ) : (
+              <>
+                <Hero
+                  onOpenAudit={() => handleNavigate("audit")}
+                  onPreviewBrochure={() => setBrochureOpen(true)}
+                />
+                <AboutSection />
+                <Capabilities />
+                <ProcessSection />
+                <Archives
+                  onSelectProduct={(id) => handleNavigate("product", id)}
+                  onSelectCase={(id) => handleNavigate("case", id)}
+                />
+                <ReviewsSection onOpenAudit={() => handleNavigate("audit")} />
+                <StudioAndTeam />
+                <Pricing
+                  onSelectTier={setSelectedTier}
+                  onApplyConfiguredScope={(scope) => setConfiguredScope(scope)}
+                />
+                <TransformAndContact
+                  selectedTier={selectedTier}
+                  configuredScope={configuredScope}
+                  onClearScope={() => setConfiguredScope(null)}
+                  onOpenAudit={() => handleNavigate("audit")}
+                />
+              </>
+            )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <Footer
+        onNavigate={handleNavigate}
+        onPreviewBrochure={() => setBrochureOpen(true)}
+      />
+
+      <CommandPalette
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
         onNavigate={handleNavigate}
         onPreviewBrochure={() => setBrochureOpen(true)}
       />

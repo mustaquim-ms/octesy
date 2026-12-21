@@ -19,17 +19,17 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
   return (
     <section
       id="reviews"
-      className="bg-obsidian text-white py-24 sm:py-32 border-t border-zinc-900"
+      className="bg-[#0B0B0E] text-[#FAF9F6] py-24 sm:py-32 border-t border-[#F5F4F0]/12"
     >
       <div className="mx-auto max-w-330 px-4 sm:px-8">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-zinc-800">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 border-b border-[#F5F4F0]/18">
             <div>
-              <p className="text-sm font-medium text-cyan-brand mb-3">
+              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E8A80] mb-3">
                 Partner Reviews
               </p>
               <h2
-                className="font-display font-bold tracking-tight text-white text-balance"
+                className="font-garet font-bold tracking-tight text-[#FAF9F6] leading-[1.06] text-balance"
                 style={{ fontSize: "clamp(2rem, 3.8vw, 3.5rem)" }}
               >
                 Verified Engineering Outcomes
@@ -44,7 +44,7 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Executive Quote Spotlight */}
-          <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-zinc-900/60 border border-zinc-800 flex flex-col justify-between">
+          <div className="lg:col-span-7 p-8 sm:p-10 rounded-2xl bg-[#111115] border border-[#F5F4F0]/16 flex flex-col justify-between">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeReview.id}
@@ -56,48 +56,41 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
               >
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex items-center gap-3">
-                    <div
-                      className="w-10 h-10 rounded-xl bg-black border flex items-center justify-center font-display text-sm font-extrabold"
-                      style={{
-                        borderColor: `${activeReview.accent}55`,
-                        color: activeReview.accent,
-                      }}
-                    >
+                    <div className="w-10 h-10 rounded-xl bg-[#070709] border border-[#F5F4F0]/22 flex items-center justify-center font-garet text-sm font-bold text-[#FAF9F6]">
                       {activeReview.monogram}
                     </div>
-                    <Quote className="w-6 h-6 text-zinc-600" />
+                    <Quote className="w-6 h-6 text-[#5E5B54]" />
                   </div>
-                  <span
-                    className="font-mono text-sm font-semibold"
-                    style={{ color: activeReview.accent }}
-                  >
+                  <span className="font-mono text-sm font-semibold text-[#E8E3D5]">
                     {activeReview.outcomeMetric}
                   </span>
                 </div>
 
-                <blockquote className="font-display text-xl sm:text-2xl font-medium text-zinc-100 leading-snug">
+                <blockquote className="font-garet text-xl sm:text-2xl font-medium text-[#FAF9F6] leading-snug">
                   &ldquo;{activeReview.quote}&rdquo;
                 </blockquote>
 
-                <div className="pt-6 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div className="pt-6 border-t border-[#F5F4F0]/12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
-                    <div className="font-display text-lg font-bold text-white">
+                    <div className="font-garet text-lg font-bold text-[#FAF9F6]">
                       {activeReview.author}
                     </div>
-                    <div className="text-sm text-zinc-400">
+                    <div className="text-sm text-[#8E8A80]">
                       {activeReview.role} · {activeReview.organization} ·{" "}
                       {activeReview.location}
                     </div>
                   </div>
-                  <div className="flex items-center gap-1.5 text-xs font-mono text-zinc-400">
-                    <ShieldCheck className="w-3.5 h-3.5 text-lime-brand shrink-0" />
+                  <div className="flex items-center gap-1.5 text-xs font-mono text-[#C9C4B8]">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[#E8E3D5] shrink-0" />
                     <span>{activeReview.verifiedVia}</span>
                   </div>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-black/50 border border-zinc-800/90 text-xs sm:text-sm text-zinc-300">
-                  <span className="text-zinc-500 mr-2">Transformation:</span>
-                  <span className="font-mono">{activeReview.beforeAfter}</span>
+                <div className="p-4 rounded-xl bg-[#070709] border border-[#F5F4F0]/12 text-xs sm:text-sm text-[#C9C4B8]">
+                  <span className="text-[#8E8A80] mr-2">Transformation:</span>
+                  <span className="font-mono text-[#FAF9F6]">
+                    {activeReview.beforeAfter}
+                  </span>
                 </div>
               </motion.div>
             </AnimatePresence>
@@ -116,51 +109,57 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                       soundscape.playClick();
                       setActiveReviewId(review.id);
                     }}
-                    className={`w-full text-left p-5 rounded-2xl border transition-all ${
+                    className={`w-full text-left p-5 rounded-2xl border transition-all cursor-pointer ${
                       isSelected
-                        ? "bg-zinc-900 border-zinc-600"
-                        : "bg-zinc-950/70 border-zinc-800/80 hover:border-zinc-700"
+                        ? "bg-[#FAF9F6] text-[#070709] border-[#FAF9F6]"
+                        : "bg-[#111115] text-[#FAF9F6] border-[#F5F4F0]/14 hover:border-[#F5F4F0]/35"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-3">
                         <span
-                          className="w-8 h-8 rounded-lg bg-black border border-zinc-800 flex items-center justify-center font-display text-xs font-bold"
-                          style={{ color: review.accent }}
+                          className={`w-8 h-8 rounded-lg border flex items-center justify-center font-garet text-xs font-bold ${
+                            isSelected
+                              ? "bg-[#070709] text-[#FAF9F6] border-[#070709]"
+                              : "bg-[#070709] text-[#E8E3D5] border-[#F5F4F0]/18"
+                          }`}
                         >
                           {review.monogram}
                         </span>
-                        <span className="font-display text-base font-bold text-white">
+                        <span className="font-garet text-base font-bold">
                           {review.organization}
                         </span>
                       </div>
                       <span
-                        className="font-mono text-xs font-semibold"
-                        style={{ color: review.accent }}
+                        className={`font-mono text-xs font-semibold ${
+                          isSelected ? "text-[#3F3D38]" : "text-[#E8E3D5]"
+                        }`}
                       >
                         {review.outcomeMetric}
                       </span>
                     </div>
-                    <div className="mt-2 flex items-center justify-between gap-2 text-xs text-zinc-400">
+                    <div
+                      className={`mt-2 flex items-center justify-between gap-2 text-xs ${
+                        isSelected ? "text-[#3F3D38]" : "text-[#8E8A80]"
+                      }`}
+                    >
                       <span>
                         {review.author} · {review.role}
                       </span>
-                      <span className="font-mono text-zinc-500">
-                        {review.year}
-                      </span>
+                      <span className="font-mono">{review.year}</span>
                     </div>
                   </button>
                 );
               })}
             </div>
 
-            <div className="p-6 rounded-2xl bg-zinc-900/40 border border-zinc-800 flex items-center justify-between gap-4">
+            <div className="p-6 rounded-2xl bg-[#111115] border border-[#F5F4F0]/16 flex items-center justify-between gap-4">
               <div>
-                <div className="font-display text-base font-semibold text-white">
+                <div className="font-garet text-base font-bold text-[#FAF9F6]">
                   Benchmark Your Own Stack
                 </div>
-                <div className="mt-1 text-xs text-zinc-400">
-                  Get a 360° vulnerability, latency &amp; SEO check in 24–48h.
+                <div className="mt-1 text-xs text-[#8E8A80]">
+                  Run a live security, latency &amp; SEO check right now.
                 </div>
               </div>
               <button
@@ -169,9 +168,9 @@ export const ReviewsSection: React.FC<ReviewsSectionProps> = ({
                   soundscape.playSelect();
                   onOpenAudit();
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-lime-brand text-black text-xs font-bold whitespace-nowrap shrink-0 hover:bg-[#9ee048] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FAF9F6] text-[#070709] text-xs font-bold whitespace-nowrap shrink-0 hover:bg-[#E8E3D5] transition-colors cursor-pointer"
               >
-                <span>Request Audit</span>
+                <span>Run Live Audit</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>

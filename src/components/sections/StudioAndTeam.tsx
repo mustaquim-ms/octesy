@@ -5,7 +5,7 @@ import { TEAM_COLLECTIVE, type TeamMember } from "../../data/octesyData";
 import { Reveal } from "../ui/Reveal";
 import { soundscape } from "../../lib/soundscape";
 
-const ACCENT_PALETTE = ["#8CC63F", "#FDBA21", "#00D1FF", "#93D64C"] as const;
+const ACCENT_PALETTE = ["#E8E3D5", "#C9C4B8", "#E8E3D5", "#C9C4B8"] as const;
 
 const MemberCard: React.FC<{ member: TeamMember; index: number }> = ({
   member,
@@ -39,7 +39,7 @@ const MemberCard: React.FC<{ member: TeamMember; index: number }> = ({
           );
         }}
         onMouseEnter={() => soundscape.playClick()}
-        className="group relative h-full rounded-3xl bg-[#0a0c10] border border-zinc-800/90 hover:border-zinc-600 overflow-hidden flex flex-col justify-between transition-colors shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+        className="group relative h-full rounded-2xl bg-[#111115] border border-[#F5F4F0]/14 hover:border-[#F5F4F0]/35 overflow-hidden flex flex-col justify-between transition-colors shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
       >
         {/* Cursor-Reactive Backlight Sheen */}
         <div
@@ -103,7 +103,7 @@ const MemberCard: React.FC<{ member: TeamMember; index: number }> = ({
         {/* Uncropped High-Contrast Typography & Bio */}
         <div className="relative z-10 p-6 pt-3 flex-1 flex flex-col justify-between gap-5">
           <div>
-            <h3 className="font-display text-xl font-bold text-white tracking-tight leading-snug group-hover:text-lime-brand transition-colors">
+            <h3 className="font-garet text-xl font-bold text-[#FAF9F6] tracking-tight leading-snug">
               {member.name}
             </h3>
             <p
@@ -171,36 +171,36 @@ export const StudioAndTeam: React.FC = () => {
             {/* Editorial Narrative */}
             <div className="lg:col-span-5 flex flex-col justify-between py-2">
               <div>
-                <p className="text-sm font-medium text-lime-brand mb-3">
+                <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E8A80] mb-3">
                   Built in Dhaka for the Edge
                 </p>
                 <h2
-                  className="font-display font-bold tracking-tight text-white text-balance"
+                  className="font-garet font-bold tracking-tight text-[#FAF9F6] text-balance"
                   style={{ fontSize: "clamp(1.85rem, 3.2vw, 2.75rem)" }}
                 >
                   Small, Senior Squads. Zero Handoff Friction.
                 </h2>
-                <p className="mt-5 text-sm sm:text-base text-zinc-400 leading-relaxed">
+                <p className="mt-5 text-sm sm:text-base text-[#C9C4B8] leading-relaxed">
                   Every Octesy engagement pairs you directly with principal
                   architects, offensive security auditors, and spatial frontend
                   engineers—eliminating account-manager translation layers.
                 </p>
               </div>
 
-              <div className="mt-8 grid grid-cols-2 gap-4 pt-6 border-t border-zinc-800">
+              <div className="mt-8 grid grid-cols-2 gap-4 pt-6 border-t border-[#F5F4F0]/14">
                 <div>
-                  <div className="font-mono text-2xl font-semibold text-white">
+                  <div className="font-garet text-2xl font-bold text-[#FAF9F6]">
                     100%
                   </div>
-                  <div className="mt-1 text-xs text-zinc-400">
+                  <div className="mt-1 text-xs text-[#8E8A80]">
                     Direct principal engineer access
                   </div>
                 </div>
                 <div>
-                  <div className="font-mono text-2xl font-semibold text-lime-brand">
+                  <div className="font-garet text-2xl font-bold text-[#E8E3D5]">
                     Zero-Trust
                   </div>
-                  <div className="mt-1 text-xs text-zinc-400">
+                  <div className="mt-1 text-xs text-[#8E8A80]">
                     Security baked into every commit
                   </div>
                 </div>

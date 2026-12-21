@@ -114,10 +114,10 @@ const TelemetryComparisonSlider: React.FC<TelemetryComparisonSliderProps> = ({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="font-mono text-zinc-400">
+        <span className="font-mono text-[#8E8A80]">
           Interactive Benchmark Drag · Legacy vs. Hardened Architecture
         </span>
-        <span className="font-mono text-lime-brand">
+        <span className="font-mono text-[#E8E3D5]">
           {splitPct}% Hardened View
         </span>
       </div>
@@ -149,7 +149,7 @@ const TelemetryComparisonSlider: React.FC<TelemetryComparisonSliderProps> = ({
           if (e.key === "ArrowLeft") setSplitPct((p) => Math.max(8, p - 4));
           if (e.key === "ArrowRight") setSplitPct((p) => Math.min(92, p + 4));
         }}
-        className="relative aspect-16/10 w-full rounded-3xl overflow-hidden border border-zinc-800 bg-[#080a0f] select-none cursor-ew-resize shadow-2xl"
+        className="relative aspect-16/10 w-full rounded-3xl overflow-hidden border border-white/[0.1] bg-[#0B0B0E] select-none cursor-ew-resize shadow-2xl"
       >
         {/* Base Layer: Legacy Simulated Bottleneck Wireframe Overlay */}
         <div className="absolute inset-0">
@@ -161,18 +161,18 @@ const TelemetryComparisonSlider: React.FC<TelemetryComparisonSliderProps> = ({
               isMobile={isMobile}
             />
           </div>
-          <div className="absolute inset-0 bg-zinc-950/65 p-6 sm:p-8 flex flex-col justify-between">
-            <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-lg bg-zinc-900/90 border border-zinc-700 text-xs font-mono text-zinc-400">
+          <div className="absolute inset-0 bg-[#070709]/68 p-6 sm:p-8 flex flex-col justify-between">
+            <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 rounded-lg bg-[#0B0B0E]/90 border border-white/[0.12] text-xs font-mono text-[#C9C4B8]">
               <span>Before: {beforeLabel}</span>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl">
               {metrics.map((m) => (
                 <div
                   key={m.label}
-                  className="p-3 rounded-xl bg-black/75 border border-zinc-800 text-xs"
+                  className="p-3 rounded-xl bg-[#070709]/85 border border-white/[0.1] text-xs"
                 >
-                  <div className="text-zinc-500">{m.label}</div>
-                  <div className="mt-1 font-mono font-semibold text-red-400">
+                  <div className="text-[#8E8A80]">{m.label}</div>
+                  <div className="mt-1 font-mono font-semibold text-[#C9C4B8]">
                     {m.before}
                   </div>
                 </div>
@@ -192,8 +192,8 @@ const TelemetryComparisonSlider: React.FC<TelemetryComparisonSliderProps> = ({
             alt={alt}
             isMobile={isMobile}
           />
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-black/85 to-transparent" />
-          <div className="absolute top-6 left-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-black/85 border border-lime-brand/50 text-xs font-mono text-lime-brand">
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-[#070709]/90 to-transparent" />
+          <div className="absolute top-6 left-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#070709]/85 border border-[#E8E3D5]/40 text-xs font-mono text-[#FAF9F6]">
             <span>After: {afterLabel}</span>
           </div>
         </div>
@@ -201,14 +201,11 @@ const TelemetryComparisonSlider: React.FC<TelemetryComparisonSliderProps> = ({
         {/* Drag Divider Bar */}
         <div
           aria-hidden="true"
-          className="absolute top-0 bottom-0 w-0.5 bg-white shadow-[0_0_20px_rgba(140,198,63,0.9)] pointer-events-none"
+          className="absolute top-0 bottom-0 w-px bg-[#FAF9F6]/90 shadow-[0_0_16px_rgba(250,249,246,0.45)] pointer-events-none"
           style={{ left: `${splitPct}%` }}
         >
-          <div
-            className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black border-2 flex items-center justify-center shadow-xl"
-            style={{ borderColor: accent }}
-          >
-            <MoveHorizontal className="w-4 h-4 text-white" />
+          <div className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#070709] border border-[#E8E3D5] flex items-center justify-center shadow-xl">
+            <MoveHorizontal className="w-4 h-4 text-[#FAF9F6]" />
           </div>
         </div>
       </div>
@@ -218,14 +215,12 @@ const TelemetryComparisonSlider: React.FC<TelemetryComparisonSliderProps> = ({
         {metrics.map((m) => (
           <div
             key={m.label}
-            className="p-4 rounded-2xl bg-zinc-900/65 border border-zinc-800 space-y-2"
+            className="p-4 rounded-2xl bg-[#0B0B0E] border border-white/[0.08] space-y-2"
           >
-            <div className="text-xs text-zinc-400">{m.label}</div>
+            <div className="text-xs text-[#8E8A80]">{m.label}</div>
             <div className="flex items-center justify-between gap-2 text-xs font-mono">
-              <span className="text-zinc-500 line-through">{m.before}</span>
-              <span className="font-semibold" style={{ color: accent }}>
-                {m.after}
-              </span>
+              <span className="text-[#8E8A80] line-through">{m.before}</span>
+              <span className="font-semibold text-[#E8E3D5]">{m.after}</span>
             </div>
           </div>
         ))}
@@ -262,15 +257,15 @@ export const DetailPage: React.FC<DetailPageProps> = ({
 
   if (!activeItem) {
     return (
-      <section className="min-h-screen bg-obsidian text-white pt-32 pb-24">
+      <section className="min-h-screen bg-[#070709] text-[#FAF9F6] pt-32 pb-24">
         <div className="mx-auto max-w-330 px-4 sm:px-8 text-center space-y-5">
-          <h1 className="font-display text-3xl font-bold">
+          <h1 className="font-garet text-3xl font-bold">
             Architecture Record Not Found
           </h1>
           <button
             type="button"
             onClick={onBackToArchives}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-lime-brand text-black font-semibold text-sm"
+            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-[#FAF9F6] text-[#070709] font-semibold text-sm hover:bg-[#E8E3D5] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Return to Archives</span>
@@ -281,17 +276,17 @@ export const DetailPage: React.FC<DetailPageProps> = ({
   }
 
   return (
-    <section className="min-h-screen bg-obsidian text-white pt-28 sm:pt-36 pb-24">
+    <section className="min-h-screen bg-[#070709] text-[#FAF9F6] pt-28 sm:pt-36 pb-24">
       <div className="mx-auto max-w-330 px-4 sm:px-8 space-y-12">
         {/* Return & Deep-Link Share Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-zinc-800">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
           <button
             type="button"
             onClick={() => {
               soundscape.playClick();
               onBackToArchives();
             }}
-            className="inline-flex items-center gap-2 text-sm font-medium text-zinc-400 hover:text-white transition-colors"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#8E8A80] hover:text-[#FAF9F6] transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Back to Product &amp; Architecture Ecosystem</span>
@@ -300,9 +295,9 @@ export const DetailPage: React.FC<DetailPageProps> = ({
           <button
             type="button"
             onClick={handleCopyDeepLink}
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-zinc-900 border border-zinc-800 hover:border-zinc-600 text-xs font-mono text-zinc-300 transition-colors"
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0B0B0E] border border-white/[0.1] hover:border-white/[0.25] text-xs font-mono text-[#C9C4B8] transition-colors"
           >
-            <Share2 className="w-3.5 h-3.5 text-lime-brand" />
+            <Share2 className="w-3.5 h-3.5 text-[#E8E3D5]" />
             <span>
               {copiedUrl ? "Deep Link Copied" : "Copy Shareable Link"}
             </span>
@@ -317,36 +312,30 @@ export const DetailPage: React.FC<DetailPageProps> = ({
           className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end"
         >
           <div className="lg:col-span-8 space-y-4">
-            <div
-              className="font-mono text-xs"
-              style={{ color: activeItem.accent }}
-            >
+            <div className="font-mono text-xs uppercase tracking-[0.16em] text-[#C9C4B8]">
               {product
                 ? `${product.category} · ${product.slug}`
                 : `${caseItem?.client} · ${caseItem?.sector} · ${caseItem?.region}`}
             </div>
             <h1
-              className="font-display font-extrabold tracking-tight text-white leading-[1.02] text-balance"
+              className="font-garet font-extrabold tracking-tight text-[#FAF9F6] leading-[1.03] text-balance"
               style={{ fontSize: "clamp(2.25rem, 4.5vw, 4rem)" }}
             >
               {product ? product.name : caseItem?.title}
             </h1>
-            <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-3xl">
+            <p className="text-base sm:text-lg text-[#C9C4B8] leading-relaxed max-w-3xl">
               {product ? product.description : caseItem?.summary}
             </p>
           </div>
 
-          <div className="lg:col-span-4 p-6 rounded-3xl bg-zinc-900/65 border border-zinc-800 space-y-3">
-            <div className="text-xs text-zinc-400">
+          <div className="lg:col-span-4 p-6 rounded-2xl bg-[#0B0B0E] border border-white/[0.08] space-y-3">
+            <div className="text-xs font-mono uppercase tracking-wider text-[#8E8A80]">
               {product ? "Production Benchmark" : "Verified Outcome"}
             </div>
-            <div
-              className="font-mono text-2xl font-bold"
-              style={{ color: activeItem.accent }}
-            >
+            <div className="font-mono text-2xl font-bold text-[#FAF9F6]">
               {product ? product.latencyMetric : caseItem?.impactMetric}
             </div>
-            <div className="text-xs font-mono text-zinc-400">
+            <div className="text-xs font-mono text-[#E8E3D5]">
               {product ? product.availabilityMetric : caseItem?.secondaryMetric}
             </div>
           </div>
@@ -366,33 +355,30 @@ export const DetailPage: React.FC<DetailPageProps> = ({
 
         {/* Deep Architectural Breakdown Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-4">
-          <div className="lg:col-span-8 p-7 sm:p-9 rounded-3xl bg-zinc-900/50 border border-zinc-800 space-y-6">
+          <div className="lg:col-span-8 p-7 sm:p-9 rounded-3xl bg-[#0B0B0E] border border-white/[0.08] space-y-6">
             {product ? (
               <>
                 <div>
-                  <h2 className="font-display text-xl font-bold text-white flex items-center gap-2.5">
-                    <Layers className="w-5 h-5 text-lime-brand" />
+                  <h2 className="font-garet text-xl font-bold text-[#FAF9F6] flex items-center gap-2.5">
+                    <Layers className="w-5 h-5 text-[#E8E3D5]" />
                     <span>Systems Architecture &amp; Delivery Model</span>
                   </h2>
-                  <p className="mt-3 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                  <p className="mt-3 text-sm sm:text-base text-[#C9C4B8] leading-relaxed">
                     {product.architectureSummary}
                   </p>
                 </div>
 
-                <div className="pt-5 border-t border-zinc-800">
-                  <div className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-3">
+                <div className="pt-5 border-t border-white/[0.08]">
+                  <div className="text-xs font-mono uppercase tracking-wider text-[#8E8A80] mb-3">
                     Core Production Capabilities
                   </div>
                   <ul className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {product.highlights.map((h) => (
                       <li
                         key={h}
-                        className="p-3.5 rounded-2xl bg-black/50 border border-zinc-800 flex items-start gap-2.5 text-sm text-zinc-200"
+                        className="p-3.5 rounded-xl bg-[#070709] border border-white/[0.08] flex items-start gap-2.5 text-sm text-[#E8E3D5]"
                       >
-                        <Check
-                          className="w-4 h-4 mt-0.5 shrink-0"
-                          style={{ color: product.accent }}
-                        />
+                        <Check className="w-4 h-4 mt-0.5 shrink-0 text-[#FAF9F6]" />
                         <span>{h}</span>
                       </li>
                     ))}
@@ -403,18 +389,18 @@ export const DetailPage: React.FC<DetailPageProps> = ({
               caseItem && (
                 <div className="space-y-6">
                   <div>
-                    <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                    <h2 className="text-xs font-mono uppercase tracking-wider text-[#8E8A80]">
                       Architectural Bottleneck
                     </h2>
-                    <p className="mt-2 text-sm sm:text-base text-zinc-300 leading-relaxed">
+                    <p className="mt-2 text-sm sm:text-base text-[#C9C4B8] leading-relaxed">
                       {caseItem.challenge}
                     </p>
                   </div>
-                  <div className="pt-5 border-t border-zinc-800">
-                    <h2 className="text-xs font-semibold uppercase tracking-wider text-lime-brand">
+                  <div className="pt-5 border-t border-white/[0.08]">
+                    <h2 className="text-xs font-mono uppercase tracking-wider text-[#E8E3D5]">
                       Octesy Engineering Solution
                     </h2>
-                    <p className="mt-2 text-sm sm:text-base text-zinc-200 leading-relaxed">
+                    <p className="mt-2 text-sm sm:text-base text-[#FAF9F6] leading-relaxed">
                       {caseItem.solution}
                     </p>
                   </div>
@@ -424,9 +410,9 @@ export const DetailPage: React.FC<DetailPageProps> = ({
           </div>
 
           {/* Right Stack & Deploy Similar Card */}
-          <div className="lg:col-span-4 p-7 sm:p-8 rounded-3xl bg-zinc-900/75 border border-zinc-800 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-4 p-7 sm:p-8 rounded-3xl bg-[#111115] border border-white/[0.08] flex flex-col justify-between gap-6">
             <div className="space-y-4">
-              <div className="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              <div className="text-xs font-mono uppercase tracking-wider text-[#8E8A80]">
                 Production Stack
               </div>
               <div className="flex flex-wrap gap-2">
@@ -434,15 +420,15 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                   (tech) => (
                     <span
                       key={tech}
-                      className="px-3 py-1.5 rounded-xl bg-black border border-zinc-800 font-mono text-xs text-zinc-200"
+                      className="px-3 py-1.5 rounded-lg bg-[#070709] border border-white/[0.1] font-mono text-xs text-[#E8E3D5]"
                     >
                       {tech}
                     </span>
                   ),
                 )}
               </div>
-              <div className="pt-3 border-t border-zinc-800 flex items-center gap-2 text-xs text-zinc-400">
-                <ShieldCheck className="w-4 h-4 text-lime-brand shrink-0" />
+              <div className="pt-3 border-t border-white/[0.08] flex items-center gap-2 text-xs text-[#8E8A80]">
+                <ShieldCheck className="w-4 h-4 text-[#E8E3D5] shrink-0" />
                 <span>
                   {product
                     ? product.deploymentModel
@@ -459,7 +445,7 @@ export const DetailPage: React.FC<DetailPageProps> = ({
                   product ? product.name : caseItem?.title || "Architecture",
                 );
               }}
-              className="inline-flex items-center justify-between w-full px-5 py-4 rounded-2xl bg-lime-brand text-black font-bold text-sm hover:bg-[#9ee048] transition-colors"
+              className="inline-flex items-center justify-between w-full px-5 py-4 rounded-xl bg-[#FAF9F6] text-[#070709] font-bold text-sm hover:bg-[#E8E3D5] transition-colors"
             >
               <span>Deploy Similar System</span>
               <ArrowRight className="w-4 h-4" />

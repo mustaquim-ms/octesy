@@ -14,21 +14,20 @@ export const AboutSection: React.FC = () => {
   return (
     <section
       id="about"
-      className="bg-zinc-950 text-white py-24 sm:py-32 border-t border-zinc-900"
+      className="bg-[#0B0B0E] text-[#FAF9F6] py-24 sm:py-32 border-t border-[#F5F4F0]/12"
     >
       <div className="mx-auto max-w-330 px-4 sm:px-8">
         <Reveal>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pb-16 border-b border-zinc-800">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start pb-16 border-b border-[#F5F4F0]/14">
             <div className="lg:col-span-6">
-              <p className="text-sm font-medium text-lime-brand mb-3">
+              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E8A80] mb-3">
                 Bangladeshi Startup · ITaaS &amp; Software Firm
               </p>
               <h2
-                className="font-display font-bold tracking-tight text-white leading-[1.02] text-balance"
+                className="font-garet font-bold tracking-tight text-[#FAF9F6] leading-[1.06] text-balance"
                 style={{ fontSize: "clamp(2.1rem, 3.8vw, 3.5rem)" }}
               >
-                Founded in Dhaka, Bangladesh. Engineered as Your Global ITaaS
-                Backbone.
+                Established in Dhaka. Engineered as Your Global ITaaS Backbone.
               </h2>
             </div>
 
@@ -54,7 +53,7 @@ export const AboutSection: React.FC = () => {
                     soundscape.playClick();
                     scrollToSection("team");
                   }}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-lime-brand hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#E8E3D5] hover:text-[#FAF9F6] transition-colors cursor-pointer"
                 >
                   <span>Meet the Engineering Collective</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -65,7 +64,7 @@ export const AboutSection: React.FC = () => {
                     soundscape.playClick();
                     scrollToSection("pricing");
                   }}
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-300 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#8E8A80] hover:text-[#FAF9F6] transition-colors cursor-pointer"
                 >
                   <span>Explore ITaaS Tiers</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -76,14 +75,14 @@ export const AboutSection: React.FC = () => {
         </Reveal>
 
         {/* Company Milestones Row */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 py-10 border-b border-zinc-800">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 py-10 border-b border-[#F5F4F0]/14">
           {COMPANY_MILESTONES.map((item, idx) => (
             <Reveal key={item.label} delay={idx * 0.05}>
               <div>
-                <div className="font-mono text-2xl sm:text-3xl font-bold text-white">
+                <div className="font-garet text-2xl sm:text-3xl font-bold text-[#FAF9F6]">
                   {item.value}
                 </div>
-                <div className="mt-1.5 text-xs sm:text-sm text-zinc-400">
+                <div className="mt-1.5 text-xs sm:text-sm text-[#8E8A80]">
                   {item.label}
                 </div>
               </div>
@@ -92,13 +91,13 @@ export const AboutSection: React.FC = () => {
         </div>
 
         {/* Exclusive Leadership Perspectives: Founder & CTO with Editorial Studio Portraits */}
-        <div className="mt-16 pb-16 border-b border-zinc-800">
+        <div className="mt-16 pb-16 border-b border-[#F5F4F0]/14">
           <Reveal>
             <div className="mb-8">
-              <p className="text-sm font-medium text-amber-brand mb-2">
+              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E8A80] mb-2">
                 Leadership Perspectives
               </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
+              <h3 className="font-garet text-2xl sm:text-3xl font-bold text-[#FAF9F6]">
                 Words from Our Founder &amp; CTO
               </h3>
             </div>
@@ -106,10 +105,10 @@ export const AboutSection: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {LEADERSHIP_VOICES.map((leader, idx) => {
-              const accent = idx === 0 ? "#8CC63F" : "#00D1FF";
+              const accent = idx === 0 ? "#E8E3D5" : "#C9C4B8";
               return (
                 <Reveal key={leader.name} delay={idx * 0.08}>
-                  <div className="group h-full p-6 sm:p-8 rounded-3xl bg-zinc-900/65 border border-zinc-800 hover:border-zinc-700 transition-colors flex flex-col justify-between gap-6">
+                  <div className="group h-full p-6 sm:p-8 rounded-2xl bg-[#111115] border border-[#F5F4F0]/14 hover:border-[#F5F4F0]/30 transition-colors flex flex-col justify-between gap-6">
                     <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
                       <div className="sm:col-span-4 aspect-3/4 w-36 sm:w-full rounded-2xl overflow-hidden bg-black border border-zinc-800 shrink-0">
                         <img
@@ -169,11 +168,11 @@ export const AboutSection: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               {ITAAS_MODELS.map((model, idx) => (
                 <Reveal key={model.title} delay={idx * 0.06}>
-                  <div className="h-full p-6 rounded-2xl bg-[#0b0d11] border border-zinc-800/90">
-                    <h4 className="font-display text-base font-semibold text-white">
+                  <div className="h-full p-6 rounded-2xl bg-[#111115] border border-[#F5F4F0]/14">
+                    <h4 className="font-garet text-base font-bold text-[#FAF9F6]">
                       {model.title}
                     </h4>
-                    <p className="mt-2 text-sm text-zinc-400 leading-relaxed">
+                    <p className="mt-2 text-sm text-[#8E8A80] leading-relaxed">
                       {model.detail}
                     </p>
                   </div>
@@ -185,16 +184,16 @@ export const AboutSection: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {ABOUT_TENETS.map((tenet, idx) => (
               <Reveal key={tenet.index} delay={idx * 0.07}>
-                <div className="h-full p-7 rounded-3xl bg-zinc-900/40 border border-zinc-800 flex flex-col justify-between gap-4">
+                <div className="h-full p-7 rounded-2xl bg-[#09090B] border border-[#F5F4F0]/14 flex flex-col justify-between gap-4">
                   <div>
-                    <span className="font-mono text-xs text-lime-brand">
+                    <span className="font-mono text-xs text-[#E8E3D5]">
                       Tenet {tenet.index}
                     </span>
-                    <h3 className="mt-2 font-display text-xl font-semibold text-white">
+                    <h3 className="mt-2 font-garet text-xl font-bold text-[#FAF9F6]">
                       {tenet.title}
                     </h3>
                   </div>
-                  <p className="text-sm text-zinc-400 leading-relaxed">
+                  <p className="text-sm text-[#C9C4B8] leading-relaxed">
                     {tenet.description}
                   </p>
                 </div>

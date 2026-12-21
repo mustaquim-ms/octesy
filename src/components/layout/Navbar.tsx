@@ -4,6 +4,7 @@ import {
   Menu,
   X,
   ArrowUpRight,
+  Command,
   Home,
   Building2,
   Cpu,
@@ -24,6 +25,7 @@ export type AppRoute = "home" | "audit" | "product" | "case";
 interface NavbarProps {
   route: AppRoute;
   onNavigate: (route: AppRoute, sectionId?: string) => void;
+  onOpenCommand?: () => void;
 }
 
 const TOP_NAV_ITEMS: {
@@ -39,7 +41,7 @@ const TOP_NAV_ITEMS: {
     route: "home",
     sectionId: "capabilities",
   },
-  { id: "archives", label: "Archives", route: "home", sectionId: "archives" },
+  { id: "archives", label: "Platforms", route: "home", sectionId: "archives" },
   { id: "reviews", label: "Reviews", route: "home", sectionId: "reviews" },
   { id: "audit", label: "360° Audit", route: "audit" },
 ];
@@ -75,7 +77,7 @@ const SIDEBAR_ITEMS: {
   },
   {
     id: "archives",
-    label: "Archives",
+    label: "Platforms",
     route: "home",
     sectionId: "archives",
     icon: FolderKanban,
@@ -104,7 +106,11 @@ const SIDEBAR_ITEMS: {
   },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  route,
+  onNavigate,
+  onOpenCommand,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [railVisible, setRailVisible] = useState(false);
   const [activeSection, setActiveSection] = useState<string>("hero");
@@ -179,7 +185,6 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
         : activeSection;
   const isScrolledHome = scrolled && route === "home";
   const showLeftSidebar = isScrolledHome && railVisible;
-  const isDarkHeader = route !== "home";
 
   const handleLinkClick = (targetRoute: AppRoute, sectionId?: string) => {
     soundscape.playClick();
@@ -195,47 +200,19 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
 
   return (
     <>
-      {/* TOP ARCHITECTURAL GLASS DOCK (Clean Open Links with Vertical Roll Hover Animation) */}
+      {/* Unified Matte Obsidian Top Glass Dock */}
       <AnimatePresence>
         {(!isScrolledHome || mobileOpen) && (
           <motion.header
             key="top-navbar-dock"
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -18 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -24, scale: 0.97 }}
+            exit={{ opacity: 0, y: -22, scale: 0.98 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             className="fixed top-0 left-0 right-0 z-1000 px-4 sm:px-8 pt-4 pointer-events-none"
           >
-            <div
-              onMouseMove={(e) => {
-                const rect = e.currentTarget.getBoundingClientRect();
-                e.currentTarget.style.setProperty(
-                  "--nx",
-                  `${e.clientX - rect.left}px`,
-                );
-                e.currentTarget.style.setProperty(
-                  "--ny",
-                  `${e.clientY - rect.top}px`,
-                );
-              }}
-              className={`group/nav pointer-events-auto relative mx-auto max-w-305 flex items-center justify-between gap-6 px-5 sm:px-7 py-2.5 rounded-2xl border overflow-hidden transition-colors duration-300 ${
-                isDarkHeader
-                  ? "bg-[#090b10]/94 border-zinc-800 text-white shadow-[0_20px_50px_rgba(0,0,0,0.55)]"
-                  : "bg-white/95 border-zinc-200/90 text-zinc-950 shadow-[0_12px_36px_rgba(9,11,15,0.06)]"
-              }`}
-            >
-              {/* Subtle Cursor-Reactive Sheen */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-0 group-hover/nav:opacity-100 transition-opacity duration-300"
-                style={{
-                  background: isDarkHeader
-                    ? "radial-gradient(280px circle at var(--nx, 50%) var(--ny, 50%), rgba(140, 198, 63, 0.12), transparent 70%)"
-                    : "radial-gradient(280px circle at var(--nx, 50%) var(--ny, 50%), rgba(140, 198, 63, 0.1), transparent 70%)",
-                }}
-              />
-
-              {/* Zone 1: Logo */}
+            <div className="pointer-events-auto relative mx-auto max-w-305 flex items-center justify-between gap-4 px-5 sm:px-6 py-2.5 rounded-2xl border border-[#F5F4F0]/14 bg-[#09090B]/90 backdrop-blur-xl text-[#FAF9F6] shadow-[0_24px_60px_rgba(0,0,0,0.6)]">
+              {/* Zone 1: Brand Mark + Colorful Garet Wordmark */}
               <a
                 href="#hero"
                 aria-label="Octesy Home"
@@ -243,27 +220,33 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                   e.preventDefault();
                   handleLinkClick("home", "hero");
                 }}
-                className="relative z-10 flex items-center shrink-0 py-0.5 transition-transform duration-200 hover:scale-[1.03] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-brand rounded-lg"
+                className="flex items-center gap-2.5 shrink-0 py-0.5 transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-octe rounded-lg"
               >
                 {logoAvailable ? (
                   <img
                     src="/logo.png"
                     alt="Octesy"
                     onError={() => setLogoAvailable(false)}
-                    className="h-10 sm:h-12 w-auto object-contain shrink-0"
+                    className="h-9 sm:h-10 w-auto object-contain shrink-0"
                   />
                 ) : (
-                  <OctesyMark
-                    className="w-10 h-10 sm:w-11 sm:h-11 shrink-0"
-                    accentColor="#8CC63F"
-                  />
+                  <span className="inline-flex items-center gap-2.5">
+                    <OctesyMark
+                      className="w-8 h-8 shrink-0"
+                      accentColor="#7ed957"
+                    />
+                    <span className="font-garet font-bold text-lg tracking-tight leading-none">
+                      <span className="text-octe">OCTE</span>
+                      <span className="text-sy">SY</span>
+                    </span>
+                  </span>
                 )}
               </a>
 
-              {/* Zone 2: Dark Center Capsule with Rollable Text Hover Animation */}
+              {/* Zone 2: Dark Center Capsule with Rollable Hover Text Animation */}
               <nav
                 aria-label="Primary Navigation"
-                className="relative z-10 hidden md:flex items-center gap-1 lg:gap-2 px-2.5 py-1.5 rounded-xl bg-[#101114] border border-zinc-800/90 shadow-inner"
+                className="hidden md:flex items-center gap-1 lg:gap-1.5 px-2 py-1.5 rounded-xl bg-[#111115] border border-[#F5F4F0]/10"
               >
                 {TOP_NAV_ITEMS.map((item) => {
                   const isActive = effectiveActive === item.id;
@@ -277,8 +260,8 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                         e.preventDefault();
                         handleLinkClick(item.route, item.sectionId);
                       }}
-                      className={`group/item relative px-3.5 py-1.5 rounded-lg text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
-                        isActive ? "text-white" : "text-zinc-300"
+                      className={`group/item relative px-3.5 py-1.5 rounded-lg text-[13px] font-medium whitespace-nowrap shrink-0 transition-colors ${
+                        isActive ? "text-[#FAF9F6]" : "text-[#C9C4B8]"
                       }`}
                     >
                       {isActive && (
@@ -289,7 +272,7 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                             stiffness: 420,
                             damping: 32,
                           }}
-                          className="absolute inset-0 rounded-lg bg-white/10"
+                          className="absolute inset-0 rounded-lg bg-[#F5F4F0]/10"
                         />
                       )}
 
@@ -300,7 +283,7 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                         </span>
                         <span
                           aria-hidden="true"
-                          className="block text-lime-brand font-bold transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/item:-translate-y-full"
+                          className="block text-[#FAF9F6] font-semibold transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/item:-translate-y-full"
                         >
                           {item.label}
                         </span>
@@ -314,7 +297,7 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                             stiffness: 420,
                             damping: 30,
                           }}
-                          className="absolute bottom-0.5 left-3 right-3 h-0.5 rounded-full bg-lime-brand"
+                          className="absolute bottom-0.5 left-3.5 right-3.5 h-px bg-[#E8E3D5]"
                         />
                       )}
                     </a>
@@ -322,37 +305,41 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                 })}
               </nav>
 
-              {/* Zone 3: Magnetic Kinetic Wipe CTA + Mobile Trigger */}
-              <div className="relative z-10 flex items-center gap-3 shrink-0">
-                <Magnetic strength={0.16}>
+              {/* Zone 3: Command Palette Trigger + Magnetic CTA + Mobile Trigger */}
+              <div className="flex items-center gap-2.5 shrink-0">
+                {onOpenCommand && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      soundscape.playClick();
+                      onOpenCommand();
+                    }}
+                    aria-label="Open command palette"
+                    className="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-[#111115] border border-[#F5F4F0]/14 text-[#8E8A80] hover:text-[#FAF9F6] hover:border-[#F5F4F0]/35 transition-colors text-[11px] font-mono cursor-pointer"
+                  >
+                    <Command className="w-3.5 h-3.5" />
+                    <span>K</span>
+                  </button>
+                )}
+
+                <Magnetic strength={0.14}>
                   <button
                     type="button"
                     onClick={() => handleLinkClick("home", "contact")}
-                    className={`group/cta relative hidden sm:inline-flex items-center gap-2 overflow-hidden px-5 py-2.5 rounded-xl text-xs font-bold tracking-wide whitespace-nowrap shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-brand ${
-                      isDarkHeader
-                        ? "bg-white text-black"
-                        : "bg-zinc-950 text-white"
-                    }`}
+                    className="group/cta relative hidden sm:inline-flex items-center gap-2 overflow-hidden px-5 py-2.5 rounded-xl bg-[#FAF9F6] text-[#070709] text-xs font-bold tracking-wide whitespace-nowrap shrink-0 transition-colors hover:bg-[#E8E3D5] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-octe cursor-pointer"
                   >
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-0 -translate-x-full group-hover/cta:translate-x-0 bg-lime-brand transition-transform duration-300 ease-out"
-                    />
-                    <span className="relative z-10 h-4 overflow-hidden leading-4">
+                    <span className="h-4 overflow-hidden leading-4">
                       <span className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:-translate-y-full">
                         Start Project
                       </span>
                       <span
                         aria-hidden="true"
-                        className="block text-black transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:-translate-y-full"
+                        className="block transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/cta:-translate-y-full"
                       >
                         Start Project
                       </span>
                     </span>
-                    <span className="relative z-10 w-3.5 h-3.5 overflow-hidden flex items-center justify-center">
-                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/cta:translate-x-4 group-hover/cta:-translate-y-4" />
-                      <ArrowUpRight className="w-3.5 h-3.5 absolute -translate-x-4 translate-y-4 text-black transition-transform duration-300 group-hover/cta:translate-x-0 group-hover/cta:translate-y-0" />
-                    </span>
+                    <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover/cta:translate-x-0.5 group-hover/cta:-translate-y-0.5" />
                   </button>
                 </Magnetic>
 
@@ -367,11 +354,7 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                       ? "Close navigation menu"
                       : "Open navigation menu"
                   }
-                  className={`md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border transition-colors ${
-                    isDarkHeader
-                      ? "border-zinc-800 bg-zinc-900 text-white"
-                      : "border-zinc-200 bg-zinc-50 text-zinc-950"
-                  }`}
+                  className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl border border-[#F5F4F0]/18 bg-[#111115] text-[#FAF9F6]"
                 >
                   {mobileOpen ? (
                     <X className="w-5 h-5" />
@@ -385,7 +368,7 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
         )}
       </AnimatePresence>
 
-      {/* Subtle Left-Edge Hover Reveal Strip while reading scrolled sections */}
+      {/* Left-Edge Hover Reveal Strip when scrolled */}
       {isScrolledHome && !railVisible && (
         <div
           aria-hidden="true"
@@ -397,14 +380,14 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
         />
       )}
 
-      {/* SCROLLED LEFT-MIDDLE ICON-ONLY SIDEBAR RAIL */}
+      {/* Scrolled Monochrome Icon Sidebar Rail */}
       <AnimatePresence>
         {showLeftSidebar && (
           <motion.aside
             key="left-middle-icon-rail"
-            initial={{ opacity: 0, x: -48, scale: 0.9 }}
+            initial={{ opacity: 0, x: -48, scale: 0.92 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
-            exit={{ opacity: 0, x: -48, scale: 0.9 }}
+            exit={{ opacity: 0, x: -48, scale: 0.92 }}
             transition={{ type: "spring", stiffness: 340, damping: 28 }}
             onMouseEnter={() => {
               hoveringRailRef.current = true;
@@ -416,15 +399,14 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
               scheduleRailHide();
             }}
             aria-label="Section Quick Navigation"
-            className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-1000 hidden sm:flex flex-col items-center gap-1.5 p-2 rounded-2xl bg-[#0a0c10]/96 border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
+            className="fixed left-3 sm:left-5 top-1/2 -translate-y-1/2 z-1000 hidden sm:flex flex-col items-center gap-1.5 p-2 rounded-2xl bg-[#09090B]/95 backdrop-blur-xl border border-[#F5F4F0]/14 shadow-[0_24px_60px_rgba(0,0,0,0.65)]"
           >
-            {/* Compact Brand Mark */}
             <button
               type="button"
               onClick={() => handleLinkClick("home", "hero")}
               title="Octesy Home"
               aria-label="Octesy Home"
-              className="w-9 h-9 rounded-xl flex items-center justify-center mb-1 pb-1 border-b border-zinc-800/80 hover:scale-105 transition-transform"
+              className="w-9 h-9 rounded-xl flex items-center justify-center mb-1 pb-1 border-b border-[#F5F4F0]/12 hover:scale-105 transition-transform cursor-pointer"
             >
               {logoAvailable ? (
                 <img
@@ -434,10 +416,7 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                   className="w-6 h-6 object-contain"
                 />
               ) : (
-                <OctesyMark
-                  className="w-6 h-6 text-white"
-                  accentColor="#8CC63F"
-                />
+                <OctesyMark className="w-6 h-6" accentColor="#7ed957" />
               )}
             </button>
 
@@ -450,10 +429,10 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                   type="button"
                   onClick={() => handleLinkClick(item.route, item.sectionId)}
                   aria-label={item.label}
-                  className={`group relative w-9 h-9 rounded-xl flex items-center justify-center transition-colors ${
+                  className={`group relative w-9 h-9 rounded-xl flex items-center justify-center transition-colors cursor-pointer ${
                     isActive
-                      ? "text-black"
-                      : "text-zinc-400 hover:text-white hover:bg-zinc-800/70"
+                      ? "text-[#070709]"
+                      : "text-[#8E8A80] hover:text-[#FAF9F6] hover:bg-[#F5F4F0]/8"
                   }`}
                 >
                   {isActive && (
@@ -464,17 +443,34 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
                         stiffness: 420,
                         damping: 30,
                       }}
-                      className="absolute inset-0 rounded-xl bg-lime-brand shadow-[0_0_14px_rgba(140,198,63,0.45)]"
+                      className="absolute inset-0 rounded-xl bg-[#FAF9F6]"
                     />
                   )}
                   <Icon className="relative z-10 w-4 h-4" />
 
-                  <span className="pointer-events-none absolute left-12 px-2.5 py-1 rounded-lg bg-[#101217] border border-zinc-700 text-xs font-medium text-white whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-xl">
+                  <span className="pointer-events-none absolute left-12 px-2.5 py-1 rounded-lg bg-[#111115] border border-[#F5F4F0]/18 text-xs font-medium text-[#FAF9F6] whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-xl">
                     {item.label}
                   </span>
                 </button>
               );
             })}
+
+            {onOpenCommand && (
+              <button
+                type="button"
+                onClick={() => {
+                  soundscape.playClick();
+                  onOpenCommand();
+                }}
+                aria-label="Command Palette"
+                className="group relative w-9 h-9 mt-1 pt-1 border-t border-[#F5F4F0]/12 rounded-xl flex items-center justify-center text-[#8E8A80] hover:text-[#FAF9F6] transition-colors cursor-pointer"
+              >
+                <Command className="w-3.5 h-3.5" />
+                <span className="pointer-events-none absolute left-12 px-2.5 py-1 rounded-lg bg-[#111115] border border-[#F5F4F0]/18 text-xs font-mono text-[#E8E3D5] whitespace-nowrap opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-xl">
+                  ⌘K Search
+                </span>
+              </button>
+            )}
           </motion.aside>
         )}
       </AnimatePresence>
@@ -489,7 +485,7 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
               setMobileOpen(true);
             }}
             aria-label="Open navigation menu"
-            className="w-11 h-11 rounded-2xl bg-[#0a0c10]/95 border border-zinc-800 text-white flex items-center justify-center shadow-xl"
+            className="w-11 h-11 rounded-2xl bg-[#09090B]/95 border border-[#F5F4F0]/16 text-[#FAF9F6] flex items-center justify-center shadow-xl"
           >
             <Menu className="w-5 h-5" />
           </button>
@@ -498,20 +494,20 @@ export const Navbar: React.FC<NavbarProps> = ({ route, onNavigate }) => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="fixed top-20 left-4 right-4 z-1000 md:hidden p-5 rounded-2xl bg-[#090a0d] border border-zinc-800 text-white shadow-2xl">
-          <div className="flex flex-col gap-2 text-sm font-medium">
+        <div className="fixed top-20 left-4 right-4 z-1000 md:hidden p-5 rounded-2xl bg-[#09090B]/98 backdrop-blur-xl border border-[#F5F4F0]/14 text-[#FAF9F6] shadow-2xl">
+          <div className="flex flex-col gap-1 text-sm font-medium">
             {SIDEBAR_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => handleLinkClick(item.route, item.sectionId)}
-                className={`flex items-center gap-3 text-left py-2 border-b border-zinc-800/70 ${
+                className={`flex items-center gap-3 text-left py-2.5 border-b border-[#F5F4F0]/8 ${
                   effectiveActive === item.id
-                    ? "text-lime-brand font-semibold"
-                    : "text-zinc-300"
+                    ? "text-[#FAF9F6] font-semibold"
+                    : "text-[#C9C4B8]"
                 }`}
               >
-                <item.icon className="w-4 h-4" />
+                <item.icon className="w-4 h-4 text-[#8E8A80]" />
                 <span>{item.label}</span>
               </button>
             ))}

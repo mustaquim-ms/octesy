@@ -15,11 +15,13 @@ import {
   Clock,
   ShieldCheck,
   Globe2,
+  Loader2,
 } from "lucide-react";
 import { Magnetic } from "../ui/Magnetic";
 import { PRICING_TIERS, type ConfiguredScope } from "../../data/octesyData";
 import { scrollToSection } from "../../lib/utils";
 import { soundscape } from "../../lib/soundscape";
+import { submitContactInquiry } from "../../lib/api";
 
 interface TransformAndContactProps {
   selectedTier: string;
@@ -65,7 +67,7 @@ export const TransformAndContact: React.FC<TransformAndContactProps> = ({
     offset: ["start end", "center center"],
   });
 
-  const scale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
+  const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
   const opacity = useTransform(scrollYProgress, [0, 0.7], [0.45, 1]);
 
   const [tier, setTier] = useState(selectedTier || PRICING_TIERS[1].name);
@@ -74,13 +76,13 @@ export const TransformAndContact: React.FC<TransformAndContactProps> = ({
   const [email, setEmail] = useState("");
   const [brief, setBrief] = useState("");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [receiptId, setReceiptId] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
-    if (selectedTier) {
-      setTier(selectedTier);
-    }
+    if (selectedTier) setTier(selectedTier);
   }, [selectedTier]);
 
   useEffect(() => {
@@ -100,7 +102,7 @@ export const TransformAndContact: React.FC<TransformAndContactProps> = ({
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
@@ -114,81 +116,69 @@ export const TransformAndContact: React.FC<TransformAndContactProps> = ({
       return;
     }
 
-    soundscape.playSuccess();
-    setSubmitted(true);
+    if (brief.trim().length < 10) {
+      setError(
+        "Please share at least a short sentence describing your project.",
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const receipt = await submitContactInquiry({
+        name: name.trim(),
+        email: email.trim(),
+        tier,
+        timeline,
+        brief: brief.trim(),
+      });
+      setReceiptId(receipt.id);
+      soundscape.playSuccess();
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Could not reach the server. Please email hello@octesy.com directly.",
+      );
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <section
       ref={containerRef}
-      onMouseMove={(e) => {
-        const rect = e.currentTarget.getBoundingClientRect();
-        e.currentTarget.style.setProperty("--tx", `${e.clientX - rect.left}px`);
-        e.currentTarget.style.setProperty("--ty", `${e.clientY - rect.top}px`);
-      }}
-      className="group/section relative bg-[#fafafa] text-zinc-950 py-28 sm:py-36 overflow-hidden border-t border-zinc-200"
+      className="relative bg-[#070709] text-[#FAF9F6] py-28 sm:py-36 overflow-hidden border-t border-[#F5F4F0]/12"
     >
-      {/* Subtle Architectural Micro-Dot Matrix & Radial Cursor Illumination */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-45"
-        style={{
-          backgroundImage:
-            "radial-gradient(rgba(24,24,27,0.12) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-        }}
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 group-hover/section:opacity-100 transition-opacity duration-500"
-        style={{
-          background:
-            "radial-gradient(620px circle at var(--tx, 50%) var(--ty, 30%), rgba(140, 198, 63, 0.14), transparent 70%)",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-330 px-4 sm:px-8">
-        {/* Scroll-Linked Monumental Finale Block */}
-        <motion.div
-          style={{ scale, opacity }}
-          className="relative flex flex-col items-center text-center pb-24 border-b border-zinc-200/90"
-        >
-          <div className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-[0.22em] text-zinc-500 mb-6">
-            <span className="w-6 h-px bg-lime-brand" />
-            <span>Ready for Production Engineering</span>
-            <span className="w-6 h-px bg-lime-brand" />
-          </div>
+      {/* Monumental Editorial CTA */}
+      <div className="relative z-10 mx-auto max-w-330 px-4 sm:px-8 text-center">
+        <motion.div style={{ scale, opacity }}>
+          <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#8E8A80] mb-5">
+            Ready for Production Engineering
+          </p>
 
           <h2
-            className="font-display font-extrabold tracking-tight text-zinc-950 leading-[0.88] uppercase text-balance max-w-5xl"
-            style={{ fontSize: "clamp(3.25rem, 8.2vw, 7rem)" }}
+            className="font-garet font-bold tracking-tight uppercase leading-[0.94] text-[#FAF9F6] text-balance"
+            style={{ fontSize: "clamp(2.5rem, 6.8vw, 6.2rem)" }}
           >
-            Transform Your{" "}
-            <span className="relative inline-block italic text-lime-brand">
-              Octesy.
-              <span
-                aria-hidden="true"
-                className="absolute -bottom-1 left-0 right-0 h-1 bg-lime-brand/40 rounded-full"
-              />
+            Transform
+            <br />
+            Your{" "}
+            <span className="inline-flex">
+              <span className="text-octe">OCTE</span>
+              <span className="text-sy">SY</span>
             </span>
+            <span className="text-[#FAF9F6]">.</span>
           </h2>
 
-          <p className="mt-7 text-base sm:text-lg text-zinc-600 max-w-2xl leading-relaxed">
+          <p className="mt-6 text-sm sm:text-base text-[#C9C4B8] max-w-xl mx-auto leading-relaxed">
             Partner directly with our Dhaka-to-global engineering collective to
-            ship hardened cloud systems, spatial web platforms, or zero-trust
+            ship hardened cloud systems, digital products, and zero-trust
             audits.
           </p>
 
-          {/* Sculptural Magnetic Dual-Ring Orbital CTA */}
-          <div className="mt-14 relative flex items-center justify-center">
-            <div
-              aria-hidden="true"
-              className="absolute w-72 h-72 sm:w-84 sm:h-84 rounded-full border border-dashed border-zinc-300 animate-orbit-slow pointer-events-none"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute w-60 h-60 sm:w-68 sm:h-68 rounded-full border border-zinc-300/70 animate-orbit-reverse pointer-events-none"
-            />
+          <div className="mt-12 flex justify-center">
             <Magnetic strength={0.22}>
               <button
                 type="button"
@@ -196,257 +186,204 @@ export const TransformAndContact: React.FC<TransformAndContactProps> = ({
                   soundscape.playSelect();
                   scrollToSection("contact-form-panel");
                 }}
-                className="group relative w-48 h-48 sm:w-52 sm:h-52 rounded-full bg-zinc-950 text-white flex flex-col items-center justify-center p-6 overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.22)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-lime-brand"
+                className="group relative w-40 h-40 sm:w-44 sm:h-44 rounded-full bg-[#FAF9F6] text-[#070709] flex flex-col items-center justify-center gap-2 font-garet font-bold text-xs tracking-wider uppercase hover:bg-[#E8E3D5] transition-colors cursor-pointer"
               >
                 <span
                   aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-lime-brand scale-0 group-hover:scale-100 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  className="absolute -inset-3 rounded-full border border-[#F5F4F0]/18 group-hover:scale-110 transition-transform duration-500"
                 />
-                <span className="relative z-10 font-mono text-[10px] tracking-[0.2em] uppercase text-lime-brand group-hover:text-black/70 transition-colors mb-1.5">
-                  Initiate Sprint
-                </span>
-                <span className="relative z-10 font-display text-lg font-extrabold tracking-tight uppercase group-hover:text-black transition-colors text-center leading-tight">
-                  Start Your Project
-                </span>
-                <ArrowUpRight className="relative z-10 mt-2.5 w-5 h-5 text-lime-brand group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                <span>Start Your</span>
+                <span>Project</span>
+                <ArrowRight className="w-4 h-4 mt-1 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
             </Magnetic>
           </div>
+        </motion.div>
+      </div>
 
-          {/* Balanced 3-Column Readiness Strip */}
-          <div className="mt-16 w-full max-w-4xl grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-zinc-200 border border-zinc-200 rounded-2xl bg-white/85 shadow-sm">
-            <div className="px-6 py-4 flex items-center justify-center gap-3 text-left">
-              <Clock className="w-4 h-4 text-lime-brand shrink-0" />
-              <div>
-                <div className="text-xs font-bold text-zinc-950">
-                  &lt; 24h Architect Reply
-                </div>
-                <div className="text-[11px] text-zinc-500">
-                  Direct CTO / Principal triage
-                </div>
-              </div>
+      {/* Contact Intake Console */}
+      <div
+        id="contact"
+        className="relative z-10 mx-auto max-w-330 px-4 sm:px-8 mt-24 pt-20 border-t border-[#F5F4F0]/14"
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          {/* Left Narrative & Direct Contact */}
+          <div className="lg:col-span-5 space-y-8">
+            <div>
+              <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E8A80] mb-3">
+                Direct Engineering Intake
+              </p>
+              <h3 className="font-garet text-3xl sm:text-4xl font-bold text-[#FAF9F6] tracking-tight leading-[1.08]">
+                Scope Your Architecture
+              </h3>
+              <p className="mt-4 text-sm sm:text-base text-[#C9C4B8] leading-relaxed">
+                Share your target timeline, technical scope, or security
+                requirements. A principal architect responds within one business
+                day.
+              </p>
             </div>
-            <div className="px-6 py-4 flex items-center justify-center gap-3 text-left">
-              <ShieldCheck className="w-4 h-4 text-amber-brand shrink-0" />
-              <div>
-                <div className="text-xs font-bold text-zinc-950">
-                  NDA &amp; Zero-Trust Ready
+
+            <div className="space-y-4 border-t border-[#F5F4F0]/14 pt-6">
+              {NEXT_STEPS.map((ns) => (
+                <div key={ns.step} className="flex items-start gap-4">
+                  <span className="font-mono text-xs text-[#E8E3D5] mt-0.5">
+                    {ns.step}
+                  </span>
+                  <div>
+                    <div className="font-garet font-bold text-sm text-[#FAF9F6]">
+                      {ns.title}
+                    </div>
+                    <p className="text-xs text-[#8E8A80] leading-relaxed mt-0.5">
+                      {ns.detail}
+                    </p>
+                  </div>
                 </div>
-                <div className="text-[11px] text-zinc-500">
-                  Strict IP protection from day one
-                </div>
-              </div>
+              ))}
             </div>
-            <div className="px-6 py-4 flex items-center justify-center gap-3 text-left">
-              <Globe2 className="w-4 h-4 text-cyan-brand shrink-0" />
-              <div>
-                <div className="text-xs font-bold text-zinc-950">
-                  Dhaka · APAC · EU · US
+
+            <div className="rounded-2xl bg-[#111115] border border-[#F5F4F0]/16 p-6 space-y-4">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <div className="text-[10px] font-mono text-[#8E8A80] uppercase tracking-wider">
+                    Direct Engineering Desk
+                  </div>
+                  <div className="mt-1 font-mono text-sm font-semibold text-[#FAF9F6]">
+                    hello@octesy.com
+                  </div>
                 </div>
-                <div className="text-[11px] text-zinc-500">
-                  Synchronized async sprint overlaps
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#F5F4F0]/18 text-[11px] font-mono text-[#E8E3D5] hover:bg-[#FAF9F6] hover:text-[#070709] transition-colors cursor-pointer"
+                >
+                  {copiedEmail ? (
+                    <Check className="w-3.5 h-3.5" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                  <span>{copiedEmail ? "Copied" : "Copy"}</span>
+                </button>
+              </div>
+
+              <div className="pt-4 border-t border-[#F5F4F0]/12 grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px] text-[#C9C4B8]">
+                <div className="flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#8E8A80]" />
+                  <span>&lt;24h Reply</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#8E8A80]" />
+                  <span>NDA Ready</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  <Globe2 className="w-3.5 h-3.5 text-[#8E8A80]" />
+                  <span>Global Edge</span>
                 </div>
               </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  soundscape.playClick();
+                  onOpenAudit();
+                }}
+                className="w-full inline-flex items-center justify-between pt-3 border-t border-[#F5F4F0]/12 text-xs font-mono text-[#E8E3D5] hover:text-[#FAF9F6] cursor-pointer"
+              >
+                <span>
+                  Need a live Security &amp; Speed check first? Open 360° Audit
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
             </div>
           </div>
-        </motion.div>
 
-        {/* Contact & High-Contrast Obsidian Intake Console */}
-        <div id="contact" className="pt-20 sm:pt-24">
-          <div
-            id="contact-form-panel"
-            className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
-          >
-            {/* Left Editorial Desk & 3-Step Intake Roadmap */}
-            <div className="lg:col-span-5 space-y-8">
-              <div>
-                <p className="text-sm font-medium text-[#649623] mb-3">
-                  Direct Engineering Intake
-                </p>
-                <h3
-                  className="font-display font-bold tracking-tight text-zinc-950 text-balance leading-[1.05]"
-                  style={{ fontSize: "clamp(2rem, 3.4vw, 3rem)" }}
-                >
-                  Scope Your Architecture
-                </h3>
-                <p className="mt-4 text-sm sm:text-base text-zinc-600 leading-relaxed">
-                  Share your product goals, target launch window, or security
-                  requirements. Every brief goes straight to a principal systems
-                  architect—never an automated sales queue.
-                </p>
-              </div>
-
-              {/* Direct Contact & Instant Copy Desk Card */}
-              <div className="p-6 rounded-3xl bg-white border border-zinc-200/90 shadow-sm space-y-5">
-                <div className="flex items-center justify-between gap-4">
-                  <div>
-                    <div className="text-xs text-zinc-500">
-                      Direct Engineering Desk
-                    </div>
-                    <div className="mt-1 font-mono text-base font-semibold text-zinc-950">
-                      hello@octesy.com
-                    </div>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-zinc-100 hover:bg-zinc-950 hover:text-white text-xs font-mono font-medium text-zinc-800 transition-colors"
+          {/* Right Form Panel */}
+          <div id="contact-form-panel" className="lg:col-span-7">
+            <div className="rounded-2xl bg-[#111115] border border-[#F5F4F0]/18 p-6 sm:p-9">
+              <AnimatePresence mode="wait">
+                {submitted ? (
+                  <motion.div
+                    key="contact-success"
+                    initial={{ opacity: 0, scale: 0.98 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="py-12 text-center space-y-5"
                   >
-                    {copiedEmail ? (
-                      <>
-                        <Check className="w-3.5 h-3.5 text-lime-brand" />
-                        <span>Copied</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3.5 h-3.5" />
-                        <span>Copy</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                <div className="pt-4 border-t border-zinc-100 flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-600">
-                  <span>Dhaka, Bangladesh · Global Remote Delivery</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      soundscape.playClick();
-                      onOpenAudit();
-                    }}
-                    className="font-semibold text-zinc-950 hover:text-[#649623] underline underline-offset-4 transition-colors"
-                  >
-                    Open 360° Audit →
-                  </button>
-                </div>
-              </div>
-
-              {/* What Happens Next Vertical Track */}
-              <div className="space-y-3 pt-2">
-                <div className="text-xs font-mono uppercase tracking-wider text-zinc-500">
-                  Post-Submission Protocol
-                </div>
-                <div className="space-y-3">
-                  {NEXT_STEPS.map((item) => (
-                    <div
-                      key={item.step}
-                      className="flex items-start gap-4 p-4 rounded-2xl bg-white/80 border border-zinc-200/80"
-                    >
-                      <span className="font-mono text-xs font-bold text-[#649623] pt-0.5 shrink-0">
-                        {item.step}
-                      </span>
-                      <div>
-                        <div className="text-sm font-bold text-zinc-950">
-                          {item.title}
-                        </div>
-                        <div className="mt-0.5 text-xs text-zinc-600">
-                          {item.detail}
-                        </div>
-                      </div>
+                    <div className="mx-auto w-14 h-14 rounded-full border border-[#F5F4F0]/28 bg-[#070709] flex items-center justify-center text-[#FAF9F6]">
+                      <CheckCircle2 className="w-7 h-7" />
                     </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right High-Contrast Obsidian Command Form */}
-            <div className="lg:col-span-7">
-              <div className="p-7 sm:p-10 rounded-4xl bg-[#0a0c10] text-white border border-zinc-800 shadow-[0_32px_90px_rgba(9,11,15,0.16)]">
-                <AnimatePresence mode="wait">
-                  {submitted ? (
-                    <motion.div
-                      key="contact-success"
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -10 }}
-                      className="py-12 text-center space-y-5"
-                    >
-                      <div className="mx-auto w-16 h-16 rounded-2xl bg-lime-brand/20 border border-lime-brand/40 flex items-center justify-center text-lime-brand">
-                        <CheckCircle2 className="w-8 h-8" />
+                    <div>
+                      <div className="text-[10px] font-mono text-[#E8E3D5] uppercase tracking-[0.18em]">
+                        Received · Ref {receiptId}
                       </div>
-                      <h4 className="font-display text-2xl sm:text-3xl font-bold text-white">
+                      <h4 className="mt-2 font-garet text-2xl sm:text-3xl font-bold text-[#FAF9F6]">
                         Project Brief Logged
                       </h4>
-                      <p className="text-sm text-zinc-300 max-w-md mx-auto leading-relaxed">
+                      <p className="mt-3 text-sm text-[#C9C4B8] max-w-md mx-auto leading-relaxed">
                         Thank you,{" "}
-                        <span className="font-semibold text-white">{name}</span>
-                        . Our architects have queued your{" "}
-                        <span className="font-semibold text-lime-brand">
-                          {tier}
+                        <span className="text-[#FAF9F6] font-semibold">
+                          {name}
+                        </span>
+                        . A principal architect will follow up at{" "}
+                        <span className="text-[#FAF9F6] font-mono">
+                          {email}
                         </span>{" "}
-                        ({timeline}) brief and will respond to{" "}
-                        <span className="font-mono text-white">{email}</span>{" "}
                         within one business day.
                       </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          soundscape.playClick();
-                          setSubmitted(false);
-                          setName("");
-                          setEmail("");
-                          setBrief("");
-                        }}
-                        className="mt-4 px-6 py-3 rounded-xl bg-white text-black text-xs font-bold hover:bg-lime-brand transition-colors"
-                      >
-                        Send Another Inquiry
-                      </button>
-                    </motion.div>
-                  ) : (
-                    <motion.form
-                      key="contact-form"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      onSubmit={handleSubmit}
-                      className="space-y-6"
-                      noValidate
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setName("");
+                        setEmail("");
+                        setBrief("");
+                        setReceiptId("");
+                      }}
+                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#F5F4F0]/22 text-xs font-mono text-[#E8E3D5] hover:bg-[#FAF9F6] hover:text-[#070709] transition-colors cursor-pointer"
                     >
-                      <div className="flex items-center justify-between border-b border-zinc-800 pb-4">
-                        <span className="font-mono text-xs text-lime-brand">
-                          Architecture Brief Console
-                        </span>
-                        <span className="font-mono text-xs text-zinc-500">
-                          Encrypted Intake
-                        </span>
-                      </div>
-
-                      {configuredScope && (
-                        <div className="p-4 rounded-2xl bg-zinc-900/90 border border-lime-brand/40 flex items-start justify-between gap-4">
-                          <div className="space-y-1">
-                            <div className="text-xs font-mono text-lime-brand">
-                              Attached Scope Estimate ·{" "}
-                              {configuredScope.timelineWeeks}
-                            </div>
-                            <div className="text-xs text-zinc-200">
-                              {configuredScope.modules.join(" + ")}
-                            </div>
-                            <div className="font-mono text-xs text-zinc-400">
-                              {configuredScope.bdtRange} /{" "}
-                              {configuredScope.usdRange}
-                            </div>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => {
-                              soundscape.playClick();
-                              onClearScope();
-                            }}
-                            aria-label="Clear attached scope estimate"
-                            className="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-                          >
-                            <X className="w-4 h-4" />
-                          </button>
+                      Send Another Brief
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    key="contact-form"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    onSubmit={handleSubmit}
+                    className="space-y-6"
+                    noValidate
+                  >
+                    {configuredScope && (
+                      <div className="flex items-start justify-between gap-3 p-4 rounded-xl bg-[#070709] border border-[#F5F4F0]/18">
+                        <div className="text-xs text-[#C9C4B8]">
+                          <span className="font-mono text-[#E8E3D5]">
+                            Scope Loaded:{" "}
+                          </span>
+                          {configuredScope.tier} ·{" "}
+                          {configuredScope.timelineWeeks} ·{" "}
+                          {configuredScope.usdRange}
                         </div>
-                      )}
+                        <button
+                          type="button"
+                          onClick={onClearScope}
+                          aria-label="Clear configured scope"
+                          className="text-[#8E8A80] hover:text-[#FAF9F6] cursor-pointer"
+                        >
+                          <X className="w-4 h-4" />
+                        </button>
+                      </div>
+                    )}
 
-                      {/* Engagement Tier */}
-                      <div>
-                        <label className="block text-xs font-semibold text-zinc-300 mb-2.5">
-                          Engagement Track
-                        </label>
-                        <div className="flex flex-wrap gap-2">
-                          {PRICING_TIERS.map((t) => (
+                    {/* Engagement Tier */}
+                    <div>
+                      <label className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#8E8A80] mb-2.5">
+                        Engagement Tier
+                      </label>
+                      <div className="flex flex-wrap gap-2">
+                        {PRICING_TIERS.map((t) => {
+                          const active = tier === t.name;
+                          return (
                             <button
                               key={t.id}
                               type="button"
@@ -454,25 +391,28 @@ export const TransformAndContact: React.FC<TransformAndContactProps> = ({
                                 soundscape.playClick();
                                 setTier(t.name);
                               }}
-                              className={`px-3.5 py-2 rounded-xl text-xs font-semibold border transition-colors ${
-                                tier === t.name
-                                  ? "bg-lime-brand text-black border-lime-brand"
-                                  : "bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-zinc-600 hover:text-white"
+                              className={`px-4 py-2 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
+                                active
+                                  ? "bg-[#FAF9F6] text-[#070709] border-[#FAF9F6]"
+                                  : "bg-[#070709] text-[#C9C4B8] border-[#F5F4F0]/14 hover:border-[#F5F4F0]/35"
                               }`}
                             >
                               {t.name}
                             </button>
-                          ))}
-                        </div>
+                          );
+                        })}
                       </div>
+                    </div>
 
-                      {/* Target Window Selector */}
-                      <div>
-                        <label className="block text-xs font-semibold text-zinc-300 mb-2.5">
-                          Target Delivery Window
-                        </label>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                          {TIMELINE_OPTIONS.map((opt) => (
+                    {/* Timeline */}
+                    <div>
+                      <label className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#8E8A80] mb-2.5">
+                        Target Timeline
+                      </label>
+                      <div className="flex flex-wrap gap-2">
+                        {TIMELINE_OPTIONS.map((opt) => {
+                          const active = timeline === opt;
+                          return (
                             <button
                               key={opt}
                               type="button"
@@ -480,93 +420,102 @@ export const TransformAndContact: React.FC<TransformAndContactProps> = ({
                                 soundscape.playClick();
                                 setTimeline(opt);
                               }}
-                              className={`px-3 py-2 rounded-xl text-xs font-mono border transition-colors ${
-                                timeline === opt
-                                  ? "bg-white text-black border-white font-semibold"
-                                  : "bg-zinc-900/70 text-zinc-400 border-zinc-800 hover:border-zinc-600 hover:text-white"
+                              className={`px-3.5 py-1.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
+                                active
+                                  ? "bg-[#E8E3D5] text-[#070709] border-[#E8E3D5] font-semibold"
+                                  : "bg-[#070709] text-[#8E8A80] border-[#F5F4F0]/12 hover:text-[#FAF9F6]"
                               }`}
                             >
                               {opt}
                             </button>
-                          ))}
-                        </div>
+                          );
+                        })}
                       </div>
+                    </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label
-                            htmlFor="contact-name"
-                            className="block text-xs font-semibold text-zinc-300 mb-1.5"
-                          >
-                            Full Name
-                          </label>
-                          <input
-                            id="contact-name"
-                            type="text"
-                            value={name}
-                            onChange={(e) => setName(e.target.value)}
-                            placeholder="Amina Rahman"
-                            className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-white placeholder:text-zinc-600 text-sm focus:outline-none focus:border-lime-brand transition-colors"
-                            required
-                          />
-                        </div>
-                        <div>
-                          <label
-                            htmlFor="contact-email"
-                            className="block text-xs font-semibold text-zinc-300 mb-1.5"
-                          >
-                            Work Email
-                          </label>
-                          <input
-                            id="contact-email"
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            placeholder="amina@company.com"
-                            className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-white placeholder:text-zinc-600 text-sm focus:outline-none focus:border-lime-brand transition-colors"
-                            required
-                          />
-                        </div>
+                    {/* Inputs */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label
+                          htmlFor="contact-name"
+                          className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#8E8A80] mb-2"
+                        >
+                          Full Name
+                        </label>
+                        <input
+                          id="contact-name"
+                          type="text"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Amina Rahman"
+                          className="w-full px-4 py-3 rounded-xl bg-[#070709] border border-[#F5F4F0]/16 text-sm text-[#FAF9F6] placeholder:text-[#5E5B54] focus:outline-none focus:border-[#FAF9F6]"
+                        />
                       </div>
 
                       <div>
                         <label
-                          htmlFor="contact-brief"
-                          className="block text-xs font-semibold text-zinc-300 mb-1.5"
+                          htmlFor="contact-email"
+                          className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#8E8A80] mb-2"
                         >
-                          Project Scope &amp; Objectives
+                          Work Email
                         </label>
-                        <textarea
-                          id="contact-brief"
-                          rows={4}
-                          value={brief}
-                          onChange={(e) => setBrief(e.target.value)}
-                          placeholder="Outline your system architecture goals, existing stack, or security priorities..."
-                          className="w-full px-4 py-3.5 rounded-xl bg-zinc-900/90 border border-zinc-800 text-white placeholder:text-zinc-600 text-sm focus:outline-none focus:border-lime-brand transition-colors resize-none"
-                          required
+                        <input
+                          id="contact-email"
+                          type="email"
+                          value={email}
+                          onChange={(e) => setEmail(e.target.value)}
+                          placeholder="amina@company.com"
+                          className="w-full px-4 py-3 rounded-xl bg-[#070709] border border-[#F5F4F0]/16 text-sm text-[#FAF9F6] placeholder:text-[#5E5B54] focus:outline-none focus:border-[#FAF9F6]"
                         />
                       </div>
+                    </div>
 
-                      {error && (
-                        <p
-                          role="alert"
-                          className="text-xs font-medium text-red-400"
-                        >
-                          {error}
-                        </p>
-                      )}
-
-                      <button
-                        type="submit"
-                        className="group/submit relative w-full overflow-hidden py-4 px-6 rounded-xl bg-lime-brand text-black font-bold text-sm flex items-center justify-between hover:bg-[#9ee048] transition-colors"
+                    <div>
+                      <label
+                        htmlFor="contact-brief"
+                        className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#8E8A80] mb-2"
                       >
-                        <span>Send Project Brief</span>
-                        <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover/submit:translate-x-1" />
-                      </button>
-                    </motion.form>
-                  )}
-                </AnimatePresence>
-              </div>
+                        Project Scope &amp; Objectives
+                      </label>
+                      <textarea
+                        id="contact-brief"
+                        rows={4}
+                        value={brief}
+                        onChange={(e) => setBrief(e.target.value)}
+                        placeholder="Outline your system architecture goals, timeline, or security priorities..."
+                        className="w-full px-4 py-3 rounded-xl bg-[#070709] border border-[#F5F4F0]/16 text-sm text-[#FAF9F6] placeholder:text-[#5E5B54] focus:outline-none focus:border-[#FAF9F6] resize-none"
+                      />
+                    </div>
+
+                    {error && (
+                      <p
+                        role="alert"
+                        className="text-xs font-mono text-[#E8E3D5] bg-[#070709] border border-[#F5F4F0]/25 rounded-lg px-3.5 py-2.5"
+                      >
+                        {error}
+                      </p>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={submitting}
+                      className="w-full inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl bg-[#FAF9F6] text-[#070709] text-sm font-bold hover:bg-[#E8E3D5] disabled:opacity-60 transition-colors cursor-pointer"
+                    >
+                      {submitting ? (
+                        <>
+                          <Loader2 className="w-4 h-4 animate-spin" />
+                          <span>Submitting Brief...</span>
+                        </>
+                      ) : (
+                        <>
+                          <span>Send Project Brief</span>
+                          <ArrowRight className="w-4 h-4" />
+                        </>
+                      )}
+                    </button>
+                  </motion.form>
+                )}
+              </AnimatePresence>
             </div>
           </div>
         </div>
