@@ -110,13 +110,13 @@ export const Hero: React.FC<HeroProps> = ({
         className="pointer-events-none absolute -top-40 right-1/4 w-[620px] h-[420px] rounded-full bg-[#E8E3D5]/[0.035] blur-[140px]"
       />
 
-      <div className="relative mx-auto max-w-330 px-4 sm:px-8">
-        {/* 2-Column Editorial Split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+      <div className="relative mx-auto max-w-[1640px] px-4 sm:px-8 lg:px-10 xl:px-14">
+        {/* 2-Column Editorial Split — generous right stage for 3D model */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 xl:gap-12 items-stretch">
           {/* Left Editorial Column */}
           <motion.div
             style={{ y: copyY, opacity: copyOpacity }}
-            className="lg:col-span-6 flex flex-col justify-between py-2 sm:py-4"
+            className="lg:col-span-6 xl:col-span-5 flex flex-col justify-between py-2 sm:py-4"
           >
             <div>
               <p className="text-[11px] font-mono uppercase tracking-[0.18em] text-[#8E8A80] mb-6">
@@ -194,7 +194,7 @@ export const Hero: React.FC<HeroProps> = ({
                         </span>
                       </div>
 
-                      <div className="mt-3 text-[13px] font-garet font-bold leading-tight whitespace-nowrap">
+                      <div className="mt-3 text-[13px] font-garet font-bold leading-tight">
                         {pillar.title}
                       </div>
                       <div
@@ -307,11 +307,11 @@ export const Hero: React.FC<HeroProps> = ({
             animate={{ opacity: 1, y: 0 }}
             style={{ y: stageY, scale: stageScale }}
             transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6 flex"
+            className="lg:col-span-6 xl:col-span-7 flex min-w-0"
           >
             <Suspense
               fallback={
-                <div className="w-full h-125 lg:h-155 rounded-2xl bg-[#0B0B0E] border border-[#F5F4F0]/14 flex flex-col items-center justify-center gap-3 p-6">
+                <div className="w-full h-[480px] sm:h-[560px] lg:h-[620px] xl:h-[650px] rounded-2xl bg-[#0B0B0E] border border-[#F5F4F0]/14 flex flex-col items-center justify-center gap-3 p-6">
                   <div className="w-10 h-10 rounded-full border border-[#F5F4F0]/20 border-t-[#E8E3D5] animate-spin" />
                   <span className="font-mono text-xs text-[#8E8A80]">
                     Initializing 3D Core Architecture

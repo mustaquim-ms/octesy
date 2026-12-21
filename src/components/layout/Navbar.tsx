@@ -283,7 +283,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         </span>
                         <span
                           aria-hidden="true"
-                          className="block text-[#FAF9F6] font-semibold transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/item:-translate-y-full"
+                          className="block text-octe font-semibold transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/item:-translate-y-full"
                         >
                           {item.label}
                         </span>
