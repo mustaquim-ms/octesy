@@ -463,130 +463,81 @@ export const OCTESY_PRODUCTS: OctesyProduct[] = [
   },
   {
     id: "octa",
-    name: "Octaguard",
+    name: "OctaGuard",
     slug: "octaguard.octesy.com",
     frame: "desktop",
     category: "Infra & Security",
-    tagline: "Zero-Trust Access, Edge Gateway & Policy Shield",
+    tagline: "Unified Endpoint, Network & Zero-Trust Command Console",
     description:
-      "Hardened perimeter security and identity guard platform protecting cloud workloads, APIs, and distributed teams with ephemeral access leases, WAF automation, and encrypted secret rotation.",
-    image: "/octa.webp",
+      "OctaGuard unifies endpoint detection, network topology scanning, Zero-Trust USB hold/allowlisting, DNS/web phishing defense, signed remote containment, and compliance reporting inside a zero-sidebar, command console.",
+    image: "/octaguard.png",
     fallbackImage: "/src/assets/images/case_cyber_sentinel_1797576267944.jpg",
     accent: "#7ed957",
     highlights: [
-      "Zero-trust identity gateway",
-      "Edge rate-limit & WAF rules",
-      "Encrypted KMS secret vault",
+      "Endpoint detection & topology scan",
+      "Zero-Trust USB & phishing defense",
+      "Signed containment & compliance",
     ],
-    stack: ["Go", "mTLS Mesh", "Cloudflare WAF", "KMS Vault"],
-    latencyMetric: "12s Policy Propagate",
-    availabilityMetric: "Zero-Trust Enforced",
-    deploymentModel: "Dedicated Security Control Plane",
+    modules: [
+      {
+        title: "Endpoint Detection",
+        detail:
+          "Continuous host telemetry, process inspection, and anomaly alerting.",
+      },
+      {
+        title: "Network Topology Scanning",
+        detail:
+          "Automated discovery and mapping across connected subnets and assets.",
+      },
+      {
+        title: "Zero-Trust USB Control",
+        detail:
+          "Hardware hold and strict allowlisting to prevent rogue media access.",
+      },
+      {
+        title: "DNS & Web Phishing Defense",
+        detail:
+          "Real-time malicious domain filtering and browser-level threat blocking.",
+      },
+      {
+        title: "Signed Remote Containment",
+        detail:
+          "Cryptographically signed isolation and remediation actions across fleets.",
+      },
+      {
+        title: "Compliance Reporting",
+        detail:
+          "Audit-ready posture summaries inside a zero-sidebar command console.",
+      },
+    ],
+    stack: [
+      "Endpoint EDR",
+      "Zero-Trust USB",
+      "DNS Defense",
+      "Signed Containment",
+    ],
+    latencyMetric: "Zero-Sidebar Console",
+    availabilityMetric: "Unified Fleet Defense",
+    deploymentModel: "Zero-Trust Security Command Console",
     architectureSummary:
-      "Short-lived mTLS certificates, continuous device posture checks, and automated edge quarantine rules replace brittle VPNs and static credentials across multi-region deployments.",
-    beforeLabel: "Shared VPNs & Static Keys",
-    afterLabel: "Octaguard Zero-Trust Perimeter",
+      "OctaGuard consolidates six critical security layers—endpoint detection, network topology scanning, Zero-Trust USB hold/allowlisting, DNS/web phishing defense, signed remote containment, and compliance reporting—into a focused zero-sidebar command console.",
+    beforeLabel: "Fragmented Security Dashboards",
+    afterLabel: "OctaGuard Command Console",
     telemetryComparison: [
       {
-        label: "Access Lease Lifespan",
-        before: "Long-lived shared certs",
-        after: "15-min ephemeral tokens",
+        label: "Security Tooling Footprint",
+        before: "Separate EDR, DNS & USB agents",
+        after: "Single unified console",
       },
       {
-        label: "Policy Rollout Time",
-        before: "28 mins manual ACL",
-        after: "12s global edge push",
+        label: "Remote Host Containment",
+        before: "Manual ticket & SSH access",
+        after: "Signed one-command isolate",
       },
       {
-        label: "Credential Exposure",
-        before: "Static .env secrets",
-        after: "Rotated KMS envelopes",
-      },
-    ],
-  },
-  {
-    id: "root-pulse",
-    name: "RootPulse",
-    slug: "rootpulse.octesy.com",
-    frame: "desktop",
-    category: "Infra & Security",
-    tagline: "Real-Time Infrastructure Telemetry & Uptime Monitor",
-    description:
-      "Continuous server health, p99 latency diagnostics, SSL expiry tracking, and anomaly alerting giving engineering and security teams sub-second visibility across production clusters.",
-    image: "/root-pulse.png",
-    fallbackImage: "/src/assets/images/case_fintech_core_1797576265550.jpg",
-    accent: "#ffb423",
-    highlights: [
-      "Real-time anomaly alerts",
-      "SSL & endpoint probes",
-      "Latency heatmaps",
-    ],
-    stack: ["Python", "ClickHouse", "WebSockets", "eBPF Probes"],
-    latencyMetric: "250ms Alert Fire",
-    availabilityMetric: "300+ Synthetic PoPs",
-    deploymentModel: "Zero-Trust SaaS Telemetry",
-    architectureSummary:
-      "Lightweight kernel-level telemetry probes stream compressed metric frames to ClickHouse time-series partitions, correlating CPU spikes, SSL expiries, and brute-force IP clusters instantaneously.",
-    beforeLabel: "Post-Incident Log Grepping",
-    afterLabel: "RootPulse Real-Time Telemetry",
-    telemetryComparison: [
-      {
-        label: "Incident Detection",
-        before: "19 mins user reports",
-        after: "250ms synthetic probe",
-      },
-      {
-        label: "Log Query Latency",
-        before: "42s full scan",
-        after: "110ms columnar index",
-      },
-      {
-        label: "WAF Block Propagation",
-        before: "Manual Cloudflare rule",
-        after: "Automated IP quarantine",
-      },
-    ],
-  },
-  {
-    id: "helix",
-    name: "Octesy Helix EDR",
-    slug: "helix.octesy.com",
-    frame: "desktop",
-    category: "Infra & Security",
-    tagline: "Endpoint Detection, Response & Threat Containment",
-    description:
-      "Autonomous endpoint detection and response (EDR) platform built for corporate fleets—monitoring process trees, detecting lateral intrusion patterns, and isolating compromised hosts in real time.",
-    image: "/helix.png",
-    fallbackImage: "/src/assets/images/case_cyber_sentinel_1797576267944.jpg",
-    accent: "#7ed957",
-    highlights: [
-      "Behavioral threat detection",
-      "Instant host isolation",
-      "Tamper-proof forensic trails",
-    ],
-    stack: ["Rust Agent", "eBPF Telemetry", "ClickHouse", "AES-256 Vault"],
-    latencyMetric: "< 1.5s Host Isolation",
-    availabilityMetric: "Win · macOS · Linux",
-    deploymentModel: "Enterprise Fleet EDR Cloud",
-    architectureSummary:
-      "A lightweight signed endpoint agent streams behavioral telemetry and kernel events into the Helix correlation engine, automatically flagging suspicious executions, quarantining malicious processes, and sealing forensic snapshots for compliance reviews.",
-    beforeLabel: "Reactive Signature Antivirus",
-    afterLabel: "Helix Autonomous EDR Mesh",
-    telemetryComparison: [
-      {
-        label: "Threat Containment",
-        before: "Hours of manual triage",
-        after: "< 1.5s automated isolate",
-      },
-      {
-        label: "Agent Resource Footprint",
-        before: "Heavy 400MB+ scanners",
-        after: "Ultra-light Rust daemon",
-      },
-      {
-        label: "Forensic Integrity",
-        before: "Editable local logs",
-        after: "Signed immutable timeline",
+        label: "Removable Media Policy",
+        before: "Unrestricted USB ports",
+        after: "Zero-Trust hold & allowlist",
       },
     ],
   },
@@ -972,7 +923,7 @@ export const ESTIMATOR_MODULES: EstimatorModule[] = [
     usdMax: 390,
     weeks: 1,
     recommendedTier: "Mobile & Dedicated Ops",
-    deliverable: "24/7 Root Pulse monitoring, CI/CD & monthly security patches",
+    deliverable: "24/7 OctaGuard monitoring, CI/CD & monthly security patches",
   },
 ];
 
@@ -1282,7 +1233,7 @@ export const ENGINEERING_FAQ: FaqItem[] = [
     question:
       "What happens after launch if traffic spikes or dependencies need patching?",
     answer:
-      "Every production handoff includes an operational runbook, monitoring hooks, and a warranty window. Optional Managed Cloud & SRE retainers cover 24/7 Root Pulse alerting, zero-downtime upgrades, and monthly security audits.",
+      "Every production handoff includes an operational runbook, monitoring hooks, and a warranty window. Optional Managed Cloud & SRE retainers cover 24/7 OctaGuard monitoring, zero-downtime upgrades, and monthly security audits.",
   },
 ];
 

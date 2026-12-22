@@ -303,12 +303,8 @@ export const Archives: React.FC<ArchivesProps> = ({
               </div>
             )}
 
-            {/* Complete Serial Row Grid: 03–10 (2 clean rows of 4 on desktop) */}
-            <div
-              className={`grid grid-cols-1 sm:grid-cols-2 ${
-                isDefaultAllShowcase ? "lg:grid-cols-4" : "lg:grid-cols-3"
-              } gap-5`}
-            >
+            {/* Complete Serial Row Grid: 03–08 (2 balanced rows of 3 on desktop) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
               {remainingApps.map((product, idx) => {
                 const serialNum = isDefaultAllShowcase
                   ? idx + 3
